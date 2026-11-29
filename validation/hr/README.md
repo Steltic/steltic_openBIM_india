@@ -31,7 +31,13 @@ python validation/hr/verify_eave_edges.py validation/hr/IN_Ex7/handoff.json ../p
 
 ## Evidence and assumptions
 
-The local design starts from the project geometry, occupancy and site in the active brief. Tributary screening selects initial sections. Steltic's `frame_build.attach_gold` function receives those bays, section groups and end releases as the native frame input. The native combination-level member forces, serviceability results, seismic detailing requirements and connection actions drive later trials. The section decision files preserve the prior numerical choices and calculations used to select the published trial. The solar retrofit holds the independently selected original shed fixed and separately checks full panel loading over the array.
+The local design starts from the project geometry, occupancy and site in the active brief. Tributary screening selects initial sections. Steltic's `frame_build.attach_gold` function receives those bays, section groups and end releases as the native frame input. The native combination-level member forces, serviceability results, seismic detailing requirements and connection actions drive later trials. The section decision files preserve the prior numerical choices and calculations used to select the published trial. HR5 retains the HR1 primary frame. The original purlins with the proposed PV array and the replacement purlins with their end connections are recorded as separate stages.
+
+Generate the HR5 three-stage comparison after the replacement run. Supply the archived no-PV HR1 job and the original HR5 job with PV on the as-built steel. Both must contain their native inputs and handoffs. The comparison recalculates the original uniform-load limits, records the new section and attachment calculations and writes the contractor note.
+
+```powershell
+python validation/hr/solar_capacity.py --hr ../hr --cfs ../cfs --corpus C:/licensed/corpus_fixed --jobs ../hr-jobs --baseline ../archived-hr/IN_Ex1 --existing-pv ../archived-hr/IN_Ex5 --proposed ../hr-jobs/IN_Ex5 --out ../case-handoffs/IN_Ex5
+```
 
 In the moment-frame buildings, transverse restraints connect actual parallel framing lines at both flange levels. The native load model includes their steel weight at the supporting nodes. Each local check sizes the hot-finished tube for axial force and checks the available complete-penetration weld. The engineering record identifies the remaining end-shoe, diaphragm and receiving-web coordination. Chandigarh, Mumbai and Kochi carry the same restraint layout through their native analysis, drawing set and IFC.
 

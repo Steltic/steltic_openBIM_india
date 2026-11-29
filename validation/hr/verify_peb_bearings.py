@@ -107,9 +107,14 @@ def verify(handoff,ifc):
             if area<min_area:min_area,min_pair=area,[block,m]
             if area<100:failed.append(dict(block=block,member=m,common_contact_mm2=round(area,2)))
     doors=door_clearances(data,mesh)
-    return dict(project=data['project']['id'],handoff_sha256=signature,ifc_sha256=hashlib.sha256(ifc.read_bytes()).hexdigest(),
+    result=dict(project=data['project']['id'],handoff_sha256=signature,ifc_sha256=hashlib.sha256(ifc.read_bytes()).hexdigest(),
                 status='pass' if count['blocks'] and not failed and not any(d['intrusions'] for d in doors) else 'fail',counts=dict(count),
                 minimum_common_area_mm2=round(min_area,2) if min_pair else None,minimum_pair=min_pair,failures=failed,door_clearances=doors)
+    if data['project']['id']=='IN_Ex5' and 'IS277-GP350-Z275' in data['materials']:
+        from verify_solar_attachments import verify as verify_purlin_attachments
+        result['pv_purlin_attachments']=verify_purlin_attachments(data,products)
+        if result['pv_purlin_attachments']['status']!='pass':result['status']='fail'
+    return result
 
 
 if __name__=='__main__':

@@ -8,7 +8,7 @@
 
 ## Existing-roof solar assessment, IN_Ex5
 
-- [ ] Include both global frame demand and local array-strip purlin demand when reporting retrofit acceptance. The specified addition is 0.15 kN/m² over 75% of the plan. Distributing 0.1125 kN/m² to the global model and checking the covered purlin at 0.15 kN/m² gives different decisions. The fresh assessment retains the existing sections, records before/after reactions and identifies which purlins exceed capacity. The uniform additional-load sweep passes at 0.11 kN/m² and first fails at 0.12 kN/m² at the stated 0.01 resolution. Verify the array and rail tributary widths against the actual roof before a project installation decision. [Capacity sweep](IN_Ex5/solar-capacity.json) · [Member changes](IN_Ex5/solar-before-after.csv) · [Installer note](IN_Ex5/solar-installer-note.pdf)
+- [x] The original HR1 purlin reaches D/C 1.025 with the array and 100 mm assumed bearing. The shared 140 mm pack gives each end 70 mm, increasing the bearing D/C to 1.122 on the original section. HR5 replaces 180 purlins with Z280×75×25×3.0 GP350 and supplies a bolted, stiffened end attachment. With the same array, the new purlin reaches 0.705 and its support reaches 0.921. Confirm the surveyed steel, restraint, vendor wind and attachment loads before installation. [Three-stage assessment](IN_Ex5/solar-capacity.json) · [Member and support changes](IN_Ex5/solar-before-after.csv) · [Installer note](IN_Ex5/solar-installer-note.pdf)
 
 ## Crane bays, roof drainage and heavy plate
 

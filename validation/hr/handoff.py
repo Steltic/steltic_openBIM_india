@@ -183,18 +183,21 @@ class UnitModel:
             ps=self.cfg.get('purlin_spacing_mm',case.purlin_spacing*1000)
             gs=self.cfg.get('girt_spacing_mm',case.girt_spacing*1000)
             if purlin_z:
-                # Ex5 is a check on the already selected Ex1 purlin and girt. Recheck the same members for the extra PV weight.
                 q=self.cfg['D_roof']+self.cfg['Lr']+self.cfg['D_roof_collateral']+(0 if n==5 else self.cfg['D_roof_pv'])
                 mw=self.cfg['load_plan'].get('member_wind',[])
                 pd=self.cfg['load_plan']['wind_summary']['pd_kNm2']
                 uplift=max((abs(min(r['roof_windward_kNm2'],r['roof_leeward_kNm2'])) for r in mw),default=1.6*pd)
-                zname,dims,dc=select_z(self.cfs,sy,ps,q,uplift)
                 if n==5:
-                    zname,dims,dc=select_z(self.cfs,sy,case.purlin_spacing*1000,q+.15,uplift,fixed=zname)
+                    from solar_retrofit import COVERED_PV_KPA, MATERIAL, SECTION, section_checks
+                    calculated=section_checks(self.cfs,self.cfg,COVERED_PV_KPA)
+                    zname,dims,dc=SECTION,calculated['dimensions_mm'],calculated['dc']
+                    self.materials[MATERIAL]=dict(grade='GP350, Fy 350 MPa, Fu 420 MPa minimum, Z275',standard='IS 277:2018; IS 801:1975 clauses 2.2 and 3.6')
+                else:
+                    zname,dims,dc=select_z(self.cfs,sy,ps,q,uplift)
                 gname,gdims,gdc=select_z(self.cfs,sy,gs,1.35*pd,1.35*pd)
                 for lab,dim in ((zname,dims),(gname,gdims)):self.profile_lookup[lab]=dict(family='Z',dimensions_mm=dim)
                 pmat='IS801-FY240'
-                pk=check(self.data['checks'],self.pre+'Z-ROOF','CFS India IS 801 service-load purlin assessment' + (' with PV on the Ex1 frozen section' if n==5 else ''),'pass' if dc<=1 else 'fail',dc,'IS 801 clauses 5.2 and 6.3–6.5')
+                pk=check(self.data['checks'],self.pre+'Z-ROOF','CFS India IS 801 service-load purlin assessment' + (' for the GP350 replacement with covered PV and actual end bearing' if n==5 else ''),'pass' if dc<=1 else 'fail',dc,'IS 801 clauses 5.2 and 6.3–6.5')
                 gk=check(self.data['checks'],self.pre+'Z-WALL','CFS India IS 801 service-load girt selection','pass' if gdc<=1 else 'fail',gdc,'IS 801 clauses 5.2 and 6.3–6.5')
             else:
                 zname=chosen['roof purlin'];gname=chosen['side girt'];pmat='E250B0'
@@ -204,7 +207,7 @@ class UnitModel:
                 x=w*p/count; z=self.roof_z(x)
                 if p in (0,count//2,count):continue  # eave/ridge line already has a structural longitudinal member
                 for j in range(u.ny):
-                    self.member('purlin',zname,(x,j*sy,z),(x,(j+1)*sy,z),material=pmat,checks=[pk],mid=f'PU-{p}-{j+1}',bind=False)
+                    self.member('purlin',zname,(x,j*sy,z),(x,(j+1)*sy,z),material=MATERIAL if n==5 else pmat,checks=[pk],mid=f'PU-{p}-{j+1}',bind=False)
             low=3000 if n in (1,2,4,5,21) else 0
             count_g=math.ceil((h-low)/gs)
             for i in (0,u.nx):
@@ -312,6 +315,7 @@ def export(case,configs,hr,jobdir,dest,summary,cfs=None,specs=None):
     name=summary['case']
     src=hr/summary['brief_file']
     title=src.read_text(encoding='utf-8-sig').splitlines()[0].split('—',1)[-1].strip()
+    if case.number==5:title='Bengaluru factory rooftop PV retrofit with replacement roof purlins'
     data={'schema_version':'1.0','project':dict(id=name,name=title,module='HR',units='mm',design_status='review',
           design_basis=['IS 800:2007','IS 875 Parts 1–5 (as applicable)','IS 1893 Part 1:2016 including amendments',
           'IS 18168:2023 where applicable','IS 808:2021 and IS 2062 Part 1:2025']),
@@ -319,6 +323,7 @@ def export(case,configs,hr,jobdir,dest,summary,cfs=None,specs=None):
           'assumptions':list(case.notes)+['Site soil Type II pending geotechnical confirmation.',
           'Trial connection details and matched source member checks are recorded where available. Each unverified design item retains review status.'],
           'grids':{},'separation_joints':[]}
+    if case.number==5:data['project']['design_basis']+=['IS 801:1975','IS 277:2018 GP350 Z275']
     for id,grade,standard in [('E250B0','E250B0','IS 2062 Part 1:2025'),('E350','E350','IS 2062 Part 1:2025'),
                      ('YST310','YST310','IS 1161:2014'),('IS801-FY240','Fy 240','IS 801:1975 / IS 811:1987'),
                      ('SHEET','Profiled sheet','Cladding supplier trial specification'),('CONC','M25','IS 456 (design assumption)')]:
@@ -337,6 +342,9 @@ def export(case,configs,hr,jobdir,dest,summary,cfs=None,specs=None):
         snapshot_file=source/'design'/'cfg_snapshot.json'
         if snapshot_file.exists():
             snapshot=json.loads(snapshot_file.read_bytes())
+            if case.number==5:
+                from solar_retrofit import require_native_retrofit
+                require_native_retrofit(cfg,snapshot)
             if case.number<=5:
                 # Fabrication coordinates are supplemental to the native plate
                 # and bolt capacity spec. Retain them only for that exact spec.

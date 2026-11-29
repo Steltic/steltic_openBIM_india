@@ -18,7 +18,7 @@
         "footprint": "rect"
       },
       "loads_kN_per_m2": {
-        "D_roof": 0.16,
+        "D_roof": 0.195,
         "Lr": 0.75,
         "D_roof_collateral": 0.15,
         "D_roof_pv": 0.11249999999999999,
@@ -41,17 +41,17 @@
         "soil": "II",
         "R_x": 3.0,
         "R_y": 4.0,
-        "W_kN": 2822.151,
+        "W_kN": 2900.901,
         "Ta_x_s": 0.478,
         "Ta_y_s": 0.1039,
         "Sa_g_x": 2.5,
         "Sa_g_y": 2.5,
         "Ah_x": 0.041667,
         "Ah_y": 0.03125,
-        "VB_x_kN": 117.59,
-        "VB_y_kN": 88.192,
+        "VB_x_kN": 120.871,
+        "VB_y_kN": 90.653,
         "W_by_floor_kN": [
-          2822.151
+          2900.901
         ]
       },
       "wind": {
@@ -345,9 +345,9 @@
         "governing_drift": {
           "storey": 1,
           "dir": "X",
-          "value": 0.0005943602514576099,
+          "value": 0.0006111383375580011,
           "limit": 0.004,
-          "dc": 0.14859006286440246,
+          "dc": 0.15278458438950027,
           "ok": true
         },
         "post_report_status_sha256": "4335599db8bac1634be648aee9274edd2d4280d899f06f0e5d965012f80bca91"
@@ -391,7 +391,7 @@
       ]
     }
   ],
-  "handoff_sha256": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad",
+  "handoff_sha256": "dcb5a21344b5e1b03b80a23b9fa3e9fe0d72ad416728f010ec7f64507ab26078",
   "members": 658,
   "panels": 56,
   "connections": 449,
@@ -399,11 +399,11 @@
   "source_evidence": {
     "producer": "steltic_india.openbim_handoff",
     "files": {
-      "design/calc_package.json": "4a3bddb704d2bb76c75bb34fc4bb34ec8dd51ff9ddcd744e1c813bb8f3fbdb52",
-      "design/cfg_snapshot.json": "169e6e391ffc9c089f3af77555417867b67405f41ef35f0451ebf67a22c6fc01",
-      "design/member_schedule.csv": "11a59c6f5d36d913f71abda8e90c0a887e14be1fa1756627f61160b133b715af",
-      "report.html": "482374c2c870f0894f4e78c3bd678d5399135f1bae6cf8e755a6942880981429",
-      "viewer_3d.html": "2727dfe6f78a52105905e0ce7117b9dfbf888de0ba852985382bf9efaf7f2113",
+      "design/calc_package.json": "7d44823e72f6ee1fcad4f4f94036c983370198996d23ca4bebc7995e2999d598",
+      "design/cfg_snapshot.json": "0ce93a78f1cb0b5da9fac36f2f17f39d501b851b412ee4aea530f2061f8b8d10",
+      "design/member_schedule.csv": "2fa19775809b420519f585a6057ffef1e4690c707b19797a8f83e0292fd0c300",
+      "report.html": "20cb90b849bcab4dcdd2cf1206dac4223af56ca192d7076d29a07c7097b1a4e2",
+      "viewer_3d.html": "6c30591ef89c777330614e7b47c0ae208ed64af2c87646781dcb8d0b0dd82b3e",
       "STATUS.engine.md": "4335599db8bac1634be648aee9274edd2d4280d899f06f0e5d965012f80bca91"
     },
     "native_status": {
@@ -413,9 +413,9 @@
     "bound_elements": 390,
     "open_items": []
   },
-  "checked_design_status": "fail",
+  "checked_design_status": "review",
   "assumptions": [
-    "Existing frame and all member sizes are frozen from the independently generated Ex1 schedule.",
+    "PV retrofit of the Ex1 primary frame. Replace all 180 main roof purlins and provide the scheduled bolted web attachments. The solar assessment preserves the Ex1 as-built comparison.",
     "Array weight is 0.15 kN/m² on 75% of plan. Local clamps, rails, and design wind on PV require supplier details.",
     "Site soil Type II pending geotechnical confirmation.",
     "Trial connection details and matched source member checks are recorded where available. Each unverified design item retains review status.",
@@ -423,8 +423,9 @@
     "The endwall sheeting is set on outward-facing IS 811 Z rails. Remaining triangular verge infill, local corner closure, lap lengths, gable cleats and cladding fasteners require envelope detailing.",
     "Continuous ridge ventilation is a specialist envelope package. Opening width, curb, flashing, local trimming and rain exclusion require the ventilator supplier specification.",
     "The 230 mm masonry dado bears on its own plinth. Its out-of-plane ties, foundation and movement joints require local masonry and foundation detailing.",
-    "Portal eave and ridge values are fixed structural workline elevations. Across the main roof the inner skin is 850.2 mm vertically above that datum. The long façade is 846.0 mm outside the column grid. Roof and long-wall packing varies from 54.1 to 241.0 mm. The gable and door jamb attachments, outer cladding fixings, water seals and thermal movement require envelope-supplier details.",
-    "Four PV module fields supply 75% coverage at 100 mm clear normal to the outer roof sheet, at least 0.6 m clear of eaves and ridge, with 1 m clear across mid-length. Module depth assumed 35 mm. Vendor designs rail and clamp fixings."
+    "Portal eave and ridge values are fixed structural workline elevations. Across the main roof the inner skin is 850.2 mm vertically above that datum. The long façade is 846.0 mm outside the column grid. Roof and long-wall packing varies from 54.1 to 241.1 mm. The gable and door jamb attachments, outer cladding fixings, water seals and thermal movement require envelope-supplier details.",
+    "Four PV module fields supply 75% coverage at 100 mm clear normal to the outer roof sheet, at least 0.6 m clear of eaves and ridge, with 1 m clear across mid-length. Module depth assumed 35 mm. Vendor designs rail and clamp fixings.",
+    "HR5 uses 180 cut-to-length 7.5 m replacement purlins, 360 independently supported ends and 720 M16 bolts. Provide positive sheet restraint and torsional bridging of both flanges at both third points of each span. Supplier to confirm stiffness, rail/clamp reactions and local wind pressures within the calculated envelope, coating repair and attachment of retained rafter fly braces. Erection requires engineer-approved temporary restraint."
   ],
   "separation_joints": []
 }

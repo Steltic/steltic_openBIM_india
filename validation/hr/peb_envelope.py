@@ -123,14 +123,21 @@ def place(model):
                 if m['id'] not in seats[root]['members']:seats[root]['members'].append(m['id'])
                 continue
             lead=0 if j==0 else -140 if j==u.ny else -70
-            pt=plus(cap,(0,1,0),lead);p0=plus(pt,across,-20);p1=plus(pt,across,20)
+            pt=plus(cap,(0,1,0),lead)
+            positive_extent=20.
+            if model.case.number==5 and role=='purlin':
+                # Carry the heel directly above the support. Its edge terminates
+                # flush with the opposite web face, where the bolted fin starts.
+                if dot(across,x)<.999:raise ValueError('Unexpected retrofit pack orientation')
+                positive_extent=t/2-fx
+            p0=plus(pt,across,-20);p1=plus(pt,across,positive_extent)
             h0,h1=(contact(host,profiles,t_,n) for t_ in (p0,p1))
             distances=[dot(sub(top,bottom),n) for bottom,top in ((h0,p0),(h1,p1))]
             if min(distances)<1:raise ValueError(f"{m['id']}: primary flange interferes with the secondary bearing face, {distances}")
             gaps.extend(distances);key=f'{model.pre}SEAT-{len(seats)+1}'
             part=dict(id=key+'-BL',kind='plate',material='E250B0',outline=[h0,h1,p1,p0],thickness_mm=140)
             row=dict(id=key,unit=u.name,level=m['level'],type=role+' bearing',at=[round(v,4) for v in cap],
-                     members=[host['id'],m['id']],parts=[part],parameters={'bearing_length_mm':140,'bearing_width_mm':40,
+                     members=[host['id'],m['id']],parts=[part],parameters={'bearing_length_mm':140,'bearing_width_mm':40 if positive_extent==20 else positive_extent+20,
                      'minimum_packing_mm':round(min(distances),2),'maximum_packing_mm':round(max(distances),2)},
                      description='Tapered E250 B0 steel bearing between the actual frame flange and the inside face of the cold-formed Z flange. Verify block welding and the supplier cleat, fasteners, uplift and local web crippling before installation.')
             seats[root]=row;data['connections'].append(row)

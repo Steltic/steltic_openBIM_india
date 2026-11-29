@@ -295,6 +295,11 @@ def make(case,u,corpus):
     if n<=5:
         from peb_iteration import revise
         revise(case,u,cfg)
+    if n==5:
+        from solar_retrofit import ADDED_PERMANENT_KPA, SECTION
+        cfg['D_roof']+=ADDED_PERMANENT_KPA
+        cfg['pv_purlin_retrofit']={'section':SECTION,'added_permanent_kNm2':ADDED_PERMANENT_KPA,
+                                   'scope':'All 180 roof purlins and their end attachments'}
     weights,_=E.seismic_weights(cfg)
     periods={d:IS.approximate_Ta(height,extent,system=system,material='steel')['Ta_s']
              for d,extent,system in zip(('X','Y'),(width,length),case.system)}

@@ -70,7 +70,7 @@ def cases():
         3: Case(3, 'Nagpur', rect(1, 8, 24, 7.5, (10,)), (OM, OC), 'II', 1, 'Nagpur', 3, .16, collateral=.10, rise=1.2),
         4: Case(4, 'Farrukhnagar', rect(1, 12, 30, 7.5, (10.5,)), (SM, SC), 'IV', 1, 'Delhi', 2, .20,
                 collateral=.20, rise=1.5, notes=('Delhi/Gurugram site proxy; confirm zone and wind at 28.45 N, 76.82 E.',)),
-        5: Case(5, **bengaluru, pv=.15*.75, notes=('Existing frame and all member sizes are frozen from the independently generated Ex1 schedule.',
+        5: Case(5, **bengaluru, pv=.15*.75, notes=('PV retrofit of the Ex1 primary frame. Replace all 180 main roof purlins and provide the scheduled bolted web attachments. The solar assessment preserves the Ex1 as-built comparison.',
                                                  'Array weight is 0.15 kN/m² on 75% of plan. Local clamps, rails, and design wind on PV require supplier details.')),
         6: Case(6, 'Hyderabad', rect(3, 4, 6, 8, (4.5,4.5), shape='mezzanine'), (OM, OM), 'II', 1, 'Hyderabad', 2, .55,
                 floor_dead=3, floor_live=7.5, partitions=0, girt_spacing=2),

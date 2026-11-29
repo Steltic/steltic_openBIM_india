@@ -229,8 +229,8 @@ def detail(model):
             _moment(model,joint,conn['rafter_splice']['canopy_root'],(1,0,0),a,False); d['connections'].append(joint)
     if n==5:
         from solar_capacity import fields
-        from handoff import check
-        from secondary import select_z
+        from solar_retrofit import detail as add_retrofit
+        import json
         d['materials']['PV']=dict(grade='PV module assembly',standard='PV vendor load supplied in test brief')
         regions=fields(w,sy*u.ny)
         # Measured normal to the inclined sheet, from its exposed face to the underside of the PV.
@@ -239,11 +239,5 @@ def detail(model):
             points=[(a,b,model.roof_z(a)+model.peb_roof_steel_offset_mm+stand_off) for a,b in ((x0,y0),(x1,y0),(x1,y1),(x0,y1))]
             model.panel('PV array',points,35,'PV',f'PV-FIELD-{i}')
         d['assumptions'].append('Four PV module fields supply 75% coverage at 100 mm clear normal to the outer roof sheet, at least 0.6 m clear of eaves and ridge, with 1 m clear across mid-length. Module depth assumed 35 mm. Vendor designs rail and clamp fixings.')
-        purlins=[r for r in members.values() if r['role']=='purlin']
-        gravity=c['D_roof']+c['D_roof_collateral']+c['Lr'];mw=c['load_plan']['member_wind']
-        uplift=max(abs(min(v['roof_windward_kNm2'],v['roof_leeward_kNm2'])) for v in mw)
-        baseline=select_z(model.cfs,sy,model.case.purlin_spacing*1000,gravity,uplift,fixed=purlins[0]['profile'])[2]
-        key=check(d['checks'],model.pre+'Z-ROOF-CLEAR','Original unladen purlins outside the array tributary strip.','pass' if baseline<=1 else 'fail',baseline,'IS 801 clauses 5.2 and 6.3–6.5')
-        for row in purlins:
-            sx=row['start'][0]-model.offset[0]
-            if all(sx+750<=x0 or sx-750>=x1 for x0,x1,y0,y1 in regions):row['checks']=[key]
+        result=add_retrofit(model,regions)
+        (model.folder/'design/solar-retrofit.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')

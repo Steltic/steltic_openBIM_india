@@ -39,7 +39,7 @@ def fields(width_mm=30000,length_mm=75000):
 
 def frozen_config(hr,corpus,pv):
     from design import make
-    case=replace(cases()[5],pv=pv)
+    case=replace(cases()[1],pv=pv)
     return make(case,case.units[0],corpus)
 
 
@@ -197,45 +197,11 @@ def reaction_changes(base,solar):
     return out
 
 
-def installer_note(path,result,rows):
-    from reportlab.lib.pagesizes import A4
-    from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
-    from reportlab.lib.units import mm
-    from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer
-    failed=[r for r in rows if isinstance(r['retrofit_dc'],(int,float)) and r['retrofit_dc']>1]
-    m=max(failed,key=lambda a:a['retrofit_dc']) if failed else max(rows,key=lambda a:a['retrofit_dc'] or 0)
-    styles=getSampleStyleSheet()
-    body=ParagraphStyle('note',parent=styles['BodyText'],fontSize=11,leading=16,spaceAfter=8)
-    subsections=[
-        ('Installation decision','Hold the proposed rooftop installation pending engineer approval of a revised design.' if failed else 'Refer the calculated load and attachment requirements to the engineer of record for release.'),
-        ('Array and building','Bengaluru, 30 m by 75 m steel portal-frame factory. The 1,687.5 m² array covers 75% of plan across two slopes. The proposed permanent load is 0.15 kN/m² on covered purlins and 0.1125 kN/m² averaged over the frame. Keep the eaves, ridge and 1 m mid-length access route clear.'),
-        ('Calculated result',f"The governing checked component is {m['section']} under {m['retrofit_check']}. Its demand/capacity ratio increases from {m['baseline_dc']:.3f} to {m['retrofit_dc']:.3f}. The verified uniform added-load limit on the stated 0.01 kN/m² grid is {result['last_passing_kNm2']:.2f} kN/m². The next load, {result['first_failing_kNm2']:.2f} kN/m², exceeds capacity."),
-        ('Design and installation actions','The engineer can assess lighter modules and rails, supplemental purlins or reinforcement of existing Z sections and laps. Verify the installed steel, bridging, sheeting, connections and condition. Roof braces, door jambs and lintels require separate checks. The PV supplier designs rail and clamp uplift and local sheet fixings. Confirm the assumed flush-array wind pressures for the selected system.'),
-        ('Foundation interface','The supplied reactions table gives all six reaction components, before and after the array, for every support and basic load case. The foundation engineer checks the existing anchors, concrete and soil. The engineer of record issues any approval or stability certificate.')]
-    story=[Paragraph('Rooftop PV structural adequacy note',styles['Title']),Spacer(1,5*mm),Paragraph('To the PV installer · Bengaluru factory · IN_Ex5',body)]
-    for heading,paragraph in subsections:
-        story.extend((Paragraph(heading,styles['Heading2']),Paragraph(paragraph,body)))
-    SimpleDocTemplate(str(path),pagesize=A4,leftMargin=20*mm,rightMargin=20*mm,topMargin=17*mm,bottomMargin=15*mm).build(story)
-
-
-def publish(args,cfg,result):
-    rows=before_after(args.baseline,args.proposed,args.cfs,cfg)
-    failures=[r for r in rows if isinstance(r['retrofit_dc'],(int,float)) and r['retrofit_dc']>1]
-    result.update(covered_area_m2=1687.5,covered_load_kNm2=.15,average_frame_load_kNm2=.1125,
-        fields_mm=fields(),proposed_failure_count=len(failures),physical_member_count=len(read(args.baseline/'design/openbim_handoff.json')['members']),
-        unquantified_physical_roles=sorted({r['category'][9:] for r in rows if r['category'].startswith('physical ') and r['retrofit_dc'] is None}),
-        assessment='Every purlin whose tributary strip intersects an array is conservatively checked at full covered load over the bay.',
-        strengthening_options=['Lighter array and rail system','Supplemental purlins','Engineered reinforcement of existing Z sections and laps'])
-    (args.out/'solar-capacity.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
-    write_csv(args.out/'solar-before-after.csv',rows)
-    write_csv(args.out/'solar-reaction-changes.csv',reaction_changes(args.baseline,args.proposed))
-    installer_note(args.out/'solar-installer-note.pdf',result,rows)
-    print(f"Uniform PV bracket {result['last_passing_kNm2']:.2f}–{result['first_failing_kNm2']:.2f} kN/m²; {len(failures)} occurrences exceed capacity.",flush=True)
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for key in ('hr','cfs','corpus','jobs','baseline','proposed','out'):
+    for key in ('hr','cfs','corpus','jobs','baseline','existing-pv','proposed','out'):
         p.add_argument('--'+key,type=Path,required=True)
     args=p.parse_args()
     for key,v in vars(args).items():setattr(args,key,v.resolve())
@@ -243,6 +209,7 @@ def main():
     os.environ['STEEL_BUILDER_JOBS']=str(args.jobs)
     args.out.mkdir(parents=True,exist_ok=True)
     cfg=frozen_config(args.hr,args.corpus,0)
+    from solar_comparison import publish
     publish(args,cfg,sensitivity(args,cfg))
 
 
