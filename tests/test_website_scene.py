@@ -14,6 +14,7 @@ sys.path.insert(0, str(WEBSITE))
 from scene import digest, export
 from stage_pages import archive_url, release_revision, report_header, solar_decision, validate_route
 from upload_package import verify_links
+from verify_analysis import verify_analysis
 from verify_scenes import verify
 
 
@@ -34,6 +35,27 @@ def test_solar_retrofit_title_requires_member_and_support_checks():
     checked = dict(max_purlin_dc=.7, failing_purlins=0, native_status="complete", support_check_max_dc=.92)
     assert solar_decision({"retrofit":checked}) == "Retrofit PV purlin check passes · D/C 0.700"
     assert "requires review" in solar_decision({"retrofit":dict(checked,support_check_max_dc=1.01)})
+
+
+def test_analytical_view_rejects_zeroed_member_forces_even_with_current_source_hashes(tmp_path):
+    (tmp_path/"design").mkdir()
+    native = tmp_path/"viewer_3d.html"
+    native.write_text("checked native geometry")
+    schedule = tmp_path/"design/member_schedule.csv"
+    schedule.write_text("ele_tag,section,P_comp_kN,M_major_kNm,governing_combo\n1,ISMB300,120,35,DL+LL\n")
+    calculation = tmp_path/"design/calc_package.json"
+    calculation.write_text('{"members":[]}')
+    bindings = {"geometry_viewer":digest(native),"design/member_schedule.csv":digest(schedule),
+                "design/calc_package.json":digest(calculation)}
+    element = {"tag":1,"sec":"ISMB300","combo":"DL+LL","f":{"Pc":120,"Mx":35}}
+    payload = {"meta":{"source_sha256":bindings},"elements":[element],"strength_groups":{}}
+    page = tmp_path/"analysis.html"
+    page.write_text("<script>const DATA = "+json.dumps(payload)+";</script>")
+    assert verify_analysis(page,tmp_path)["scheduled_members"] == 1
+    element["f"]["Mx"] = 0
+    page.write_text("<script>const DATA = "+json.dumps(payload)+";</script>")
+    with pytest.raises(ValueError,match="Mx differs from the native schedule on element 1"):
+        verify_analysis(page,tmp_path)
 
 
 def test_upload_reports_must_link_to_an_included_case_download(tmp_path):

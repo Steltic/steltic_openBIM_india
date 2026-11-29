@@ -15,6 +15,7 @@ from urllib.parse import urlsplit, unquote
 
 from scene import digest
 from upload_package import case_downloads, download_paths
+from verify_analysis import verify_analysis
 
 
 HERE = Path(__file__).resolve().parent
@@ -369,7 +370,9 @@ def redirect(target, parent):
     return f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Current frame calculation · Steltic India</title><meta http-equiv="refresh" content="0;url={url}"><a href="{url}">Open the current frame calculation</a></html>\n'
 
 
-def analytical_page(source, target, parent_link, case, pv=None):
+def analytical_page(source, target, parent_link, case, pv=None, native_job=None):
+    if native_job is not None:
+        verify_analysis(source,native_job)
     content = source.read_bytes().decode("utf8")
     nav = (
         f'<nav class="publication-links" aria-label="Example documents"><a href="{parent_link}">Physical model</a>'
@@ -618,7 +621,11 @@ def prepare(args):
                 if family == "HR"
                 else args.cfs_views / case["id"] / "viewer_3d.html"
             )
-            analytical_page(analysis, args.stage / dest / "analysis.html", "viewer_3d.html", case, pv)
+            native_frame = source
+            if row.get("native_lateral_folder"):
+                native_frame = source/PurePosixPath(row["native_lateral_folder"]).relative_to(row["native_folder"])
+            analytical_page(analysis, args.stage / dest / "analysis.html", "viewer_3d.html", case, pv,
+                            native_job=native_frame if args.bundle_deliveries else None)
             written.add(dest / "analysis.html")
         if row.get("native_lateral_folder"):
             short = PurePosixPath(row["fresh_lateral_folder"])
@@ -631,6 +638,7 @@ def prepare(args):
                     args.stage / short / "viewer_3d.html",
                     relative(dest / "viewer_3d.html", short),
                     case,
+                    native_job=source/subdir if args.bundle_deliveries else None,
                 )
                 written.add(short / "viewer_3d.html")
             if short != historical:
