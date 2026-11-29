@@ -68,7 +68,7 @@ def audit(handoff, delivery):
         expect(details.get("interunit_plate_clashes")==ifc.get("declared_plate_clashes"),"drawing/IFC clash schedule",source["project"]["id"])
         expect(details.get("bolt_plate_fit")==ifc.get("bolt_plate_fit"),"drawing/IFC bolt fit schedule",source["project"]["id"])
     member_fit=ifc.get("member_intersections",{}).get("status","unverified")
-    if ifc.get("end_fits_held_for_bearings"):
+    if ifc.get("end_fits_held_for_bearings") or ifc.get("end_fits_held_for_fin_support"):
         member_fit="hold"
     return {"certificate_version":"1.1", "project":source["project"]["id"], "artifact_status":"fail" if counts else "pass",
             "member_coordination":member_fit, "member_issue_hold":bool(counts) or member_fit!="clear",

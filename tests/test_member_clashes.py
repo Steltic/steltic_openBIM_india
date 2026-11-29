@@ -93,6 +93,18 @@ def test_incomplete_fins_and_conflicting_bearing_stay_open():
     assert held[0]["bearing_parts"] == ["seat"] and held[0]["member"] == "B"
 
 
+def test_fin_roots_require_actual_full_height_receiving_steel():
+    data = fin_joint()
+    data["members"][0]["profile"] = "I300"
+    held = []
+    assert not connection_fits(data,unsupported_fins=held)
+    assert [f["supported_mm"] for f in held[0]["fin_roots"]] == [0,0]
+    data["members"][0].update(profile="bar",end=[0,0,500])
+    held = []
+    assert not connection_fits(data,unsupported_fins=held)
+    assert [f["supported_mm"] for f in held[0]["fin_roots"]] == [40,40]
+
+
 def test_delivery_exit_signals_unresolved_pairs_and_preserves_review_evidence(tmp_path):
     from steltic_openbim_india.__main__ import main
 

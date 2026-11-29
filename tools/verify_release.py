@@ -25,7 +25,8 @@ def member_pairs(cert):
             or any(a >= b or not math.isfinite(v) or v < 1.0 for (a,b),v in pairs.items())
             or fit["members_checked"] != cert["readback"]["ifc"]["members"]
             or fit["status"] != ("hold" if pairs else "clear")
-            or cert["member_coordination"] != ("hold" if pairs or cert["readback"]["ifc"].get("end_fits_held_for_bearings") else "clear")
+            or cert["member_coordination"] != ("hold" if pairs or cert["readback"]["ifc"].get("end_fits_held_for_bearings")
+                                              or cert["readback"]["ifc"].get("end_fits_held_for_fin_support") else "clear")
             or cert["member_issue_hold"] != (cert["member_coordination"] == "hold" or cert["artifact_status"] != "pass")):
         raise ValueError(f"{cert['project']}: inconsistent saved member clash register")
     return pairs
@@ -94,6 +95,13 @@ def verify(directory):
             any(source!=r["handoff_sha256"] for r in comparison)):
             raise ValueError(f"{key}: stale handoff, unit comparison or native evidence")
         geometry=case["geometry_controls"]
+        if case["module"] == "HR":
+            proof = dict(geometry.get("portal_contact_area",geometry["bearing_interfaces"]),
+                         handoff_sha256=source,ifc_sha256=case["sha256"]["model.ifc"])
+            if record(handoff.parent/"bearing-proof.json") != proof:
+                raise ValueError(f"{key}: stale bearing proof for the published IFC")
+            if "eave_weld_faces" in geometry and record(handoff.parent/"edge-verification.json") != geometry["eave_weld_faces"]:
+                raise ValueError(f"{key}: stale sheet edge proof for the published IFC")
         if geometry["bearing_interfaces"]["status"]!="pass" or not geometry["bearing_interfaces"]["samples"]:
             raise ValueError(f"{key}: incomplete bearing verification")
         if case["module"]=="HR" and case["number"]<=5 and geometry["portal_contact_area"]["status"]!="pass":

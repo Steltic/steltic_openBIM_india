@@ -3,9 +3,11 @@ from collections import defaultdict
 from dataclasses import dataclass
 import math
 
-from shapely.geometry import Point, Polygon
+from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import unary_union
 
 from .geometry import dot, frame, member_body_ends, plane, project, sub
+from .profiles import section_polygons
 
 
 @dataclass(frozen=True)
@@ -17,10 +19,11 @@ class EndFit:
     inward: tuple
 
 
-def connection_fits(data, conflicts=None):
+def connection_fits(data, conflicts=None, unsupported_fins=None):
     members = {row["id"]: row for row in data["members"]}
     result = defaultdict(list)
     bearings = defaultdict(list)
+    profiles = {}
     for joint in data.get("connections", []):
         if "bearing" in joint["type"].casefold():
             plates = [part for part in joint.get("parts", []) if part["kind"] == "plate"]
@@ -44,7 +47,8 @@ def connection_fits(data, conflicts=None):
             group = [m for m in group if m["role"].casefold() == "column"]
             fin = False
         elif kind in ("beam shear connection", "moment connection"):
-            if not any(m["role"].casefold() == "column" for m in group):
+            receivers = [m for m in group if m["role"].casefold() == "column"]
+            if not receivers:
                 continue
             group = [m for m in group if m["role"].casefold() == "beam"]
             fin = True
@@ -53,6 +57,13 @@ def connection_fits(data, conflicts=None):
         for row in group:
             fit = plate_stop(row, joint, plates, fin)
             if fit:
+                if fin:
+                    coverage = fin_support(row, fit, plates, receivers, data["profiles"], profiles)
+                    if any(c["supported_mm"] < c["root_height_mm"]-.02 for c in coverage):
+                        if unsupported_fins is not None:
+                            unsupported_fins.append({"member":row["id"], "joint":fit.joint, "end":fit.end,
+                                                     "receivers":[c["id"] for c in receivers], "fin_roots":coverage})
+                        continue
                 affected = []
                 for bearing in bearings[row["id"]]:
                     normal = plane(bearing["outline"])[3]
@@ -67,6 +78,56 @@ def connection_fits(data, conflicts=None):
                 else:
                     result[row["id"]].append(fit)
     return result
+
+
+def fin_support(beam, fit, plates, receivers, definitions, cache):
+    """Check the full root strip against the near face of the declared column steel.
+
+    At a storey joint either shaft can support part of the root. The two probe
+    lines lie 0.02 mm either side of the fin root, across its full thickness.
+    """
+    origin = (beam["start"],beam["end"])[fit.end]
+    coverage = []
+    for part in plates:
+        if part["id"] not in fit.plates:
+            continue
+        corners = sorted(part["outline"], key=lambda p: dot(fit.inward,sub(p,origin)))[:2]
+        low, high = sorted(p[2] for p in corners)
+        normal = plane(part["outline"])[3]
+        intervals = []
+        vertical_edge = math.dist(corners[0][:2],corners[1][:2]) < .02 and abs(normal[2]) < 1e-7
+        for column in receivers:
+            if not vertical_edge or column.get("member_voids") or column.get("end_profile",column["profile"]) != column["profile"]:
+                continue
+            a,b = member_body_ends(column)
+            if math.dist(a[:2],b[:2]) > .02:
+                continue
+            z0,z1 = sorted((a[2],b[2]))
+            bottom,top = max(low,z0),min(high,z1)
+            if top <= bottom:
+                continue
+            name = column["profile"]
+            if name not in cache:
+                cache[name] = unary_union(section_polygons(definitions[name]))
+            x,y,_ = frame(a,b,column.get("ref_direction"))
+            def probe(distance):
+                points = []
+                for thickness in (0.,part["thickness_mm"]):
+                    p = tuple(v + thickness*n + distance*r for v,n,r in zip(corners[0],normal,fit.inward))
+                    delta = sub(p,a)
+                    points.append((dot(x,delta),dot(y,delta)))
+                return LineString(points)
+            if cache[name].covers(probe(-.02)) and cache[name].disjoint(probe(.02)):
+                intervals.append((bottom,top))
+        covered = 0.
+        last = low
+        for start,stop in sorted(intervals):
+            covered += max(0.,stop-max(start,last))
+            last = max(last,stop)
+        # A nonvertical root needs an explicit 3D detail, even if its Z extent is zero.
+        height = math.dist(*corners)
+        coverage.append({"plate":part["id"], "root_height_mm":round(height,4), "supported_mm":round(covered,4)})
+    return coverage
 
 
 def plate_stop(member, joint, plates, fin):

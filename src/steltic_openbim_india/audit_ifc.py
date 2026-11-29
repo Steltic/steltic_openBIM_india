@@ -19,7 +19,7 @@ from .audit_gaps import measure
 from .audit_features import check as check_member_openings, mesh as feature_mesh
 from .bolt_fit import assembly as measure_bolts
 from .end_fits import connection_fits, local_planes
-from .member_clashes import measure_members
+from .member_clashes import body_of, measure_members, read_members
 
 
 MM_TOL = 0.02
@@ -38,6 +38,40 @@ def areas(profile):
     boundary = [pt.Coordinates for pt in profile.OuterCurve.Points]
     holes = [[pt.Coordinates for pt in ring.Points] for ring in getattr(profile, "InnerCurves", ())]
     return Polygon(boundary, holes)
+
+
+def check_fin_faces(fits, joints, products, members, matrix, expect):
+    """Probe the reopened receiver steel from both sides of the actual fin root."""
+    receivers = {m.product.Tag:m for m in members if m.product.is_a("IfcColumn")}
+    count = 0
+    for ends in fits.values():
+        for fit in ends:
+            joint = joints[fit.joint]
+            if joint["type"].casefold() not in ("beam shear connection","moment connection"):
+                continue
+            columns = [receivers[k] for k in joint["members"] if k in receivers]
+            normal = np.asarray(fit.inward)
+            for tag in fit.plates:
+                plate = products[tag]
+                item, = body_of(plate).Items
+                transform = matrix(plate.ObjectPlacement) @ placement.get_axis2placement(item.Position)
+                outline = [world(transform,p.Coordinates) for p in item.SweptArea.OuterCurve.Points[:-1]]
+                a,b = sorted(outline,key=lambda p:float(p @ normal))[:2]
+                thickness = transform[:3,:3] @ np.asarray(item.ExtrudedDirection.DirectionRatios)*item.Depth
+                for h in (.2,.8):
+                    for t in (.2,.8):
+                        point = a+(b-a)*h+thickness*t
+                        contact = False
+                        for column in columns:
+                            q = world(column.inverse,point)
+                            n = column.inverse[:3,:3] @ normal
+                            hits = column.solid.ray_cast(q-n,q+n)
+                            if any(np.linalg.norm(hit.position-q) <= MM_TOL and np.dot(hit.normal,n) > .99 for hit in hits):
+                                contact = True
+                                break
+                        expect(contact, "fin root contacts receiver steel", tag)
+                        count += 1
+    return count
 
 
 def check_section(profiles, name, spec, expect, key):
@@ -218,7 +252,8 @@ def audit_ifc(source, path, source_hash, expect):
 
     footprints, column_points, axis_tops = {}, {}, {}
     conflicting_fits = []
-    fits = connection_fits(source, conflicting_fits)
+    unsupported_fins = []
+    fits = connection_fits(source, conflicting_fits, unsupported_fins)
     fitted_shapes = set()
     for row in source["members"]:
         key = row["id"]
@@ -495,10 +530,14 @@ def audit_ifc(source, path, source_hash, expect):
             "flat_roof_plan_union_m2":round(unary_union([p for p,z0,z1 in roof_faces if abs(z1-z0)<=10]).area/1e6,3),
             "pitched_roof_plan_union_m2":round(unary_union([p for p,z0,z1 in roof_faces if abs(z1-z0)>10]).area/1e6,3),
             "floor_net_plan_m2_by_elevation_mm": {str(z):round(unary_union(polys).area/1e6,3) for z,polys in sorted(floors.items())}}
-    coordination = measure_members(model, {row["id"] for row in source["members"]})
+    physical = read_members(model)
+    coordination = measure_members(model, {row["id"] for row in source["members"]}, physical)
+    fin_probes = check_fin_faces(fits,{j["id"]:j for j in source.get("connections",[])},products,physical,matrix,expect)
     return dict(schema=model.schema, length_unit="mm", members=len(source["members"]), panels=len(source.get("panels",[])),
                 member_intersections=coordination, plate_fitted_ends=sum(map(len, fits.values())),
                 end_fits_held_for_bearings=conflicting_fits,
+                end_fits_held_for_fin_support=unsupported_fins,
+                fin_receiver_contact_probes=fin_probes,
                 member_voids=sum(len(m.get("member_voids",[])) for m in source["members"]),
                 cutback_members=sum(any(m.get("end_cutbacks_mm",[])) for m in source["members"]),
                 assemblies=len(source.get("connections",[])), parts=len(parts), storeys=len(storeys),

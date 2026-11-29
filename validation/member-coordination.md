@@ -6,7 +6,7 @@ The former certificate verified source transfer, tessellated individual bodies, 
 
 ## Corrections supported by the frozen design
 
-- Beam ends meet the common root plane of the two drilled web fins when the connection identifies a supporting column and both fin plates straddle the beam web.
+- Beam ends meet the common root plane of the two drilled web fins when both fins straddle the web and their full root strips meet the actual receiving steel. A flange-tip envelope on the weak axis can sit well outside the column web. The certificate records each fin's root height and supported length wherever a complete receiving face cannot be established.
 - Portal knees, apex and rafter splices, and canopy roots use the outside face of the detailed end plate on the member side. The original workline and slope of a tapered section are retained.
 - Column shafts terminate at their respective faces of a detailed division plate.
 - A plate stop that would cut through a declared bearing stays open for review. The certificate identifies the competing end plate and bearing parts. This preserves the measured seat contacts.
@@ -18,6 +18,7 @@ The former certificate verified source transfer, tessellated individual bodies, 
 | Studs, girts, joists and beams cross within the same wall or floor zone | Set out the wall face, track line, framing level and supported ends. Recheck openings and bearing after the set-out is chosen. |
 | Crossed braces, flange restraints and transverse ties occupy one plane | Define the connected faces, gusset side and through-member at each crossing. Check restraint length, bolt grip and eccentricity against the selected detail. |
 | Beam flanges intersect the flanges of an open column at a fin connection | Establish the permitted flange cope, its dimensions, the bolt edge distances and the required section check. A web connection face alone does not establish the cope. |
+| Fin plates terminate at a column envelope across an open pocket or above a terminating shaft | Detail the attachment to the available receiver, including the fin projection, root weld length, face elevation and bolt set-out. |
 | A second member shares an entire workline, including eave struts alongside primary beams | Specify the second member's installation offset and its support or confirm the intended physical member inventory. |
 | A rafter end plate occupies an existing seat footprint | Coordinate the splice position and seat footprint together and repeat the physical bearing-area check. |
 

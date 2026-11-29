@@ -55,7 +55,7 @@ Under **Request register and drawing revisions**, choose a drawing set, name the
 
 ### Member intersections
 
-The IFC exporter fits physical ends to the recorded faces of portal end plates, column division plates and paired beam fins. The analytical axes and native profiles remain available for quantity and design traceability. Where a proposed end cut would remove a declared bearing, the certificate identifies the member, joint and bearing parts for coordination.
+The IFC exporter fits physical ends to the recorded faces of portal end plates, column division plates and fully supported paired beam fins. At fin connections it checks the full root strip against the receiver section, including changes of column section at a storey joint. The independent reader probes the saved fin and column solids at each accepted root. The analytical axes and native profiles retain their source geometry. The certificate identifies cuts withheld for existing bearings and records the supported height of each incomplete fin root.
 
 The independent reader intersects the placed material of every beam, column and structural member, including machined openings. Face contact has zero volume. Each pair above 1 mm³ is listed by occurrence ID and volume in `certificate.json` under `readback.ifc.member_intersections`. A coordination hold produces a nonzero exit code from `deliver`, `deliver-job` and the detached audit. Use `--for-review` on a delivery command to obtain a checked review copy. The saved certificate and the Hub display the hold.
 

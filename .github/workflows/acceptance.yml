@@ -88,6 +88,12 @@ jobs:
             ${{ runner.temp }}/deliveries/validation*.json
             ${{ runner.temp }}/deliveries/**/certificate.json
       - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: ${{ matrix.module }}-${{ matrix.first }}-${{ matrix.last }}-verified-ifcs
+          path: ${{ runner.temp }}/deliveries/**/model.ifc
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
         if: success() && github.event_name == 'workflow_dispatch' && inputs.include_deliveries
         with:
           name: ${{ matrix.module }}-${{ matrix.first }}-${{ matrix.last }}-drawings-and-models

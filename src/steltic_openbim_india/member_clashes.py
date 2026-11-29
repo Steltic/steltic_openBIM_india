@@ -108,8 +108,9 @@ def intersections(members):
                 yield i, j, volume
 
 
-def measure_members(model, expected_ids):
-    members = read_members(model)
+def measure_members(model, expected_ids, members=None):
+    if members is None:
+        members = read_members(model)
     ids = [r.product.Tag for r in members]
     if len(ids) != len(expected_ids) or set(ids) != set(expected_ids):
         raise ValueError("Member solid inventory differs from the handoff")

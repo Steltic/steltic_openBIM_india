@@ -115,6 +115,16 @@ def package(args):
         checksums={part:file_sha(path) for part,path in parts.items()}
         if any(checksums[part]!=cert["sha256"][part] for part in FILES if part!="certificate.json"):
             raise ValueError(f"{case}: changed artifact bytes")
+        if family == "hr":
+            proof = dict(geometry.get("portal_contact_area", geometry["bearing_interfaces"]),
+                         handoff_sha256=fingerprint, ifc_sha256=checksums["model.ifc"])
+            proofs = {"bearing-proof.json": proof}
+            if "eave_weld_faces" in geometry:
+                proofs["edge-verification.json"] = geometry["eave_weld_faces"]
+            for filename, measured in proofs.items():
+                path = base/filename
+                if not path.exists() or record(path) != measured:
+                    path.write_text(json.dumps(measured,indent=2) + "\n",encoding="utf-8")
         comp=[r for r in comparison if r["id"]==case]
         if not comp or any(r["handoff_sha256"]!=fingerprint for r in comp):
             raise ValueError(f"{case}: stale design comparison")
