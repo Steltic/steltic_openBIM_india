@@ -5,6 +5,7 @@ from collections import Counter
 import gzip
 import hashlib
 import json
+import math
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -34,14 +35,20 @@ def outstanding_groups(current, case, pairs):
         raw = stream.read()
     if hashlib.sha256(raw).hexdigest() != case["sha256"]["handoff.json"]:
         raise ValueError(f"{case['id']}: handoff changed while classifying intersections")
-    roles = {m["id"]:m["role"] for m in json.loads(raw)["members"]}
+    members = {m["id"]:(m["role"].casefold(),tuple(sorted((tuple(m["start"]),tuple(m["end"]))))) for m in json.loads(raw)["members"]}
     groups = {}
     for (a,b), volume in pairs.items():
-        key = tuple(sorted((roles[a].casefold(),roles[b].casefold())))
-        group = groups.setdefault(key,dict(roles=key,pairs=0,example=None))
+        left, right = members[a], members[b]
+        key = tuple(sorted((left[0],right[0])))
+        group = groups.setdefault(key,dict(roles=key,pairs=0,example=None,coincident_worklines=0))
         group["pairs"] += 1
         if group["example"] is None or group["example"]["overlap_mm3"] < volume:
             group["example"] = dict(members=[a,b],overlap_mm3=volume)
+        if left[1] == right[1]:
+            group["coincident_worklines"] += 1
+            length = math.dist(*left[1])
+            if length > group.get("longest_coincident",{}).get("workline_mm",0):
+                group["longest_coincident"] = dict(members=[a,b],workline_mm=length,overlap_mm3=volume)
     return sorted(groups.values(),key=lambda group:(-group["pairs"],group["roles"]))
 
 

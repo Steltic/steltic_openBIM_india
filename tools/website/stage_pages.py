@@ -228,6 +228,11 @@ def report_header(case, row, destination, directory, val, companion, revision, b
             group = delta["outstanding_role_pairs"][0]
             a,b = group["example"]["members"]
             sections.append(f"The most frequent open interface is {' / '.join(group['roles'])}, with {group['pairs']:,} pairs. Inspect {a} and {b} in the IFC for the largest overlap in that group.")
+        coincident = [g for g in delta["outstanding_role_pairs"] if g.get("coincident_worklines")]
+        if coincident:
+            length = max((g["longest_coincident"] for g in coincident),key=lambda e:e["workline_mm"])
+            a,b = length["members"]
+            sections.append(f"{sum(g['coincident_worklines'] for g in coincident):,} intersecting pairs also share both workline endpoints. {a} and {b} share a {length['workline_mm']/1000:g} m workline. Their connection set-out requires a design decision.")
     engineering = "".join(f"<p>{escape(s)}</p>" for s in sections)
     model_zip, design_zip = download_paths(case)
     download = link(model_zip) if bundled else escape(archive_url(case, revision), quote=True)
