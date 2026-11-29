@@ -111,6 +111,12 @@ async def exercise(context, base, row, args):
         header_text = await header.inner_text()
         if case["member_coordination"] == "hold":
             assert f"{case['member_pairs']:,} intersecting member pairs" in header_text
+        published = (args.validation/case["native_evidence"]).parent
+        if (published/"wall-weight-result.json").is_file():
+            loaded = json.loads((published/"wall-weight-result.json").read_bytes())
+            assert f"{loaded['gross_added_kN']:.3f} kN" in header_text
+            assert f"self-weight is {loaded['clip_root_gravity']['max_ratio']:.3f}" in header_text
+            record["wall_hardware_gross_kN"] = loaded["gross_added_kN"]
         if row["id"] == "IN_Ex5":
             pv = json.loads((args.validation / "hr/IN_Ex5/solar-capacity.json").read_bytes())
             if pv.get("retrofit"):
@@ -120,6 +126,10 @@ async def exercise(context, base, row, args):
                     current["failing_purlins"] == 0 and current["max_purlin_dc"] <= 1 and current["support_check_max_dc"] <= 1)
             else:
                 assert "fails" in record["decision"]
+            if (published/"solar-fly-stay-review.json").is_file():
+                fly = json.loads((published/"solar-fly-stay-review.json").read_bytes())
+                assert f"Installation hold at {fly['affected_stays']} rafter fly stays" in header_text
+                record["fly_stays_held"] = fly["affected_stays"]
         assert await header.locator("a[href]").count() >= 5
         await header.locator("summary").click()
         assert await header.locator("li").count() > 0

@@ -165,6 +165,29 @@ def notes(case, unit, validation):
             detail = read(folder/name)
             if detail["fitted"]:
                 yield f"The reissued connection schedule fits {detail['fitted']:,} of {detail[total]:,} {label} to verified receiving steel. The design ZIP records the fittings and the reasons for each remaining hold."
+    weight_path = folder/"wall-weight-result.json"
+    if weight_path.is_file():
+        weight = read(weight_path)
+        if weight["case"] != identity or weight["issued_handoff_sha256"] != case["sha256"]["handoff.json"]:
+            raise ValueError(f"{identity}: the wall hardware load check refers to a different handoff")
+        passed = (weight["passed_native_and_frozen_section_gates"] and weight["whole_building_weight_covers_hardware"]
+                  and weight["clip_root_gravity"]["passed"] and weight["additional_span_checks"]["passed"])
+        decision = "passed with the issued sections" if passed else "requires engineering review"
+        yield (f"The supplementary gravity and seismic check includes the full {weight['gross_added_kN']:.3f} kN "
+               f"of new wall hardware and {decision}. The maximum clip-root demand/capacity ratio including "
+               f"self-weight is {weight['clip_root_gravity']['max_ratio']:.3f}.")
+        yield weight["local_external_action"]
+    fly_path = folder/"solar-fly-stay-review.json"
+    if fly_path.is_file():
+        fly = read(fly_path)
+        if (fly["replacement"]["ifc_sha256"] != case["sha256"]["model.ifc"] or
+                fly["replacement"]["handoff_sha256"] != case["sha256"]["handoff.json"] or
+                fly["register_sha256"] != digest(folder/fly["register"])):
+            raise ValueError(f"{identity}: the fly-stay hold refers to a different model or register")
+        yield (f"Installation hold at {fly['affected_stays']} rafter fly stays. Their intersections with the replacement "
+               "purlins increased. The native two-bolt check assumes an 8 mm receiving plate. The modeled purlin flange "
+               "is 3 mm thick. Keep the affected stays in place until the engineer approves the toe connections and "
+               "temporary restraint. The installer note and the CSV in the design ZIP identify the affected work.")
     if identity in ("IN_Ex11", "IN_Ex20"):
         fins = read(validation/case["native_evidence"]).get("fin_end_details",{}).get("installed",[])
         if fins:
@@ -397,6 +420,18 @@ def validate_route(row, family):
 def reissue_index(cases, routes, revision, run_url=None):
     def anchor(path, label):
         return f'<a href="{escape(relative(path,ASSET),quote=True)}">{escape(label)}</a>'
+    cases = list(cases)
+    changes = [c["coordination_delta"] for c in cases if "coordination_delta" in c]
+    comparison = ""
+    if changes:
+        if len(changes) != len(cases):
+            raise ValueError("Incomplete building comparison for the reissue register")
+        previous, current, cleared, added, increased = (
+            sum(change[field] for change in changes) for field in ("before","after","cleared","added","larger")
+        )
+        comparison = (f"<p>The previous issue had {previous:,} intersecting member pairs. The current models have "
+                      f"{current:,}. The revisions cleared {cleared:,} pairs and introduced {added:,} new pairs. "
+                      f"{increased:,} existing pairs increased in overlap volume.</p>")
     rows = []
     for c in cases:
         options = [r for r in routes if r["id"] == c["id"]]
@@ -405,17 +440,19 @@ def reissue_index(cases, routes, revision, run_url=None):
         files = anchor(design,"Design")+" · "+anchor(delivery,"IFC and drawings")
         rows.append(f'<tr><th scope="row">{escape(c["id"])}</th><td>{escape(c["name"])}</td><td>{reports}</td>'
                     f'<td>{escape(c["coordination"])}</td><td>{escape(c["member_coordination"])}</td>'
-                    f'<td>{c["member_pairs"]:,}</td><td>{c["sheets"]:,}</td><td>{files}</td></tr>')
+                    + (f'<td>{c["coordination_delta"]["cleared"]:,}</td>' if changes else "")
+                    + f'<td>{c["member_pairs"]:,}</td><td>{c["sheets"]:,}</td><td>{files}</td></tr>')
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>India design reissue register</title><link rel="stylesheet" href="report.css">'
             '<main><p><a href="../../india.html">India examples</a></p><h1>India design reissue register</h1>'
-            f'<p>{escape(revision)}</p><p>The last two counts give overlapping pairs of steel members and drawing sheets. '
-            'Each building certificate identifies the members and measured volumes. Buildings on hold require the listed joints to be resolved before fabrication.</p>'
+            f'<p>{escape(revision)}</p>{comparison}<p>Each building certificate identifies both members in each intersecting pair and gives '
+            'the measured overlap volume. Buildings on hold require the listed joints to be resolved before fabrication.</p>'
             '<p><a href="reissue.json">Download the machine-readable register</a>'
             + (f' · <a href="{escape(run_url,quote=True)}">Verified main rebuild</a>' if run_url else "")
             + '</p><div style="overflow-x:auto"><table><thead>'
             '<tr><th>Building</th><th>Design</th><th>Engineering units</th><th>Design checks</th><th>Member fit</th>'
-            '<th>Intersecting pairs</th><th>Sheets</th><th>Files</th></tr></thead><tbody>'
+            + ('<th>Cleared pairs</th>' if changes else '')
+            + '<th>Intersecting pairs</th><th>Sheets</th><th>Files</th></tr></thead><tbody>'
             + "".join(rows) + '</tbody></table></div></main></html>\n')
 
 
