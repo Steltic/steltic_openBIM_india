@@ -116,7 +116,8 @@
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
     "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs.",
     "Pitched purlins sit on the modeled seats, with 75 mm workpoint setbacks on both sides of roof folds. Roof surfaces retain the architectural ridge and eave plan coordinates. Supplier flashing, ridge and valley closures, roof and gable transition, screw patterns, waterproofing and tolerances require coordination.",
-    "The nonwalkable horizontal ceiling diaphragm is attached to dedicated unbraced ceiling joists below the primary roof tie beams. Two shop-welded M10 studs per end transfer gravity. Ceiling/services and secondary steel draw on the declared roof allowances. Verify stud working load and tested in-plane diaphragm screw schedule before issue."
+    "The nonwalkable horizontal ceiling diaphragm is attached to dedicated unbraced ceiling joists below the primary roof tie beams. Two shop-welded M10 studs per end transfer gravity. Ceiling/services and secondary steel draw on the declared roof allowances. Verify stud working load and tested in-plane diaphragm screw schedule before issue.",
+    "Fitted nonbearing studs use drilled web clips. Feet bear on horizontal flanges and heads slide vertically at the scheduled pins. Full-height native stud demand and analytical grid are retained. Other ends await project details."
   ],
   "combined_load_sets": 26,
   "cfs_check_groups": [
@@ -1552,6 +1553,37 @@
         "demand_evaluated": true
       }
     ],
+    "diaphragm_classification": {
+      "computed_by_level": {
+        "1": {
+          "ratio": 1.112331421616677,
+          "dir": "Y",
+          "classification": "rigid"
+        },
+        "2": {
+          "ratio": 1.1240465161149047,
+          "dir": "Y",
+          "classification": "rigid"
+        },
+        "3": {
+          "ratio": 1.094487883567428,
+          "dir": "Y",
+          "classification": "rigid"
+        },
+        "4": {
+          "ratio": 1.0512747464306587,
+          "dir": "Y",
+          "classification": "rigid"
+        },
+        "5": {
+          "ratio": 0.933653298901917,
+          "dir": "X",
+          "classification": "rigid"
+        }
+      },
+      "computed_classification": "rigid",
+      "computed_ratio": 1.1240465161149047
+    },
     "collector_envelopes": {
       "applied_to_member_checks": true,
       "force_basis": "Largest absolute axial force per collector line and direction for unit wind or earthquake. Chords are enveloped per level and direction. Positive is compression. Native IS 800 beam checks combine axial force with flexure.",
@@ -3492,37 +3524,6 @@
           "native_element": 983
         }
       ]
-    },
-    "diaphragm_classification": {
-      "computed_by_level": {
-        "1": {
-          "ratio": 1.112331421616677,
-          "dir": "Y",
-          "classification": "rigid"
-        },
-        "2": {
-          "ratio": 1.1240465161149047,
-          "dir": "Y",
-          "classification": "rigid"
-        },
-        "3": {
-          "ratio": 1.094487883567428,
-          "dir": "Y",
-          "classification": "rigid"
-        },
-        "4": {
-          "ratio": 1.0512747464306587,
-          "dir": "Y",
-          "classification": "rigid"
-        },
-        "5": {
-          "ratio": 0.933653298901917,
-          "dir": "X",
-          "classification": "rigid"
-        }
-      },
-      "computed_classification": "rigid",
-      "computed_ratio": 1.1240465161149047
     }
   },
   "physical_layout": {
@@ -3545,9 +3546,9 @@
       "Pitched roof": 36
     },
     "part_counts": {
-      "plate": 6408,
-      "bolt": 24730,
-      "weld": 2328
+      "plate": 9484,
+      "bolt": 30882,
+      "weld": 14632
     },
     "joint_types": {
       "Column base": 70,
@@ -3556,7 +3557,9 @@
       "Beam end": 114,
       "Truss gusset": 100,
       "Purlin cleat": 582,
-      "Ceiling joist suspension": 432
+      "Ceiling joist suspension": 432,
+      "Stud slip head clip": 2140,
+      "Stud bearing foot clip": 936
     },
     "panel_openings": 0,
     "member_workpoint_top_mm": 16531.52107,
@@ -4047,9 +4050,9 @@
   ],
   "physical_member_count": 7458,
   "physical_panel_count": 471,
-  "connection_occurrences": 2758,
+  "connection_occurrences": 5834,
   "profile_count": 8,
-  "handoff_sha256": "96d46fca06117a84fa8ae28f9c628d80f57bfdce7714b9573799ff56a2005551",
+  "handoff_sha256": "e303473b526fef8ac2dea04d49d91dad2ca3abcac637c347668166e6d6a10a4c",
   "native_files": {
     "design/calc_package_cfs.json": "7ccf285d62f592c5849642b1ddd338c62e2adea415988ff9b64db8c18f03ba27",
     "cfg_snapshot.json": "374e5d423f93e84045b440d470c8d75aea95a0d77ad487cb6230be36e3bfadd2",
@@ -4096,6 +4099,7 @@
     "VB_x_kN": 434.72401128052974,
     "VB_y_kN": 509.65766693896626
   },
+  "native_warnings": [],
   "installed_bearings": {
     "Floor / WPB400X300X155.26 / CLR250X50X20X3.15": {
       "samples": 6408,
@@ -4122,5 +4126,21 @@
       "ceiling_top_below_datum_mm": 380.0
     }
   },
-  "native_warnings": []
+  "wall_guides": {
+    "stud_ends": 5120,
+    "fitted": 3076,
+    "ends": {
+      "head": 2140,
+      "foot": 936
+    },
+    "holds": {
+      "full single receiving flange unavailable": 836,
+      "another member, part or panel in clip envelope": 1208
+    }
+  },
+  "girt_clips": {
+    "girt_ends": 0,
+    "fitted": 0,
+    "holds": {}
+  }
 }

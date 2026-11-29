@@ -1,0 +1,113 @@
+{
+  "stud_ends": 602,
+  "fitted": 272,
+  "ends": {
+    "head": 224,
+    "foot": 48
+  },
+  "holds": {
+    "full single receiving flange unavailable": 210,
+    "another member, part or panel in clip envelope": 120
+  },
+  "types": {
+    "wall-guide:cfs:stud-S1-CLR100X60X20X3.15:H": {
+      "x1": -53.0,
+      "x2": -37.0,
+      "y1": 8.0,
+      "y2": 46.0,
+      "web_u": [
+        -30.0,
+        -26.85
+      ],
+      "v": 27.0,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        47.0,
+        125.0
+      ],
+      "height": 166.0,
+      "travel": 25.0,
+      "t": 16.0,
+      "dcs": {
+        "native_track_web_crippling": 0.10844485526033179,
+        "stud_sheet_fastener": 0.6315789473684211,
+        "stud_net_web_shear": 0.0359149751414945,
+        "plate_flexure": 0.16951350415512467,
+        "plate_bearing": 0.029648437500000003,
+        "plate_net_shear": 0.028829529889139865,
+        "pin_bending": 0.4888273498405414,
+        "root_weld_group": 0.7323170244723701
+      },
+      "service_shear_N": 1150.0,
+      "service_axial_N": 462.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S2-CLR100X60X20X3.15:H": {
+      "x1": -53.0,
+      "x2": -37.0,
+      "y1": 8.0,
+      "y2": 46.0,
+      "web_u": [
+        -30.0,
+        -26.85
+      ],
+      "v": 27.0,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        47.0,
+        125.0
+      ],
+      "height": 166.0,
+      "travel": 25.0,
+      "t": 16.0,
+      "dcs": {
+        "native_track_web_crippling": 0.13144830940646277,
+        "stud_sheet_fastener": 0.6315789473684211,
+        "stud_net_web_shear": 0.04353330320181151,
+        "plate_flexure": 0.2054651073407203,
+        "plate_bearing": 0.03593648437500001,
+        "plate_net_shear": 0.03494389714128006,
+        "pin_bending": 0.5925012547328093,
+        "root_weld_group": 0.887631913401771
+      },
+      "service_shear_N": 1393.9,
+      "service_axial_N": 560.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S2-CLR100X60X20X3.15:F": {
+      "x1": -45.0,
+      "x2": -37.0,
+      "y1": 8.0,
+      "y2": 46.0,
+      "web_u": [
+        -30.0,
+        -26.85
+      ],
+      "v": 27.0,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        22.0,
+        50.0
+      ],
+      "height": 66.0,
+      "travel": 0.0,
+      "t": 8.0,
+      "dcs": {
+        "native_track_web_crippling": 0.13144830940646277,
+        "stud_sheet_fastener": 0.6315789473684211,
+        "stud_net_web_shear": 0.04353330320181151,
+        "plate_flexure": 0.1720172991689751,
+        "plate_bearing": 0.07187296875000002,
+        "plate_net_shear": 0.06988779428256012,
+        "pin_bending": 0.44951452659216157,
+        "root_weld_group": 0.7390891911463936
+      },
+      "service_shear_N": 1393.9,
+      "service_axial_N": 560.0,
+      "fy_MPa": 250.0
+    }
+  }
+}

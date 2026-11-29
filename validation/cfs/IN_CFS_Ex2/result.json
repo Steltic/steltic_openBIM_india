@@ -115,7 +115,8 @@
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
     "Pitched purlins sit on the modeled seats, with 75 mm workpoint setbacks on both sides of roof folds. Roof surfaces retain the architectural ridge and eave plan coordinates. Supplier flashing, ridge and valley closures, roof and gable transition, screw patterns, waterproofing and tolerances require coordination.",
-    "Srinagar airlock outer roof rises from 3500 to 3600 mm. Its native paired joists bear on tapered seats over continuous front/back rims. The level steel condenser grating is at least 600 mm above the insulated roof. Machine-cut shoes fit onto actual pitched rafter flanges. The 5 kN equipment load bears on the main platform beams; verify equipment foot placement and cross-bar point-load distribution."
+    "Srinagar airlock outer roof rises from 3500 to 3600 mm. Its native paired joists bear on tapered seats over continuous front/back rims. The level steel condenser grating is at least 600 mm above the insulated roof. Machine-cut shoes fit onto actual pitched rafter flanges. The 5 kN equipment load bears on the main platform beams; verify equipment foot placement and cross-bar point-load distribution.",
+    "Fitted girts retain the original frame axes and native full-span actions. The packed cleat bears on the actual column web or flange. Eave struts and unresolved attachments retain their source disposition."
   ],
   "combined_load_sets": 31,
   "cfs_check_groups": [
@@ -1405,6 +1406,7 @@
         "demand_evaluated": true
       }
     ],
+    "diaphragm_classification": {},
     "collector_envelopes": {
       "applied_to_member_checks": true,
       "force_basis": "Largest absolute axial force per collector line and direction for unit wind or earthquake. Chords are enveloped per level and direction. Positive is compression. Native IS 800 beam checks combine axial force with flexure.",
@@ -1464,8 +1466,7 @@
           "native_element": 95
         }
       ]
-    },
-    "diaphragm_classification": {}
+    }
   },
   "physical_layout": {
     "roles": {
@@ -1497,9 +1498,9 @@
       "Condenser platform": 1
     },
     "part_counts": {
-      "plate": 4341,
-      "bolt": 8004,
-      "weld": 5328
+      "plate": 5101,
+      "bolt": 8764,
+      "weld": 6848
     },
     "joint_types": {
       "Column base": 40,
@@ -1511,7 +1512,8 @@
       "Purlin cleat": 1292,
       "Cold-store thermal clip strip": 646,
       "Airlock thermal clip strip": 11,
-      "Condenser post headplate": 4
+      "Condenser post headplate": 4,
+      "Girt packed shear cleat": 380
     },
     "panel_openings": 160,
     "member_workpoint_top_mm": 9647.465971951093,
@@ -1965,9 +1967,9 @@
   ],
   "physical_member_count": 1924,
   "physical_panel_count": 82,
-  "connection_occurrences": 2475,
+  "connection_occurrences": 2855,
   "profile_count": 16,
-  "handoff_sha256": "69a1dde85134f43465a7b9a9b5b0004196460b9fcdadcb1ba1902c542df76af8",
+  "handoff_sha256": "be4c81162db0387fe525cacad3f2870f0f82e7042c1f0118af6f3255b11e5d6a",
   "native_files": {
     "design/calc_package_cfs.json": "785cbdd7ab17e1090f2e5c22f736169cbb6684fa63dca01d9bed3bf4f0783b4b",
     "cfg_snapshot.json": "2c1a8d7e6bd2d2111b539527fb22b98d55fb904930145149c005a69633378393",
@@ -2014,6 +2016,7 @@
     "VB_x_kN": 44.1552384,
     "VB_y_kN": 211.26887727566404
   },
+  "native_warnings": [],
   "installed_bearings": {
     "Pitched roof 0.0000/-0.0948/0.9955 / WPB650X300X293.39 / 2xCLR200X50X20X3.15": {
       "measured_workline_conditions": 684,
@@ -2051,5 +2054,14 @@
       "minimum_cap_plate_mm": 12
     }
   },
-  "native_warnings": []
+  "wall_guides": {
+    "stud_ends": 0,
+    "fitted": 0,
+    "holds": {}
+  },
+  "girt_clips": {
+    "girt_ends": 380,
+    "fitted": 380,
+    "holds": {}
+  }
 }
