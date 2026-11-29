@@ -126,7 +126,8 @@
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
-    "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs."
+    "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs.",
+    "Fitted nonbearing studs use drilled web clips. Feet bear on horizontal flanges and heads slide vertically at the scheduled pins. Full-height native stud demand and analytical grid are retained. Other ends await project details."
   ],
   "combined_load_sets": 26,
   "cfs_check_groups": [
@@ -3737,15 +3738,17 @@
       "Roof": 40
     },
     "part_counts": {
-      "plate": 11704,
-      "bolt": 194712,
-      "weld": 1664
+      "plate": 14680,
+      "bolt": 200664,
+      "weld": 13568
     },
     "joint_types": {
       "Column base": 81,
       "Beam shear connection": 1596,
       "Brace end": 2128,
-      "Purlin cleat": 416
+      "Purlin cleat": 416,
+      "Stud bearing foot clip": 1116,
+      "Stud slip head clip": 1860
     },
     "panel_openings": 0,
     "member_workpoint_top_mm": 23455.0,
@@ -4272,9 +4275,9 @@
   ],
   "physical_member_count": 9223,
   "physical_panel_count": 548,
-  "connection_occurrences": 4221,
+  "connection_occurrences": 7197,
   "profile_count": 6,
-  "handoff_sha256": "c77716d6c7b5925b6180e215d2218445732ac871cf5c0b8ac2236bde1991aa84",
+  "handoff_sha256": "0a7490b223fba001da5be82ffcbbded70debdad9f95366c39f9df723f60136ea",
   "native_files": {
     "design/calc_package_cfs.json": "26f4f9ea9ec69bd873e5c4275d4a18fc494f4197118a8a2daaaa1614a3a56ad3",
     "cfg_snapshot.json": "a19c1999a5b48e50f48e5c1c1a08db95ba31ac1eefd9bf8cb572860244a5f478",
@@ -4348,5 +4351,22 @@
       "min_panel_underside_offset_mm": 310.0,
       "max_panel_underside_offset_mm": 310.0
     }
+  },
+  "wall_guides": {
+    "stud_ends": 6840,
+    "fitted": 2976,
+    "ends": {
+      "foot": 1116,
+      "head": 1860
+    },
+    "holds": {
+      "full single receiving flange unavailable": 440,
+      "another member, part or panel in clip envelope": 3424
+    }
+  },
+  "girt_clips": {
+    "girt_ends": 0,
+    "fitted": 0,
+    "holds": {}
   }
 }
