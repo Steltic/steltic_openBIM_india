@@ -9,6 +9,10 @@ on:
         description: Prepare a new IFC review issue using the approved PDF and frozen design
         type: boolean
         default: false
+      prepare_coordinated_issue:
+        description: Rebuild drawings and IFCs from revised handoffs for a new acceptance index
+        type: boolean
+        default: false
       include_deliveries:
         description: Include the independently checked drawing and model files in downloadable artifacts
         type: boolean
@@ -26,7 +30,7 @@ jobs:
       - run: python -m pip install '.[test]'
       - run: python -m pytest -q
       - name: Check the published building archives and visual review
-        if: github.event_name != 'workflow_dispatch' || !inputs.prepare_review_issue
+        if: github.event_name != 'workflow_dispatch' || (!inputs.prepare_review_issue && !inputs.prepare_coordinated_issue)
         run: python tools/verify_release.py
 
   examples:
@@ -68,7 +72,12 @@ jobs:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
           PREPARE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.prepare_review_issue }}
+          COORDINATED: ${{ github.event_name == 'workflow_dispatch' && inputs.prepare_coordinated_issue }}
         run: |
+          if [[ "$PREPARE_REVIEW" == "true" && "$COORDINATED" == "true" ]]; then
+            echo "Select one drawing issue mode." >&2
+            exit 2
+          fi
           cases=()
           for (( n=FIRST; n<=LAST; n++ )); do
             cases+=(--case "$FAMILY:$n")
@@ -77,7 +86,7 @@ jobs:
             cases+=(--preserve-issued-drawings)
           fi
           python tools/validate_examples.py --output "$RUNNER_TEMP/deliveries" "${cases[@]}"
-          if [[ "$PREPARE_REVIEW" != "true" ]]; then
+          if [[ "$PREPARE_REVIEW" != "true" && "$COORDINATED" != "true" ]]; then
             python tools/verify_release.py --rebuild "$RUNNER_TEMP/deliveries"/validation*.json
           fi
       - uses: actions/upload-artifact@v4
