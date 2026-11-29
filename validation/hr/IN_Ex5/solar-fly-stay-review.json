@@ -10,8 +10,8 @@
     "handoff_sha256": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad"
   },
   "replacement": {
-    "certificate_sha256": "aa161fd3bb8a6ef8ff2a484d0ebb9dedea05df8124d13115773f827f748092b6",
-    "ifc_sha256": "b1fd405345de98393c73b7be9ee0db4d52540d9ba933df7e862da9a26c6cdf73",
+    "certificate_sha256": "a9dd200a8274d0de60367fb5c447f31e264f64e667fe1b7e9bfc51eaacebb389",
+    "ifc_sha256": "eda9b660b55c559cfb821755a7cddb6902e9e9d95b3b802208d8a4180fad856a",
     "handoff_sha256": "61c372961170acf5595c2c299a1ed990cf3b47bb9f2df0abb5e02a9d339967b6"
   },
   "native_calc_package_sha256": "cb94622cd68a003de41f68f5035aa536ba7b069ae2465b7293702085a2f4511a",

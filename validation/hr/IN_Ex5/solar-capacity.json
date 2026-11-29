@@ -413,8 +413,8 @@
     "affected_purlins": 66,
     "maximum_increase_mm3": 748.408,
     "previous_ifc_sha256": "2ad43224aec06cfe2eeae35f570c9e16439f73b736bf806ec7bec14b20fdfa2b",
-    "replacement_ifc_sha256": "b1fd405345de98393c73b7be9ee0db4d52540d9ba933df7e862da9a26c6cdf73",
-    "assessment_sha256": "a07b6cf0df477dc17a42c1f883c638349a205aa5275495754e5ad0d47c07701b",
+    "replacement_ifc_sha256": "eda9b660b55c559cfb821755a7cddb6902e9e9d95b3b802208d8a4180fad856a",
+    "assessment_sha256": "e9ad375da4264d23dc4728384b7dd476d77973337c9aabd0ca42d89c03cee7db",
     "register_sha256": "0ded27806ba78696699a98e2f27fa803d2cca2a280d0346ff6e73144edc6bb68"
   }
 }
