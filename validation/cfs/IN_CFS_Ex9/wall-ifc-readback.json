@@ -1,0 +1,110 @@
+{
+  "case": "IN_CFS_Ex9",
+  "ifc_sha256": "874d56305277f0a359a03d9294d19fd184dfa553ae0144cc60e5cae3de48beb6",
+  "handoff_sha256": "c4d82fc722812797f64f0943fd4d9e23f96b3045a0479c718357bb8aa3e39e4c",
+  "hardware_fit_status": "pass",
+  "length_unit": "mm",
+  "member_coordination": {
+    "status": "hold",
+    "members": 5411,
+    "positive_volume_pairs": 10307,
+    "volume_tolerance_mm3": 1.0
+  },
+  "exhaustive_checks": {
+    "fitted_joints": 1844,
+    "joints_by_type": {
+      "Stud slip head clip": 1176,
+      "Stud bearing foot clip": 668
+    },
+    "joint_receiver_relationship_sets_checked": 1844,
+    "pin_axes": 3688,
+    "unique_through_web_bores": 3688,
+    "plate_apertures_traversed_and_both_faces_reached": 3688,
+    "maximum_joint_position_difference_mm": 0.0,
+    "maximum_frozen_pin_bore_endpoint_or_diameter_difference_mm": 0.0,
+    "maximum_pin_to_bore_axis_distance_mm": 0.0,
+    "minimum_radial_web_clearance_mm": 0.75,
+    "minimum_radial_plate_aperture_clearance_mm": 0.7398283620693746,
+    "minimum_pin_reach_beyond_nominal_web_bore_mm": 2.0
+  },
+  "sampled_solid_checks": {
+    "selection": "One installed joint per registered detail ID in this building.",
+    "installed_joints": 7,
+    "weld_root_lines": 28,
+    "pin_and_bore_lines": 14,
+    "maximum_root_to_receiver_distance_mm": 0.0,
+    "maximum_member_end_gap_difference_mm": 0.0,
+    "minimum_web_stock_length_before_drilling_mm": 2.0,
+    "maximum_residual_steel_path_through_apertures_mm": 0.0,
+    "minimum_radial_plate_aperture_clearance_mm": 0.7398283620693746,
+    "specimens": [
+      {
+        "detail_id": "wall-guide:cfs:stud-S1-CLR90X50X15X2:H",
+        "joint_mark": "WG-M01538-H",
+        "supported_member_mark": "M01538",
+        "receiver_mark": "M00249",
+        "measured_member_end_gap_mm": 25.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S2-CLR90X50X15X2:F",
+        "joint_mark": "WG-M02808-F",
+        "supported_member_mark": "M02808",
+        "receiver_mark": "M00249",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S2-CLR90X50X15X2:H",
+        "joint_mark": "WG-M02808-H",
+        "supported_member_mark": "M02808",
+        "receiver_mark": "M00389",
+        "measured_member_end_gap_mm": 25.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S3-CLR90X50X15X2:F",
+        "joint_mark": "WG-M03960-F",
+        "supported_member_mark": "M03960",
+        "receiver_mark": "M00389",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S3-CLR90X50X15X2:H",
+        "joint_mark": "WG-M03960-H",
+        "supported_member_mark": "M03960",
+        "receiver_mark": "M00529",
+        "measured_member_end_gap_mm": 25.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S4-CLR90X50X15X2:F",
+        "joint_mark": "WG-M04720-F",
+        "supported_member_mark": "M04720",
+        "receiver_mark": "M00529",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S4-CLR90X50X15X2:H",
+        "joint_mark": "WG-M04720-H",
+        "supported_member_mark": "M04720",
+        "receiver_mark": "M00669",
+        "measured_member_end_gap_mm": 25.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      }
+    ]
+  },
+  "measurement_limits": {
+    "maximum_joint_position_or_frozen_pin_bore_endpoint_or_diameter_difference_mm": 0.021,
+    "maximum_pin_to_bore_axis_distance_mm": 0.021,
+    "minimum_radial_web_clearance_exclusive_mm": 0.0,
+    "minimum_radial_plate_aperture_clearance_exclusive_mm": 0.045,
+    "allowable_pin_reach_shortfall_at_discrete_face_mm": 0.021,
+    "minimum_absolute_pin_plate_normal_cosine": 0.999,
+    "maximum_sampled_end_plane_or_weld_receiver_distance_mm": 0.031,
+    "minimum_sampled_initial_web_stock_length_exclusive_mm": 0.1,
+    "maximum_sampled_residual_steel_path_exclusive_mm": 0.05
+  }
+}

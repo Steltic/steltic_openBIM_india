@@ -1,0 +1,102 @@
+{
+  "case": "IN_CFS_Ex13",
+  "ifc_sha256": "00779d7e694da4866d1a2edf888ebd3a674e7b5c57f623107b317a2658a4a4ad",
+  "handoff_sha256": "21a3011eaf4e69861314d856ca666e1a8f9ae51a9a17346f6e54b6cbee623e9f",
+  "hardware_fit_status": "pass",
+  "length_unit": "mm",
+  "member_coordination": {
+    "status": "hold",
+    "members": 14138,
+    "positive_volume_pairs": 59599,
+    "volume_tolerance_mm3": 1.0
+  },
+  "exhaustive_checks": {
+    "fitted_joints": 4668,
+    "joints_by_type": {
+      "Stud bearing foot clip": 1840,
+      "Girt packed shear cleat": 2828
+    },
+    "joint_receiver_relationship_sets_checked": 4668,
+    "pin_axes": 9336,
+    "unique_through_web_bores": 9336,
+    "plate_apertures_traversed_and_both_faces_reached": 14992,
+    "maximum_joint_position_difference_mm": 0.0,
+    "maximum_frozen_pin_bore_endpoint_or_diameter_difference_mm": 2.2737367544323206e-13,
+    "maximum_pin_to_bore_axis_distance_mm": 0.0,
+    "minimum_radial_web_clearance_mm": 0.75,
+    "minimum_radial_plate_aperture_clearance_mm": 0.7398283620694599,
+    "minimum_pin_reach_beyond_nominal_web_bore_mm": 2.0
+  },
+  "sampled_solid_checks": {
+    "selection": "One installed joint per registered detail ID in this building.",
+    "installed_joints": 6,
+    "weld_root_lines": 24,
+    "pin_and_bore_lines": 12,
+    "maximum_root_to_receiver_distance_mm": 0.0,
+    "maximum_member_end_gap_difference_mm": 0.0,
+    "minimum_web_stock_length_before_drilling_mm": 2.0,
+    "maximum_residual_steel_path_through_apertures_mm": 0.0,
+    "minimum_radial_plate_aperture_clearance_mm": 0.7398283620694599,
+    "specimens": [
+      {
+        "detail_id": "wall-guide:cfs:stud-S2-CLR80X50X15X2:F",
+        "joint_mark": "WG-M05218-F",
+        "supported_member_mark": "M05218",
+        "receiver_mark": "M00706",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S3-CLR80X50X15X2:F",
+        "joint_mark": "WG-M07366-F",
+        "supported_member_mark": "M07366",
+        "receiver_mark": "M00926",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S4-CLR80X50X15X2:F",
+        "joint_mark": "WG-M09514-F",
+        "supported_member_mark": "M09514",
+        "receiver_mark": "M01146",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S5-CLR80X50X15X2:F",
+        "joint_mark": "WG-M11662-F",
+        "supported_member_mark": "M11662",
+        "receiver_mark": "M01366",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S6-CLR80X50X15X2:F",
+        "joint_mark": "WG-M13030-F",
+        "supported_member_mark": "M13030",
+        "receiver_mark": "M01586",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "girt-clip:cfs:girt-CLR120X50X20X3.15:u1",
+        "joint_mark": "GC-M03028-1",
+        "supported_member_mark": "M03028",
+        "receiver_mark": "M00001",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      }
+    ]
+  },
+  "measurement_limits": {
+    "maximum_joint_position_or_frozen_pin_bore_endpoint_or_diameter_difference_mm": 0.021,
+    "maximum_pin_to_bore_axis_distance_mm": 0.021,
+    "minimum_radial_web_clearance_exclusive_mm": 0.0,
+    "minimum_radial_plate_aperture_clearance_exclusive_mm": 0.045,
+    "allowable_pin_reach_shortfall_at_discrete_face_mm": 0.021,
+    "minimum_absolute_pin_plate_normal_cosine": 0.999,
+    "maximum_sampled_end_plane_or_weld_receiver_distance_mm": 0.031,
+    "minimum_sampled_initial_web_stock_length_exclusive_mm": 0.1,
+    "maximum_sampled_residual_steel_path_exclusive_mm": 0.05
+  }
+}
