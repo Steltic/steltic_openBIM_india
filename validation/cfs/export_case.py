@@ -75,6 +75,8 @@ def export(b,engine,job,target):
         from cold_store import install
         annex,conditions=install(layout,package)
         samples.extend(annex);bearing.update(conditions)
+    from wall_guides import fit as fit_wall_guides
+    wall_guides=fit_wall_guides(layout,package,cfg)
     handoff=write_handoff(job,layout)
     raw=handoff.read_bytes()
     model=json.loads(raw)
@@ -136,6 +138,8 @@ def export(b,engine,job,target):
     if samples:
         dump(target/"bearing-samples.json",samples)
         summary["installed_bearings"]=bearing
+    dump(target/"wall-guides.json",wall_guides)
+    summary["wall_guides"]={k:v for k,v in wall_guides.items() if k!="types"}
     dump(target/"result.json",summary)
     print(cfg["name"],status["status"],len(model["members"]),"members",summary["handoff_sha256"][:12],flush=True)
 

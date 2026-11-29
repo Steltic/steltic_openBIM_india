@@ -107,7 +107,8 @@
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
-    "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs."
+    "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs.",
+    "Fitted nonbearing studs use drilled web clips. Feet bear on horizontal flanges and heads slide vertically at the scheduled pins. Full-height native stud demand and analytical grid are retained. Other ends await project details."
   ],
   "combined_load_sets": 26,
   "cfs_check_groups": [
@@ -1442,6 +1443,7 @@
         "demand_evaluated": true
       }
     ],
+    "diaphragm_classification": {},
     "collector_envelopes": {
       "applied_to_member_checks": true,
       "force_basis": "Largest absolute axial force per collector line and direction for unit wind or earthquake. Chords are enveloped per level and direction. Positive is compression. Native IS 800 beam checks combine axial force with flexure.",
@@ -2023,8 +2025,7 @@
           "native_element": 121
         }
       ]
-    },
-    "diaphragm_classification": {}
+    }
   },
   "physical_layout": {
     "roles": {
@@ -2041,15 +2042,17 @@
       "Roof": 4
     },
     "part_counts": {
-      "plate": 776,
-      "bolt": 6444,
-      "weld": 112
+      "plate": 1192,
+      "bolt": 7276,
+      "weld": 1776
     },
     "joint_types": {
       "Column base": 9,
       "Beam shear connection": 96,
       "Brace end": 128,
-      "Purlin cleat": 28
+      "Purlin cleat": 28,
+      "Stud slip head clip": 272,
+      "Stud bearing foot clip": 144
     },
     "panel_openings": 0,
     "member_workpoint_top_mm": 12325.0,
@@ -2474,9 +2477,9 @@
   ],
   "physical_member_count": 748,
   "physical_panel_count": 48,
-  "connection_occurrences": 261,
+  "connection_occurrences": 677,
   "profile_count": 6,
-  "handoff_sha256": "a0a641235de6381c66ef8d389627d5f90880bb63a46d95af3d38eb099334b188",
+  "handoff_sha256": "5baa980f8576053ffc1c82cdab2d09a8808d16244d7c030ceb08c7a285a92dec",
   "native_files": {
     "design/calc_package_cfs.json": "7dbfa695e9e7fd04571c38a2fbe79ec7308a80cd8c7680e256703a1270005b9a",
     "cfg_snapshot.json": "911889e50b8c42c66851bbb15d8be246aec93220e7e70abbac790b1ce968099f",
@@ -2523,6 +2526,7 @@
     "VB_x_kN": 78.36982280003421,
     "VB_y_kN": 112.78900334252592
   },
+  "native_warnings": [],
   "installed_bearings": {
     "Floor / WPB360X300X163 / CLR150X50X20X3.15": {
       "samples": 372,
@@ -2535,5 +2539,16 @@
       "max_panel_underside_offset_mm": 450.0
     }
   },
-  "native_warnings": []
+  "wall_guides": {
+    "stud_ends": 800,
+    "fitted": 416,
+    "ends": {
+      "head": 272,
+      "foot": 144
+    },
+    "holds": {
+      "full single receiving flange unavailable": 156,
+      "another member, part or panel in clip envelope": 228
+    }
+  }
 }
