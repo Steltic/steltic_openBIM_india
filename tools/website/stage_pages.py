@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 import posixpath
 import re
 import shutil
+import subprocess
 from string import Template
 import tarfile
 from urllib.parse import urlsplit, unquote
@@ -17,9 +18,7 @@ from scene import digest
 
 HERE = Path(__file__).resolve().parent
 ASSET = PurePosixPath("solutions_india/openbim")
-VALIDATED_REVISION = "b566ee4913989b0bc4ba58926b6162d7ed50640f"
 REPO = "https://github.com/Steltic/steltic_openBIM_india"
-PROOF = f"{REPO}/blob/{VALIDATED_REVISION}/validation"
 MATHJAX_TGZ = "1b9c0a1c44df864e915690558e72adb9cc5203360daefd385084ced3b6c64c09"
 DOWNLOAD_FIELDS = ("std", "reactions", "bom", "anchors")
 ASSET_NAMES = {"model.std", "design/anchor_bolt_plan.svg", "design/bom.csv", "design/reactions.csv"}
@@ -128,8 +127,18 @@ def runtime(args):
     }
 
 
-def archive_url(case):
-    return f"https://raw.githubusercontent.com/Steltic/steltic_openBIM_india/{VALIDATED_REVISION}/validation/{case['archive']}"
+def release_revision(directory, revision=None):
+    if revision is None:
+        revision = subprocess.check_output(
+            ["git", "-C", str(directory), "log", "-1", "--format=%H", "--", "acceptance.json"], text=True
+        ).strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Specify the published India commit with --validation-revision")
+    return revision
+
+
+def archive_url(case, revision):
+    return f"https://raw.githubusercontent.com/Steltic/steltic_openBIM_india/{revision}/validation/{case['archive']}"
 
 
 def notes(case, unit):
@@ -147,7 +156,7 @@ def notes(case, unit):
         yield f"The complete-building IFC records {joint['ifc_gap_mm']:g} mm clear at separation joint {joint['id']}. The two sides are independent structural units."
 
 
-def report_header(case, row, destination, directory, val, companion):
+def report_header(case, row, destination, directory, val, companion, revision):
     unit = row["unit"]
     module = case["module"].lower()
 
@@ -155,6 +164,7 @@ def report_header(case, row, destination, directory, val, companion):
         return escape(relative(path, directory), quote=True)
 
     panel = case["coordination"]
+    proof = f"{REPO}/blob/{revision}/validation"
     title = "Building coordination requires review"
     sections = []
     if companion:
@@ -172,8 +182,10 @@ def report_header(case, row, destination, directory, val, companion):
             f"With the existing sections, the last passing uniform-load trial was {pv['last_passing_kNm2']:g} kN/m² and the first failing trial was {pv['first_failing_kNm2']:g} kN/m². Strengthening or a revised array requires a further design check.",
         ]
     sections.extend(notes(case, unit))
+    if case.get("member_coordination") == "hold":
+        sections.append(f"The IFC is on coordination hold with {case['member_pairs']:,} intersecting member pairs. The certificate in the download lists their marks and overlap volumes.")
     engineering = "".join(f"<p>{escape(s)}</p>" for s in sections)
-    download = escape(archive_url(case), quote=True)
+    download = escape(archive_url(case, revision), quote=True)
     links = [
         f'<a class="current-model" href="{link(destination / "viewer_3d.html")}">Physical model</a>',
         f'<a href="{link(destination / "analysis.html")}">Analytical view</a>',
@@ -185,7 +197,7 @@ def report_header(case, row, destination, directory, val, companion):
         links.append(
             f'<a href="{link(ASSET / "solar-installer-note.pdf")}">PV assessment for the installer (PDF)</a>'
         )
-    links.append(f'<a href="{PROOF}/{case["native_evidence"]}">Design evidence</a>')
+    links.append(f'<a href="{proof}/{case["native_evidence"]}">Design evidence</a>')
     out = case["outstanding_checks"]
     items = "".join(
         f'<li><strong>{escape(v["status"].capitalize())}</strong> · {escape(v["description"].replace("supplier and foundation EOR", "the supplier and the engineer responsible for the foundations"))}'
@@ -205,7 +217,7 @@ def report_header(case, row, destination, directory, val, companion):
         f'<section id="coordination" class="publication {panel}" aria-label="Issued design and building coordination"><h2>{title}</h2>{engineering}'
         f'<p class="minor">Whole-building coordination checks: {summary}. Connections awaiting shop geometry: {joints:,}.</p><nav>{"".join(links)}</nav>'
         f"<details><summary>Open checks and assumptions for the whole building</summary><ul>{items}</ul><h3>Design assumptions</h3><ul>{assumptions}</ul></details>"
-        f'<p class="minor">{escape(case["id"])} · {escape(unit)} · <a href="{PROOF}/{module}/README.md">Reproduce the native calculation</a></p></section>'
+        f'<p class="minor">{escape(case["id"])} · {escape(unit)} · <a href="{proof}/{module}/README.md">Reproduce the native calculation</a></p></section>'
     )
 
 
@@ -249,11 +261,11 @@ def prepare_report(args, case, row, src, dest, parent, companion=False):
     family = case["module"].lower()
     native = native.replace(
         old,
-        f'The per-job editable input file was absent in the native check. The versioned input recipe and replay procedure are available in the <a href="{PROOF}/{family}/README.md">design reproduction guide</a>.',
+        f'The per-job editable input file was absent in the native check. The versioned input recipe and replay procedure are available in the <a href="{REPO}/blob/{args.validation_revision}/validation/{family}/README.md">design reproduction guide</a>.',
     )
     content, n = re.subn(
         r"</h1>",
-        lambda m: m.group() + report_header(case, row, parent, dest, args.validation, companion),
+        lambda m: m.group() + report_header(case, row, parent, dest, args.validation, companion, args.validation_revision),
         native,
         count=1,
         flags=re.I,
@@ -326,6 +338,7 @@ def validate_route(row, family):
 
 
 def prepare(args):
+    args.validation_revision = release_revision(args.validation, args.validation_revision)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .·/-]{0,119}", args.revision):
         raise ValueError("Specify a short publication revision")
     cases = {c["id"]: c for c in read(args.validation / "acceptance.json")["cases"]}
@@ -381,6 +394,11 @@ def prepare(args):
             raise FileNotFoundError(scene)
         written.add(scene)
         title = HR_TITLES[case["number"] - 1] if family == "HR" else entry["title"].split(" · ", 1)[-1]
+        decision = "Coordination under review"
+        if case["coordination"] == "fail":
+            decision = "PV purlin check fails · D/C 1.025"
+        elif case.get("member_coordination") == "hold":
+            decision = f"IFC coordination hold · {case['member_pairs']:,} intersecting pairs"
         info = {
             "title": title,
             "case_display": f"{family} example {case['number']}",
@@ -391,13 +409,9 @@ def prepare(args):
             "assets": relative(ASSET, dest),
             "scene": relative(scene, dest),
             "home": relative("india.html", dest),
-            "download": archive_url(case),
+            "download": archive_url(case, args.validation_revision),
             "status": case["coordination"],
-            "decision": (
-                "PV purlin check fails · D/C 1.025"
-                if case["coordination"] == "fail"
-                else "Coordination under review"
-            ),
+            "decision": decision,
             "analysis_label": (
                 "Portal elevation & checks" if case["id"] == "IN_CFS_Ex3" else "Analytical model"
             ),
@@ -464,6 +478,7 @@ if __name__ == "__main__":
     ):
         parser.add_argument("--" + key, required=True, type=Path)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--validation-revision", help="Published India commit for a copied validation directory, defaults to the commit of the checked-out acceptance index")
     parser.add_argument(
         "--pages-only",
         action="store_true",

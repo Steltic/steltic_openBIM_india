@@ -45,6 +45,7 @@ function record(row) {
   title.textContent = row.label;
   const fields = [row.kind, new Date(row.created).toLocaleString()];
   if (row.artifact_check) fields.push("Artifact check " + row.artifact_check, "Design " + row.engineering);
+  if (row.member_coordination) fields.push("Member coordination " + row.member_coordination + " (" + row.member_pairs + " intersecting pairs)");
   detail.textContent = fields.join(" · ");
   node.append(title, detail);
   downloadLinks(row, node);

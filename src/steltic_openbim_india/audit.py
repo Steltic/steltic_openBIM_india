@@ -67,7 +67,11 @@ def audit(handoff, delivery):
         expect(details.get("separation_joints")==ifc.get("separation_joints"),"drawing/IFC separation schedule",source["project"]["id"])
         expect(details.get("interunit_plate_clashes")==ifc.get("declared_plate_clashes"),"drawing/IFC clash schedule",source["project"]["id"])
         expect(details.get("bolt_plate_fit")==ifc.get("bolt_plate_fit"),"drawing/IFC bolt fit schedule",source["project"]["id"])
-    return {"certificate_version":"1.0", "project":source["project"]["id"], "artifact_status":"fail" if counts else "pass",
+    member_fit=ifc.get("member_intersections",{}).get("status","unverified")
+    if ifc.get("end_fits_held_for_bearings") or ifc.get("end_fits_held_for_fin_support"):
+        member_fit="hold"
+    return {"certificate_version":"1.1", "project":source["project"]["id"], "artifact_status":"fail" if counts else "pass",
+            "member_coordination":member_fit, "member_issue_hold":bool(counts) or member_fit!="clear",
             "design_status":design, "source_check_counts":dict(checks), "located_joints_without_parts":unresolved_joints,
             "scope":"Source-to-output agreement. Design status summarizes supplied checks and outstanding connection geometry. "
                     "Acceptance against the building brief is recorded separately in the case validation.",
@@ -81,8 +85,8 @@ def main():
     args = parser.parse_args()
     report = audit(args.handoff,args.delivery)
     (args.delivery/"certificate.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    print(f"{report['project']}: artifacts {report['artifact_status']}, design {report['design_status']}")
-    return int(report["artifact_status"] != "pass")
+    print(f"{report['project']}: artifacts {report['artifact_status']}, design {report['design_status']}, member coordination {report['member_coordination']}")
+    return int(report["member_issue_hold"])
 
 
 if __name__=="__main__":

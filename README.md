@@ -53,6 +53,14 @@ Under **Request register and drawing revisions**, choose a drawing set, name the
 
 `artifact_status` reports agreement between the saved delivery and the input handoff. `design_status` incorporates the supplied native and coordination checks, including open connection details and inter-unit clashes. The [validation index](validation/README.md) also gives the native engine decision and dimensional controls measured against each building brief. Use the applicable decisions together when issuing a model.
 
+### Member intersections
+
+The IFC exporter fits physical ends to the recorded faces of portal end plates, column division plates and fully supported paired beam fins. At fin connections it checks the full root strip against the receiver section, including changes of column section at a storey joint. The independent reader probes the saved fin and column solids at each accepted root. The analytical axes and native profiles retain their source geometry. The certificate identifies cuts withheld for existing bearings and records the supported height of each incomplete fin root.
+
+The independent reader intersects the placed material of every beam, column and structural member, including machined openings. Face contact has zero volume. Each pair above 1 mm³ is listed by occurrence ID and volume in `certificate.json` under `readback.ifc.member_intersections`. A coordination hold produces a nonzero exit code from `deliver`, `deliver-job` and the detached audit. Use `--for-review` on a delivery command to obtain a checked review copy. The saved certificate and the Hub display the hold.
+
+The release check compares the pair identities and volumes in independently rebuilt files with the published review registers. Changes to a frozen detail require a new reviewed issue. See the [member coordination review](validation/member-coordination.md) for the release scope and outstanding set-out decisions.
+
 ## Reproduce the acceptance runs
 
 The website publication tools build a physical viewer from each issued IFC and pair it with the native report and analytical results at the existing example address. [Website publication guide](tools/website/README.md)
@@ -62,7 +70,10 @@ python -m pip install ".[test]"
 python -m pytest -q
 python tools/validate_examples.py --output building-deliveries --workers 2
 python tools/validate_examples.py --case hr:11 --output building-deliveries
+python tools/validate_examples.py --preserve-issued-drawings --output ifc-review
 ```
+
+The IFC-only revision command verifies the approved drawing archive, retains the PDF bytes, rebuilds the IFC from the frozen handoff and reruns the detached audit and bearing controls. To prepare these review files in Actions, select **Prepare a new IFC review issue** and **Include the independently checked drawing and model files**. Pull requests and main-branch rebuilds always compare against the published issue.
 
 The runner rebuilds each PDF and IFC in a revision-specific directory. It checks the saved files against the native handoff, measures each building against its brief and probes installed steel at recorded bearing locations. `--require-design-pass` additionally requires every supplied engineering decision to pass. The Bengaluru fixed-frame solar assessment has a local purlin failure at the proposed array load. The [native reproduction instructions](validation/README.md#reproduce-the-native-designs) explain how to regenerate the source calculations with the local BIS corpus. The [revision checklist](validation/revision-checklist.md) compares the frozen independent designs with the published examples.
 

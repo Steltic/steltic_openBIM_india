@@ -150,7 +150,7 @@ def issue_design(project, source, label, job_directory=None, register=None, **li
         except (gzip.BadGzipFile,EOFError) as error:
             raise HTTPException(422,"The compressed design handoff is incomplete or unreadable.") from error
         verification = ["--source-root", job_directory] if job_directory is not None else []
-        worker("", "deliver", folder / "handoff.json", "--output", folder / "delivery", *verification,
+        worker("", "deliver", folder / "handoff.json", "--output", folder / "delivery", "--for-review", *verification,
                timeout=int(os.getenv("OPENBIM_DELIVERY_TIMEOUT","7200")))
         # The user can request a candidate even when the engineer left an explicit review item.
         for name in DOWNLOADS["design"] - {"handoff.json", "requests.json"}:
@@ -161,7 +161,9 @@ def issue_design(project, source, label, job_directory=None, register=None, **li
         register["handoff_sha256"] = digest
         (folder / "requests.json").write_text(json.dumps(register, ensure_ascii=False), encoding="utf-8")
         return save_state(key, folder, "design", label, source_sha256=digest,
-                          artifact_check=certificate["artifact_status"], engineering=certificate["design_status"], **lineage)
+                          artifact_check=certificate["artifact_status"], engineering=certificate["design_status"],
+                          member_coordination=certificate["member_coordination"],
+                          member_pairs=certificate["readback"]["ifc"]["member_intersections"]["pair_count"], **lineage)
 
 
 @app.post("/api/projects/{project}/design")

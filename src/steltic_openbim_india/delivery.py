@@ -25,6 +25,11 @@ def write_json(path, obj):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
 
 
+def coordination_inputs(data):
+    clashes = plate_clashes(data)
+    return clearances(data, clashes), clashes, check_bolts(data)
+
+
 def deliver(handoff, output, *, candidate_only=False, source_root=None):
     """Generate candidates, independently check by default and publish the exact checked bytes."""
     handoff, output = Path(handoff), Path(output)
@@ -37,9 +42,7 @@ def deliver(handoff, output, *, candidate_only=False, source_root=None):
     with TemporaryDirectory(prefix=".steltic-india-", dir=output.parent) as temporary:
         stage = Path(temporary) / "delivery"
         stage.mkdir()
-        clashes = plate_clashes(data)
-        gaps = clearances(data,clashes)
-        bolt_fit = check_bolts(data)
+        gaps, clashes, bolt_fit = coordination_inputs(data)
         register = write_drawings(data, digest, stage / "drawings.pdf",gaps,clashes,bolt_fit)
         write_ifc(data, digest, stage / "model.ifc",gaps,clashes,bolt_fit)
         register["drawings_pdf_sha256"] = file_digest(stage / "drawings.pdf")

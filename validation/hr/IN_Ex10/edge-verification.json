@@ -1,7 +1,7 @@
 {
   "project": "IN_Ex10",
   "handoff_sha256": "41c0cc6f30d63f6a7a3fc2a8f074e20d1a3a9ef4d8694caa9dc58e0ebac2ac51",
-  "ifc_sha256": "fc1d3b3ee298a00dc87f24bdfd701893554221da95de4c9f7cf4e1b5c925ca81",
+  "ifc_sha256": "23db7dd932e251adfdcb8b979e18a5a78f9f111f71b26bcab7c3d70b1b460c4a",
   "status": "pass",
   "brackets": 14,
   "fillet_parent_faces": 320,

@@ -5,6 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      prepare_review_issue:
+        description: Prepare a new IFC review issue using the approved PDF and frozen design
+        type: boolean
+        default: false
       include_deliveries:
         description: Include the independently checked drawing and model files in downloadable artifacts
         type: boolean
@@ -22,6 +26,7 @@ jobs:
       - run: python -m pip install '.[test]'
       - run: python -m pytest -q
       - name: Check the published building archives and visual review
+        if: github.event_name != 'workflow_dispatch' || !inputs.prepare_review_issue
         run: python tools/verify_release.py
 
   examples:
@@ -32,7 +37,10 @@ jobs:
         include:
           - {module: hr, first: 1, last: 7}
           - {module: hr, first: 8, last: 14}
-          - {module: hr, first: 15, last: 21}
+          - {module: hr, first: 15, last: 16}
+          - {module: hr, first: 17, last: 18}
+          - {module: hr, first: 19, last: 19}
+          - {module: hr, first: 20, last: 21}
           - {module: cfs, first: 1, last: 5}
           - {module: cfs, first: 6, last: 10}
           - {module: cfs, first: 11, last: 13}
@@ -45,6 +53,7 @@ jobs:
             src
             tools
             validation/${{ matrix.module }}
+            validation/deliveries
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -58,13 +67,19 @@ jobs:
           LAST: ${{ matrix.last }}
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
+          PREPARE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.prepare_review_issue }}
         run: |
           cases=()
           for (( n=FIRST; n<=LAST; n++ )); do
             cases+=(--case "$FAMILY:$n")
           done
+          if [[ "$PREPARE_REVIEW" == "true" ]]; then
+            cases+=(--preserve-issued-drawings)
+          fi
           python tools/validate_examples.py --output "$RUNNER_TEMP/deliveries" "${cases[@]}"
-          python tools/verify_release.py --rebuild "$RUNNER_TEMP/deliveries"/validation*.json
+          if [[ "$PREPARE_REVIEW" != "true" ]]; then
+            python tools/verify_release.py --rebuild "$RUNNER_TEMP/deliveries"/validation*.json
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -72,6 +87,12 @@ jobs:
           path: |
             ${{ runner.temp }}/deliveries/validation*.json
             ${{ runner.temp }}/deliveries/**/certificate.json
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: ${{ matrix.module }}-${{ matrix.first }}-${{ matrix.last }}-verified-ifcs
+          path: ${{ runner.temp }}/deliveries/**/model.ifc
+          retention-days: 3
       - uses: actions/upload-artifact@v4
         if: success() && github.event_name == 'workflow_dispatch' && inputs.include_deliveries
         with:
