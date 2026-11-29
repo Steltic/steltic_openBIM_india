@@ -142,7 +142,7 @@ def archive_url(case, revision):
     return f"https://raw.githubusercontent.com/Steltic/steltic_openBIM_india/{revision}/validation/{case['archive']}"
 
 
-def notes(case, unit):
+def notes(case, unit, validation):
     identity = case["id"]
     if identity == "IN_Ex12" and unit == "Gym":
         yield "The native serviceability review flags footfall vibration. Confirm which occupied floor and supporting members are in scope before closing that item for the gym."
@@ -155,6 +155,18 @@ def notes(case, unit):
         yield "The issued Pune design includes a companion run with 100% of the imposed floor loads across the stepped column stacks."
     for joint in case["measured_joints"]:
         yield f"The complete-building IFC records {joint['ifc_gap_mm']:g} mm clear at separation joint {joint['id']}. The two sides are independent structural units."
+    yield from case.get("reissued_connection_checks", [])
+    folder = (validation/case["native_evidence"]).parent
+    for name, total, label in (("wall-guides.json","stud_ends","nonbearing stud ends"),
+                               ("girt-clips.json","girt_ends","girt ends")):
+        if (folder/name).is_file():
+            detail = read(folder/name)
+            if detail["fitted"]:
+                yield f"The reissued connection schedule fits {detail['fitted']:,} of {detail[total]:,} {label} to verified receiving steel. The design ZIP records the fittings and the reasons for each remaining hold."
+    if identity in ("IN_Ex11", "IN_Ex20"):
+        fins = read(validation/case["native_evidence"]).get("fin_end_details",{}).get("installed",[])
+        if fins:
+            yield f"The building includes {len(fins)} relocated fin-plate connections. {sum(bool(f['relief']) for f in fins)} include a checked flange cut. The native design evidence lists the member marks, receiving faces, weld demands and net-section checks."
 
 
 def solar_decision(pv):
@@ -206,7 +218,7 @@ def report_header(case, row, destination, directory, val, companion, revision, b
             failure = next(c for c in case["outstanding_checks"] if c["status"] == "fail")
             title += f" · D/C {failure['utilization']:.3f}"
             sections.append(f"{pv['proposed_failure_count']} as-built purlins exceed their IS 801 limit. The last passing uniform-load trial was {pv['last_passing_kNm2']:g} kN/m² and the first failing trial was {pv['first_failing_kNm2']:g} kN/m².")
-    sections.extend(notes(case, unit))
+    sections.extend(notes(case, unit, val))
     if case.get("member_coordination") == "hold":
         sections.append(f"The IFC is on coordination hold with {case['member_pairs']:,} intersecting member pairs. The certificate in the download lists their marks and overlap volumes.")
     delta = case.get("coordination_delta")

@@ -13,6 +13,7 @@ WEBSITE = Path(__file__).resolve().parents[1] / "tools/website"
 sys.path.insert(0, str(WEBSITE))
 from scene import digest, export
 from stage_pages import archive_url, release_revision, report_header, solar_decision, validate_route
+from upload_package import verify_links
 from verify_scenes import verify
 
 
@@ -33,6 +34,19 @@ def test_solar_retrofit_title_requires_member_and_support_checks():
     checked = dict(max_purlin_dc=.7, failing_purlins=0, native_status="complete", support_check_max_dc=.92)
     assert solar_decision({"retrofit":checked}) == "Retrofit PV purlin check passes · D/C 0.700"
     assert "requires review" in solar_decision({"retrofit":dict(checked,support_check_max_dc=1.01)})
+
+
+def test_upload_reports_must_link_to_an_included_case_download(tmp_path):
+    home = tmp_path/"india.html"
+    home.write_text('<a href="solutions_india/hr/ex1/report.html">HR 1</a>')
+    report = tmp_path/"solutions_india/hr/ex1/report.html"
+    report.parent.mkdir(parents=True)
+    report.write_text('<a href="../../openbim/downloads/IN_Ex1/design.zip">Design</a>')
+    paths = {report.relative_to(tmp_path).as_posix()}
+    with pytest.raises(ValueError,match="missing local link"):
+        verify_links(tmp_path,home,paths)
+    paths.add("solutions_india/openbim/downloads/IN_Ex1/design.zip")
+    verify_links(tmp_path,home,paths)
 
 
 def test_issued_solid_instances_keep_panel_voids_and_source_identity(tmp_path):

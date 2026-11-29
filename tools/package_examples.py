@@ -94,6 +94,7 @@ def package(args):
         name=source["project"]["name"]
         assumptions=source.get("assumptions",[])
         project_decision=source["project"].get("design_status")
+        changed_details=[r["description"] for r in source.get("checks",[]) if r["id"].endswith("-RUNWAY-CAP-FIT")]
         open_checks=[{"id":r["id"],"status":r["status"],"description":r["description"],"utilization":r.get("utilization")}
                      for r in source.get("checks",[]) if r["status"]!="pass"]
         pending_details={}
@@ -141,6 +142,7 @@ def package(args):
         supplements=[p.relative_to(dest).as_posix() for p in sorted(base.glob("*")) if p.is_file() and
                      p!=evidence and not p.name.startswith("handoff.json")]
         cases.append(dict(id=case,module=row["module"],number=row["number"],name=name,supplements=supplements,
+                          reissued_connection_checks=changed_details,
                           handoff=handoff.relative_to(dest).as_posix(),native_evidence=evidence.relative_to(dest).as_posix(),
                           native=native,declared_project_decision=project_decision,declared_assumptions=assumptions,
                           coordination=cert["design_status"],artifact=cert["artifact_status"],

@@ -3,17 +3,46 @@
 import argparse
 import gzip
 import hashlib
+from html.parser import HTMLParser
 import json
 from pathlib import Path, PurePosixPath
+import posixpath
 import re
 from shutil import copyfileobj
 from tempfile import TemporaryDirectory
+from urllib.parse import unquote, urlsplit
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 from scene import digest
 
 
 DOWNLOADS = PurePosixPath("solutions_india/openbim/downloads")
+
+
+class SiteLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls = set()
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            if name in ("href","src") and value:
+                target = urlsplit(value)
+                if not (target.netloc or target.scheme) and target.path:
+                    self.urls.add(unquote(target.path))
+
+
+def verify_links(stage, home, paths):
+    for name in ("india.html", *(p for p in paths if p.endswith(".html"))):
+        text = (home if name == "india.html" else stage/name).read_text("utf8")
+        links = SiteLinks()
+        links.feed(text)
+        for target in links.urls:
+            dest = posixpath.normpath(posixpath.join(posixpath.dirname(name),target)).lstrip("/")
+            if name == "india.html" and not dest.startswith(("solutions_india/hr/","solutions_india/cfs/","solutions_india/openbim/")):
+                continue  # The landing page also links other countries and site-wide resources.
+            if dest != "india.html" and dest not in paths:
+                raise ValueError(f"{name}: missing local link {target}")
 
 
 def download_paths(case):
@@ -102,6 +131,7 @@ def pack(stage, landing, target):
             raise ValueError("Expected one India design revision on the original landing page")
         home = scratch / "india.html"
         home.write_text(html, encoding="utf-8", newline="\n")
+        verify_links(stage,home,files)
         out = scratch / "upload.zip"
         with ZipFile(out, "w") as archive:
             add_file(archive, "india.html", home)
