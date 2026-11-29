@@ -144,7 +144,7 @@
     "module": "HR",
     "number": 5,
     "unit": "Main",
-    "handoff_sha256": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad",
+    "handoff_sha256": "0ea79c47fedbf4f923926eb12a17241c3aecbc51c6cf8e6b4ccb019eeb1cd70a",
     "report_url": "https://stelticai.com/solutions_india/hr/IN_Ex5_PEB_rooftop_solar_check_Bengaluru/report.html",
     "reference_report_sha256": "ec8e390631f795b7183456af356b9019a8a0c5ad3f680ec492a68e93d0ed71d8",
     "published": {
@@ -154,7 +154,7 @@
     },
     "fresh": {
       "native_status": "complete",
-      "strength_dc": 0.3725,
+      "strength_dc": 0.3806,
       "governing_member": "lateral_col-WI1072X360X25X14",
       "check": "IS 800 9.3 interaction / member resistance",
       "combination": "1.5DL+1.5LL+N_X",
@@ -163,10 +163,10 @@
       "calculation_status": "complete",
       "authority_file": "STATUS.engine.md",
       "authority_sha256": "4335599db8bac1634be648aee9274edd2d4280d899f06f0e5d965012f80bca91",
-      "calc_sha256": "4a3bddb704d2bb76c75bb34fc4bb34ec8dd51ff9ddcd744e1c813bb8f3fbdb52",
-      "report_sha256": "482374c2c870f0894f4e78c3bd678d5399135f1bae6cf8e755a6942880981429",
+      "calc_sha256": "cb94622cd68a003de41f68f5035aa536ba7b069ae2465b7293702085a2f4511a",
+      "report_sha256": "5a1eefdfe6cbef597bcffed25b214f743e473194314690d310a5f0956b281533",
       "printed_strength": {
-        "dc": 0.372,
+        "dc": 0.381,
         "member": "lateral_col-WI1072X360X25X14"
       },
       "report_matches_native_headline": true,
@@ -215,7 +215,7 @@
     "module": "HR",
     "number": 7,
     "unit": "Main",
-    "handoff_sha256": "180cad02d26148e578f54fd96004f363e34fce5313d48edd9e3fcbddd6dd64e1",
+    "handoff_sha256": "e6a286ce5c4b902bea077b5adea58f025d9fae18fd3cc4dee55f507bbd0a430b",
     "report_url": "https://stelticai.com/solutions_india/hr/IN_Ex7_Crane_bay_OMRF_OCBF_Vizag/report.html",
     "reference_report_sha256": "bf5b5f78738a784496e1a3c9beddaf363246e44cdf60c09e131022cdc1861b29",
     "published": {
@@ -226,7 +226,7 @@
     },
     "fresh": {
       "native_status": "complete",
-      "strength_dc": 0.7207,
+      "strength_dc": 0.7208,
       "governing_member": "lateral_col-WI600X550X36X22",
       "check": "IS 800 9.3 interaction / member resistance",
       "combination": "1.5DL+1.5WM0+R",
@@ -235,8 +235,8 @@
       "calculation_status": "complete",
       "authority_file": "STATUS.engine.md",
       "authority_sha256": "dae0326db3c42fb6f65bc5298c8c08ee5f7bf91c88bb68ed3ecf98b4e224d29f",
-      "calc_sha256": "5053c7bce43087100c95638f31cc6b55f9ec8610c376752b46e4c34c5bcd9997",
-      "report_sha256": "ccbad303a3d41f665f3a17e97f20705cf930f0186fe5b1d16b9e8d5922d753af",
+      "calc_sha256": "94004a830d37c6921382c62a05765740bcc21d0cfd682f9144ffeada1e228123",
+      "report_sha256": "10c26eefd137f473c7dd3d8b830b7e683ac4ea3834e1082f0e5230d48bc5ea4b",
       "printed_strength": {
         "dc": 0.721,
         "member": "lateral_col-WI600X550X36X22"
@@ -357,7 +357,7 @@
     "module": "HR",
     "number": 11,
     "unit": "Office",
-    "handoff_sha256": "9f407dc813253445f7f30195e2e331c1eea8815ee1c08b628c06af5a504e88f4",
+    "handoff_sha256": "3ea29681aff22a25ce3c0b5a4d226101fd7c25f15ce6581286916d115cbc9a82",
     "report_url": "https://stelticai.com/solutions_india/hr/IN_Ex11_OCBF_4levels_splitlevel_Jaipur/report.html",
     "reference_report_sha256": "a722186c54dd3353605ff26c638e85ffc5593c81ecc6c786d4d6d23cf20faa73",
     "published": {
@@ -394,7 +394,7 @@
     "module": "HR",
     "number": 11,
     "unit": "Workshop",
-    "handoff_sha256": "9f407dc813253445f7f30195e2e331c1eea8815ee1c08b628c06af5a504e88f4",
+    "handoff_sha256": "3ea29681aff22a25ce3c0b5a4d226101fd7c25f15ce6581286916d115cbc9a82",
     "report_url": "https://stelticai.com/solutions_india/hr/IN_Ex11_OCBF_4levels_splitlevel_Jaipur/units/workshop/report.html",
     "reference_report_sha256": "2f416552384111b29988ddff029f6b88d6fd55200c4f8409b8a4f0b38d7963f1",
     "published": {
@@ -910,7 +910,7 @@
     "module": "CFS",
     "number": 1,
     "unit": "Main",
-    "handoff_sha256": "357a284684ff0933e21bbfd52d1b9b074013cf150327eb52a6a0b1043e43895f",
+    "handoff_sha256": "ef6782f94ebcb30dcbc490b75f7dc7942c70142b87f0ec6ceae5fe10983383f2",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex1_HR_SMF_portal_Chennai_wind/report.html",
     "reference_report_sha256": "5d9df86510b0edec670208651da99b123289fbd7e35facd44212d4195053b4a3",
     "published": {
@@ -946,7 +946,7 @@
     "module": "CFS",
     "number": 2,
     "unit": "Main",
-    "handoff_sha256": "69a1dde85134f43465a7b9a9b5b0004196460b9fcdadcb1ba1902c542df76af8",
+    "handoff_sha256": "be4c81162db0387fe525cacad3f2870f0f82e7042c1f0118af6f3255b11e5d6a",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex2_HR_SMF_portal_coldstorage_Srinagar/report.html",
     "reference_report_sha256": "7b528986a88a8bbe303ad38007067181aaf74f500f82bdd549825e23662d7200",
     "published": {
@@ -982,7 +982,7 @@
     "module": "CFS",
     "number": 3,
     "unit": "Main",
-    "handoff_sha256": "35ef6390ac08ef995f132f2085d2893b9747c58849af3960a2f94197a3f77611",
+    "handoff_sha256": "717721a25d5220dc42456635ae952077dd6c896a94329c2ca60b68d5c69b58a6",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex3_Portal_allCFS_elastic_Hyderabad/report.html",
     "reference_report_sha256": "da116f8e2903c7e24cc89e6485a5fb6e7463029bd01f7634e8aa1df6ead7d40e",
     "published": {
@@ -1016,7 +1016,7 @@
     "module": "CFS",
     "number": 4,
     "unit": "Main",
-    "handoff_sha256": "16325fdfd1a1351ce613a13544015333a832a147825bb65e429434e75b745f5c",
+    "handoff_sha256": "5a003866f077d027a579a993a00fd7204598f58a75f9aec29fda33d0e6557081",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex4_OCBF_highbay_2levels_Nagpur/report.html",
     "reference_report_sha256": "f49f21dfe2278de4e993bb5aeab5c6aa27f826edade0485ca9d46160ef81427c",
     "published": {
@@ -1052,7 +1052,7 @@
     "module": "CFS",
     "number": 5,
     "unit": "Main",
-    "handoff_sha256": "643008ad33a1d7a52c23387cb7043d80d8b9aa0de9fa92978877f40ea05f9baa",
+    "handoff_sha256": "299ff8fa8b0d49c1311f939bc9597a7738e0c3a32972760ef65a832c3ab7c76d",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex5_OCBF_3levels_coastal_Vizag/report.html",
     "reference_report_sha256": "3549471599f306a79731cca69e2c9d54d4b942ef8a4c198bdfca90289a29a0d1",
     "published": {
@@ -1088,7 +1088,7 @@
     "module": "CFS",
     "number": 6,
     "unit": "Main",
-    "handoff_sha256": "92d71a4d9c41fb69c79fabd4833314e4c8a22dc32be7fdb19293628b6ff449b9",
+    "handoff_sha256": "c2ce8bc0e4ac672e0f7004f83a002ba74f6ff7e069252886e98080364338b430",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex6_SCBF_clinic_splitlevel_Coimbatore/report.html",
     "reference_report_sha256": "691626a6174cef9960b0481905d75fb13f5cbe40294ef67df3aa6af9c241696b",
     "published": {
@@ -1124,7 +1124,7 @@
     "module": "CFS",
     "number": 7,
     "unit": "Main",
-    "handoff_sha256": "a0a641235de6381c66ef8d389627d5f90880bb63a46d95af3d38eb099334b188",
+    "handoff_sha256": "5baa980f8576053ffc1c82cdab2d09a8808d16244d7c030ceb08c7a285a92dec",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex7_SCBF_4levels_Delhi/report.html",
     "reference_report_sha256": "43e56342a1286eb76e221e168227040a2ac47c66b02341723c059d7528fa60f6",
     "published": {
@@ -1160,7 +1160,7 @@
     "module": "CFS",
     "number": 8,
     "unit": "Main",
-    "handoff_sha256": "8e2c8c3059d86cd2728d26dd6b7492020bfb9db7233305f3e8bf5b8d80fe0fc9",
+    "handoff_sha256": "548475f2a172f88d7d2cc9a4d0b17459e73ab5f7d003696b38df3ad7d43bdc73",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex8_SCBF_4levels_Tplan_Ahmedabad/report.html",
     "reference_report_sha256": "e067427865485a642f46dc6c98b873175855a7c132cc1c3fd2c177ae25395391",
     "published": {
@@ -1196,7 +1196,7 @@
     "module": "CFS",
     "number": 9,
     "unit": "Main",
-    "handoff_sha256": "fd5fd43b7d754a1134604aa5e87b41b43bee2dcf1338827b4e18c9ddc4b82c05",
+    "handoff_sha256": "0a239ad02676d4234c92f56f536e156c3d22fbd7d5a7cfe9738386329fb7b515",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex9_SCBF_4levels_Lucknow/report.html",
     "reference_report_sha256": "96aa4b1fc11c70f88674d760816248c41adb4b85fb77bb76b5015ac5ceb8d398",
     "published": {
@@ -1232,7 +1232,7 @@
     "module": "CFS",
     "number": 10,
     "unit": "Main",
-    "handoff_sha256": "b4cb606ba80e4d0828861cec67e36ce3b8cecb9b79297f287f57fad39c417e8e",
+    "handoff_sha256": "c9553463ce281ea8e23df51eec85e935e8757863e3ff542cbcfe7669c96e768a",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex10_SCBF_5levels_Mumbai/report.html",
     "reference_report_sha256": "9411de6b67709fabbb7253455a5a5524b54eb75b9e25e4259bf0005d3105b582",
     "published": {
@@ -1268,7 +1268,7 @@
     "module": "CFS",
     "number": 11,
     "unit": "Main",
-    "handoff_sha256": "96d46fca06117a84fa8ae28f9c628d80f57bfdce7714b9573799ff56a2005551",
+    "handoff_sha256": "e303473b526fef8ac2dea04d49d91dad2ca3abcac637c347668166e6d6a10a4c",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex11_SCBF_5levels_Lplan_Pune/report.html",
     "reference_report_sha256": "3cc7b8b4dc9b9dafe94b2046dc9581ef263e37d942f9e2bd45e585dad64ecf7a",
     "published": {
@@ -1304,7 +1304,7 @@
     "module": "CFS",
     "number": 12,
     "unit": "Main",
-    "handoff_sha256": "7d8157ca4451faf70b7e10272ac1baa3545adc349d9519c3bd6082900c507650",
+    "handoff_sha256": "b791e0faf5cd0e8989ceb4f145257f5092adbae78ed7e82fd4522fee5164f89a",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex12_OCBF_6levels_Bengaluru/report.html",
     "reference_report_sha256": "3d3918e6176e2b48fbab95e5f41c75a1dde318ef84f3dfc2eb7bd22b7646065d",
     "published": {
@@ -1340,7 +1340,7 @@
     "module": "CFS",
     "number": 13,
     "unit": "Main",
-    "handoff_sha256": "4127ef28da081978e896d2213e5525f1fad84a25db03daaf6e2fa811a896833e",
+    "handoff_sha256": "e0850a42377b6ffcd9af9b6941c75cab44844c1e778ba5611980d04f16712661",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex13_SCBF_6levels_Zplan_Surat/report.html",
     "reference_report_sha256": "9c896b885a0fe1eb8af9c94cc09db71e59a86b82119bc007402d958c10f34c5f",
     "published": {
@@ -1376,7 +1376,7 @@
     "module": "CFS",
     "number": 14,
     "unit": "Main",
-    "handoff_sha256": "c77716d6c7b5925b6180e215d2218445732ac871cf5c0b8ac2236bde1991aa84",
+    "handoff_sha256": "0a7490b223fba001da5be82ffcbbded70debdad9f95366c39f9df723f60136ea",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex14_SCBF_podium_5over2_Uplan_Noida/report.html",
     "reference_report_sha256": "7c96a89dbaf4eb2ae52dd3e2abb22ef1c621c1f2235c50cae4b2c1c27706dae4",
     "published": {
@@ -1412,7 +1412,7 @@
     "module": "CFS",
     "number": 15,
     "unit": "Main",
-    "handoff_sha256": "52e933049c13fc9a008002d6a26dd9471084dfac83fc1a702d1025f33314927a",
+    "handoff_sha256": "efefbd0a12abdb5ec0436dcc2dc4c91c4535062e3879f4884d37b46f18ef6501",
     "report_url": "https://stelticai.com/solutions_india/cfs/IN_CFS_Ex15_SCBF_8levels_crossplan_Kolkata/report.html",
     "reference_report_sha256": "09649358da3d77d5d28e552b67d5e9514fb8f028c6fac562a6cd9879ac972c03",
     "published": {
