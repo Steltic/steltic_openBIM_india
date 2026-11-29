@@ -86,7 +86,7 @@ def case_downloads(validation, case, stage):
                 raise ValueError(f"Unexpected case design attachment {rel}")
             add_file(archive, p.name, p)
         for recipe in sorted(case_dir.parent.iterdir()):
-            if recipe.is_file() and (recipe.suffix == ".py" or recipe.name == "README.md" or
+            if recipe.is_file() and (recipe.suffix == ".py" or recipe.name in {"README.md","engineering-review.md","wall-reissue.md"} or
                                      recipe.suffix in {".csv",".json"} and recipe.name != "replay-results.json"):
                 add_file(archive, "reproduction/"+recipe.name, recipe)
     return {model_zip, design_zip, evidence_download}
