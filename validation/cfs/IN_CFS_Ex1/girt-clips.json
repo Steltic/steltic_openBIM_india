@@ -1,0 +1,82 @@
+{
+  "girt_ends": 96,
+  "fitted": 96,
+  "holds": {},
+  "held_occurrences": {},
+  "types": {
+    "girt-clip:cfs:girt-CLR250X80X25X4:u1": {
+      "x1": -55.0,
+      "x2": -47.0,
+      "y1": 8.0,
+      "y2": 121.0,
+      "web_u": [
+        -40.0,
+        -36.0
+      ],
+      "v": 64.5,
+      "d": 16.0,
+      "hole": 17.5,
+      "stations": [
+        40.0,
+        96.0
+      ],
+      "height": 128.0,
+      "travel": 0.0,
+      "t": 8.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2186734045153775,
+        "stud_sheet_fastener": 0.42477876106194695,
+        "stud_net_web_shear": 0.09390120967741933,
+        "plate_flexure": 0.28238127652909395,
+        "plate_bearing": 0.27617390625000005,
+        "plate_net_shear": 0.16028389104913557,
+        "pin_bending": 0.44641230494133405,
+        "root_weld_group": 0.5555355441621169,
+        "biaxial_plate_flexure": 0.429220047768032,
+        "biaxial_root_weld": 0.6307762200764185,
+        "packing_bearing": 0.00019730141926042148
+      },
+      "service_shear_N": 10712.2,
+      "service_axial_N": 0,
+      "fy_MPa": 250.0,
+      "own_weight_support_N": 394.362
+    },
+    "girt-clip:cfs:girt-CLR250X80X25X4:u-1": {
+      "x1": -29.0,
+      "x2": -21.0,
+      "y1": 8.0,
+      "y2": 114.0,
+      "web_u": [
+        -40.0,
+        -36.0
+      ],
+      "v": 61.0,
+      "d": 16.0,
+      "hole": 17.5,
+      "stations": [
+        40.0,
+        96.0
+      ],
+      "height": 128.0,
+      "travel": 0.0,
+      "t": 8.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2186734045153775,
+        "stud_sheet_fastener": 0.45283018867924535,
+        "stud_net_web_shear": 0.09390120967741933,
+        "plate_flexure": 0.32090837664649347,
+        "plate_bearing": 0.27617390625000005,
+        "plate_net_shear": 0.17296171294002766,
+        "pin_bending": 0.44641230494133405,
+        "root_weld_group": 0.6442009367834873,
+        "biaxial_plate_flexure": 0.47744404787290856,
+        "biaxial_root_weld": 0.7250446417552369,
+        "packing_bearing": 0.00021083848408558973
+      },
+      "service_shear_N": 10712.2,
+      "service_axial_N": 0,
+      "fy_MPa": 250.0,
+      "own_weight_support_N": 394.362
+    }
+  }
+}

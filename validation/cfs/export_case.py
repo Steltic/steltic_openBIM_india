@@ -77,6 +77,8 @@ def export(b,engine,job,target):
         samples.extend(annex);bearing.update(conditions)
     from wall_guides import fit as fit_wall_guides
     wall_guides=fit_wall_guides(layout,package,cfg)
+    from wall_girts import fit as fit_wall_girts
+    girt_clips=fit_wall_girts(layout,package)
     handoff=write_handoff(job,layout)
     raw=handoff.read_bytes()
     model=json.loads(raw)
@@ -140,6 +142,8 @@ def export(b,engine,job,target):
         summary["installed_bearings"]=bearing
     dump(target/"wall-guides.json",wall_guides)
     summary["wall_guides"]={k:v for k,v in wall_guides.items() if k!="types"}
+    dump(target/"girt-clips.json",girt_clips)
+    summary["girt_clips"]={k:v for k,v in girt_clips.items() if k not in ("types","held_occurrences")}
     dump(target/"result.json",summary)
     print(cfg["name"],status["status"],len(model["members"]),"members",summary["handoff_sha256"][:12],flush=True)
 

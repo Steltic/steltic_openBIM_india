@@ -107,7 +107,8 @@
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
-    "Pitched purlins sit on the modeled seats, with 75 mm workpoint setbacks on both sides of roof folds. Roof surfaces retain the architectural ridge and eave plan coordinates. Supplier flashing, ridge and valley closures, roof and gable transition, screw patterns, waterproofing and tolerances require coordination."
+    "Pitched purlins sit on the modeled seats, with 75 mm workpoint setbacks on both sides of roof folds. Roof surfaces retain the architectural ridge and eave plan coordinates. Supplier flashing, ridge and valley closures, roof and gable transition, screw patterns, waterproofing and tolerances require coordination.",
+    "Fitted girts retain the original frame axes and native full-span actions. The packed cleat bears on the actual column web or flange. Eave struts and unresolved attachments retain their source disposition."
   ],
   "combined_load_sets": 26,
   "cfs_check_groups": [
@@ -738,6 +739,7 @@
         "demand_evaluated": true
       }
     ],
+    "diaphragm_classification": {},
     "collector_envelopes": {
       "applied_to_member_checks": true,
       "force_basis": "Largest absolute axial force per collector line and direction for unit wind or earthquake. Chords are enveloped per level and direction. Positive is compression. Native IS 800 beam checks combine axial force with flexure.",
@@ -959,8 +961,7 @@
           "native_element": 19
         }
       ]
-    },
-    "diaphragm_classification": {}
+    }
   },
   "physical_layout": {
     "roles": {
@@ -979,9 +980,9 @@
       "Gable end wall": 4
     },
     "part_counts": {
-      "plate": 1336,
-      "bolt": 4000,
-      "weld": 1608
+      "plate": 1528,
+      "bolt": 4192,
+      "weld": 1992
     },
     "joint_types": {
       "Column base": 18,
@@ -989,7 +990,8 @@
       "Moment connection": 18,
       "Beam end": 34,
       "Brace end": 48,
-      "Purlin cleat": 384
+      "Purlin cleat": 384,
+      "Girt packed shear cleat": 96
     },
     "panel_openings": 0,
     "member_workpoint_top_mm": 7856.41133,
@@ -1405,9 +1407,9 @@
   ],
   "physical_member_count": 556,
   "physical_panel_count": 36,
-  "connection_occurrences": 534,
+  "connection_occurrences": 630,
   "profile_count": 8,
-  "handoff_sha256": "357a284684ff0933e21bbfd52d1b9b074013cf150327eb52a6a0b1043e43895f",
+  "handoff_sha256": "ef6782f94ebcb30dcbc490b75f7dc7942c70142b87f0ec6ceae5fe10983383f2",
   "native_files": {
     "design/calc_package_cfs.json": "bb223747117093818b29ef7a0c64c17efe40c3467a6d72b571888042ec92e2d8",
     "cfg_snapshot.json": "d6c6876c19267acd96281d8e6bc2e2f80aa75fc8c1567cdea7472a01a9bd7abc",
@@ -1454,6 +1456,7 @@
     "VB_x_kN": 68.55839999999998,
     "VB_y_kN": 240.2590135409999
   },
+  "native_warnings": [],
   "installed_bearings": {
     "Pitched roof 0.0000/-0.1644/0.9864 / WPB450X300X171.12 / CLR250X80X25X5": {
       "measured_workline_conditions": 192,
@@ -1466,5 +1469,14 @@
       "max_normal_skin_offset_mm": 499.0
     }
   },
-  "native_warnings": []
+  "wall_guides": {
+    "stud_ends": 0,
+    "fitted": 0,
+    "holds": {}
+  },
+  "girt_clips": {
+    "girt_ends": 96,
+    "fitted": 96,
+    "holds": {}
+  }
 }

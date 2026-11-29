@@ -92,12 +92,12 @@ def demands(group):
     checks=group['checks']
     shear=max((abs(row.get('V_N') or 0) for row in checks),default=0)
     axial=max((abs(row.get('P_N') or 0) for row in checks),default=0)
-    crippling=[row for row in checks if 'web crippling at track' in row.get('check','').lower()]
+    crippling=[row for row in checks if 'web crippling' in row.get('check','').lower()]
     if not shear or not crippling:return None
     return shear,axial,max(row['dc'] for row in crippling)
 
 
-def clip_spec(polys,group,head):
+def clip_spec(polys,group,head,*,under=None):
     from is801_members import bolted_connection_75
     load=demands(group)
     if not load:return None
@@ -115,9 +115,19 @@ def clip_spec(polys,group,head):
         wu0,wu1=web.bounds[0],web.bounds[2]; wt=wu1-wu0
         # Locate the single web, then put the cleat behind its back face. The
         # fillet and grip remain entirely on the same side of the wall skin.
-        side=-1 if abs(wu0-xmin)<abs(wu1-xmax) else 1
+        side=under if under is not None else (-1 if abs(wu0-xmin)<abs(wu1-xmax) else 1)
         web_outer=wu0 if side==-1 else wu1
         gap=WELD+1
+        if under is not None:
+            # An inside packer must end before the cold-formed root bend.
+            # Query the actual profile rather than treating the web as a box.
+            s0,s1=sorted((web_outer,web_outer+side*gap))
+            while high>low:
+                y0,y1=sorted((sign*low,sign*high))
+                if all(poly.intersection(box(s0,y0,s1,y1)).area<1e-6 for poly in polys):break
+                high-=1.
+            wide=high-low
+            center=sign*(high+low)/2
         for dia in (8.,10.,12.,16.):
             edge=wide/2
             if edge<1.7*dia:continue
@@ -149,6 +159,16 @@ def clip_spec(polys,group,head):
                 dcs=dict(native_track_web_crippling=crippling,stud_sheet_fastener=sheet['dc'],
                          stud_net_web_shear=net_dc,plate_flexure=plate_dc,plate_bearing=pin_bearing,
                          plate_net_shear=slot_net,pin_bending=pin_dc,root_weld_group=weld_dc)
+                if under is not None:
+                    # Girts carry their own vertical dead load on a drilled
+                    # packing plate. Native cladding pressure is transverse.
+                    Rg=group['mass_kg_m']*9.81*group['span_mm']/2000.
+                    weak_bending=1.5*Rg*lever/(wide*t*t/6*250/1.10)
+                    Iy=2*throat*(lt**3/12+lw*(t/2)**2)
+                    weld_gravity=math.hypot(1.5*Rg/area,1.5*Rg*lever*t/(2*Iy))/fd
+                    dcs['biaxial_plate_flexure']=plate_dc+weak_bending
+                    dcs['biaxial_root_weld']=weld_dc+weld_gravity
+                    dcs['packing_bearing']=1.5*Rg/((H-WELD-1)*wide-2*math.pi*(hole/2)**2)/(250/1.10)
                 if max(dcs.values())<=1:
                     return dict(x1=x1,x2=x2,y1=y1,y2=y2,web_u=[wu0,wu1],v=center,d=dia,hole=hole,
                                 stations=stations,height=H,travel=travel,t=t,dcs=dcs,
