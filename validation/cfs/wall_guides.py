@@ -18,7 +18,6 @@ from steltic_openbim_india.geometry import cross, dot, frame, member_body_ends, 
 UP = (0., 0., 1.)
 TOL = .02
 SOFFIT = 25.  # nominal head movement to either side of the installation position
-CLEAR = .5   # lateral clearance to each cheek before contact
 WELD = 6.
 
 

@@ -82,6 +82,10 @@ def export(b,engine,job,target):
     handoff=write_handoff(job,layout)
     raw=handoff.read_bytes()
     model=json.loads(raw)
+    from verify_wall_interfaces import verify as verify_wall_interfaces
+    wall_geometry=verify_wall_interfaces(model)
+    if not wall_geometry["passed"]:
+        raise ValueError(f"Physical wall interface failed before issue: {wall_geometry['first_issues']}")
     target.mkdir(parents=True,exist_ok=True)
     (target/"handoff.json.gz").write_bytes(gzip.compress(raw,compresslevel=9,mtime=0))
     native=package["lateral_frame"]

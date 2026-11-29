@@ -2944,5 +2944,10 @@
       "full single receiving flange unavailable": 308,
       "another member, part or panel in clip envelope": 448
     }
+  },
+  "girt_clips": {
+    "girt_ends": 0,
+    "fitted": 0,
+    "holds": {}
   }
 }

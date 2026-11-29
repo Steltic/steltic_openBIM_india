@@ -2507,7 +2507,7 @@
   "physical_panel_count": 190,
   "connection_occurrences": 1570,
   "profile_count": 7,
-  "handoff_sha256": "07ec7378021354d1456f6f3b3568ba843abaa67913b0365b156cd409d5d1ed4b",
+  "handoff_sha256": "299ff8fa8b0d49c1311f939bc9597a7738e0c3a32972760ef65a832c3ab7c76d",
   "native_files": {
     "design/calc_package_cfs.json": "fc53a993a3cd0f21fb3f4710b197bb46a0ac4602684d9c45291c3352f03a8a83",
     "cfg_snapshot.json": "7a708164a6de66327c79f0bfefb80b7516ad06df5183af7012e6a15835c5ee04",

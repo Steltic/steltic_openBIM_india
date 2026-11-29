@@ -7,7 +7,7 @@ from shapely.ops import unary_union
 
 from bearings import Sections
 from connection_parts import plate
-from steltic_openbim_india.geometry import dot, frame, member_body_ends, plane
+from steltic_openbim_india.geometry import dot, frame, member_body_ends, plane, sub
 from wall_guides import Clearance, TOL, WELD, clip_parts, clip_spec, xyz
 
 
@@ -62,20 +62,25 @@ def fit_with_sections(model,pkg,girts,sections,index):
                 ca,cb=member_body_ends(col)
                 c1,c2,_=frame(ca,cb,col.get('ref_direction'))
                 label,profiles=sections.profile(col)
-                sk=(label,c1,c2,v,w,ymin,ymax)
+                # Native primary coordinates can have coarser rounding than
+                # cladding worklines. Project the actual two axes to each other.
+                dv,dw=dot(sub(ca,p),v),dot(sub(ca,p),w)
+                sk=(label,c1,c2,v,w,ymin,ymax,dv,spec['y1'],spec['y2'])
                 if sk not in section_cache:
                     # v is cross-wall and w points out from the column toward
                     # the girt. Intersect the entire girt depth, including tips.
                     mat=[dot(c1,v),dot(c2,v),dot(c1,w),dot(c2,w),0,0]
                     outline=unary_union([affine_transform(poly,mat) for poly in profiles])
-                    strip=outline.intersection(box(ymin,-10000,ymax,10000))
+                    strip=outline.intersection(box(ymin-dv,-10000,ymax-dv,10000))
                     if strip.is_empty:section_cache[sk]=None
                     else:
                         cut=strip.bounds[3]
-                        line=LineString([(spec['y1']-WELD,cut),(spec['y2']+WELD,cut)])
+                        line=LineString([(spec['y1']-WELD-dv,cut),(spec['y2']+WELD-dv,cut)])
                         section_cache[sk]=cut if outline.buffer(TOL/2).covers(line) else None
                 cut=section_cache[sk]
-                if cut is None or cut<=TOL:continue
+                if cut is None:continue
+                cut+=dw
+                if cut<=TOL:continue
                 root=xyz(p,(w,),(cut,))
                 jid=f"GC-{m['id']}-{i+1}"
                 parts,holes,env=clip_parts(root,axes,spec,jid)

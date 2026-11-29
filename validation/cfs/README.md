@@ -8,6 +8,22 @@ All 15 final designs were independently recalculated in fresh local job director
 
 ## Reproduce one design
 
+The coordinated wall details retain the original analytical workpoints, member
+sections and full-span demand envelopes. In the physical handoff, nonbearing
+stud feet bear on an identifiable horizontal flange. Fitted heads have a 25 mm
+installation gap and slotted clips for vertical movement. Girts with sufficient
+clearance seat on a drilled packer and welded cleat at a verified column web or
+flange. Each case records its native support reaction, pin size, plate gauge,
+individual design ratios and held-end counts in `wall-guides.json` and
+`girt-clips.json`. The latter also identifies each held girt end.
+
+The replay checks each fitted member end, attachment plane, original connected
+joint datum and pin path through the clip, packer and drilled member web.
+The design engineer still needs to confirm receiving-frame local actions,
+site welding, retained fasteners, cladding interfaces and project movement.
+Clashes between other primary, brace, façade and secondary members retain their
+individual dispositions in the saved-IFC review.
+
 Use the active `test_buildings/IN_CFS_Ex*.txt` briefs from `Steltic/steltic_CFS_india`. The baseline structural engine commit is `6e43e5839a84358a6a23356b2de4d59ab914a38b`. Use a checkout containing the optional `steel_engine/openbim_handoff.py` producer and install the India BIM package into its Python environment. The native 3D runs also require the CFS repository's OpenSeesPy, NumPy and reporting dependencies. `--jobs` names local scratch. The licensed source corpus and retrieval excerpts stay there.
 
 ```console
