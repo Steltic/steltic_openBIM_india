@@ -121,4 +121,3 @@ def measure_members(model, expected_ids):
     return {"status": "hold" if pairs else "clear", "members_checked": len(members),
             "volume_tolerance_mm3": VOLUME_TOLERANCE_MM3, "pair_count": len(pairs),
             "columns": ["first_member", "second_member", "overlap_mm3"], "pairs": pairs}
-

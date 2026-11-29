@@ -467,6 +467,15 @@ class Exchange:
             row = self.data["materials"][key]
             mat = self.m.create_entity("IfcMaterial", Name=key, Description=f"{row['standard']} | {row['grade']}")
             self.root("IfcRelAssociatesMaterial", "material:" + key, RelatedObjects=products, RelatingMaterial=mat)
+        # A stock representation used exclusively as a Boolean operand has no
+        # product owner. Keep the referenced solids and discard its wrapper (WR11).
+        for stock in self.bodies.values():
+            if stock.id() not in self.used_reps:
+                items = stock.Items
+                self.m.remove(stock)
+                for item in items:
+                    if not self.m.get_total_inverses(item):
+                        self.m.remove(item)
         header = self.m.header.file_name
         header.name = "model.ifc"
         header.time_stamp = self.job.get("issue_timestamp", "1970-01-01T00:00:00Z")

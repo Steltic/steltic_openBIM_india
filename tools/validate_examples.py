@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import hashlib
+from importlib.metadata import version
 import json
 from pathlib import Path
 import platform
@@ -29,7 +30,7 @@ def pipeline_fingerprint():
     return digest.hexdigest()
 
 
-def run_case(family, number, output, pipeline, resume):
+def run_case(family, number, output, pipeline, resume, preserve_issued_drawings=False):
     from steltic_openbim_india.delivery import deliver
     from steltic_openbim_india.audit import digest
     from steltic_openbim_india.model import handoff_digest
@@ -48,7 +49,12 @@ def run_case(family, number, output, pipeline, resume):
     directory = output/family/sid
     directory.mkdir(parents=True,exist_ok=True)
     version_key = "/".join((pipeline,platform.system(),platform.python_version(),ifcopenshell.version,
-                            pymupdf.VersionBind,reportlab.Version,np.__version__,shapely.__version__))
+                            pymupdf.VersionBind,reportlab.Version,np.__version__,shapely.__version__,version("manifold3d")))
+    approved = None
+    if preserve_issued_drawings:
+        index = json.loads((ROOT/"validation/acceptance.json").read_bytes())
+        approved = next(case for case in index["cases"] if case["id"] == sid)
+        version_key += "/paper/" + approved["sha256"]["drawings.pdf"] + "/" + approved["sha256"]["drawing_register.json"]
     key = hashlib.sha256(f"{version_key}/{sha}".encode()).hexdigest()[:20]
     delivery = directory/key
     row.update(handoff_sha256=sha, delivery=delivery.relative_to(output).as_posix())
@@ -59,6 +65,9 @@ def run_case(family, number, output, pipeline, resume):
                 digest(delivery/name)!=value for name,value in cert["sha256"].items() if name!="handoff.json"
             ):
                 raise ValueError("A prior revision has changed on disk")
+        elif approved:
+            from reissue_ifc import reissue
+            cert = reissue(candidate, delivery, ROOT/"validation", approved)
         else:
             cert = deliver(candidate,delivery)
         row.update(artifact_status=cert["artifact_status"],design_status=cert["design_status"],
@@ -112,6 +121,7 @@ def main():
     parser.add_argument("--output",type=Path,required=True,help="Private or release build directory")
     parser.add_argument("--case",action="append",help="E.g. hr:1 or cfs:15. Default is the full inventory.")
     parser.add_argument("--workers",type=int,default=1,help="Separate processes, default one")
+    parser.add_argument("--preserve-issued-drawings",action="store_true",help="Keep the approved PDF bytes, regenerate the IFC and rerun all readback checks")
     parser.add_argument("--require-design-pass",action="store_true",help="Also return nonzero on engineering review/fail")
     args=parser.parse_args()
     tasks=[(family,n) for family,total in CASES.items() for n in range(1,total+1)]
@@ -137,10 +147,10 @@ def main():
               f"{row.get('reason', row.get('first_finding',''))}",flush=True)
     if args.workers==1:
         for family,n in tasks:
-            report(run_case(family,n,output,pipeline,True))
+            report(run_case(family,n,output,pipeline,True,args.preserve_issued_drawings))
     else:
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
-            tasks_by_future={pool.submit(run_case,f,n,output,pipeline,True):(f,n) for f,n in tasks}
+            tasks_by_future={pool.submit(run_case,f,n,output,pipeline,True,args.preserve_issued_drawings):(f,n) for f,n in tasks}
             for future in as_completed(tasks_by_future):
                 f,n=tasks_by_future[future]
                 try:

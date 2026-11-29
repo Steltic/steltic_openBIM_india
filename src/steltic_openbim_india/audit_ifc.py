@@ -116,6 +116,9 @@ def audit_ifc(source, path, source_hash, expect):
     ids = [o.GlobalId for o in model.by_type("IfcRoot")]
     expect(len(set(ids)) == len(ids), "unique IFC GlobalIds", "project")
     del ids
+    for rep in model.by_type("IfcShapeRepresentation"):
+        expect(len(rep.OfProductRepresentation) + len(rep.RepresentationMap) + len(rep.OfShapeAspect) == 1,
+               "IFC representation owner", f"#{rep.id()}")
     schema_log = ifcopenshell.validate.json_logger()
     ifcopenshell.validate.validate(model, schema_log)
     errors = [x for x in schema_log.statements if x.get("level") == "error"]

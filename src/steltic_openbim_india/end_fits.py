@@ -3,7 +3,9 @@ from collections import defaultdict
 from dataclasses import dataclass
 import math
 
-from .geometry import dot, frame, member_body_ends, plane, sub
+from shapely.geometry import Point, Polygon
+
+from .geometry import dot, frame, member_body_ends, plane, project, sub
 
 
 @dataclass(frozen=True)
@@ -73,7 +75,7 @@ def plate_stop(member, joint, plates, fin):
     origin, other = ends[end], ends[1-end]
     if math.dist(origin, joint["at"]) > .02:
         return
-    width, _, run = frame(origin, other, member.get("ref_direction"))
+    width, depth, run = frame(origin, other, member.get("ref_direction"))
     if fin:
         # Perforated twin fins straddle the web. Their coincident root edges
         # give a square stop independently of the analytical column workpoint.
@@ -82,6 +84,9 @@ def plate_stop(member, joint, plates, fin):
             outline = plate["outline"]
             p, _, _, normal = plane(outline)
             if not plate.get("openings") or abs(dot(normal, width)) < .999999:
+                continue
+            heights = [dot(depth,sub(v,origin)) for v in outline]
+            if min(heights) > .02 or max(heights) < -.02:
                 continue
             distances = sorted(dot(run, sub(v, origin)) for v in outline)
             if len(distances) != 4 or distances[1]-distances[0] > .02 or distances[-1]-distances[0] < .02:
@@ -97,9 +102,15 @@ def plate_stop(member, joint, plates, fin):
     else:
         surfaces = []
         for plate in plates:
-            p, _, _, normal = plane(plate["outline"])
+            basis = plane(plate["outline"])
+            p, x, y, normal = basis
             cosine = dot(run, normal)
             if abs(cosine) < .9:
+                return
+            along = dot(normal,sub(p,origin))/cosine
+            hit = sub(tuple(v+along*w for v,w in zip(origin,run)),p)
+            footprint = Polygon(project(plate["outline"],basis))
+            if footprint.distance(Point(dot(x,hit),dot(y,hit))) > .02:
                 return
             inward = tuple(v if cosine > 0 else -v for v in normal)
             point = tuple(v + (n*plate["thickness_mm"] if cosine > 0 else 0.) for v,n in zip(p, normal))
@@ -123,4 +134,3 @@ def local_planes(member, fits):
     axes = frame(member["start"], member["end"], member.get("ref_direction"))
     return tuple((tuple(round(dot(fit.inward, axis), 10) for axis in axes),
                   round(dot(fit.inward, sub(fit.point, origin)), 6)) for fit in fits)
-

@@ -26,4 +26,3 @@ The former certificate verified source transfer, tessellated individual bodies, 
 The reader opens the saved STEP file, tessellates the physical Body with occurrence openings, and tests 3D material intersections in millimetres. The spatial index eliminates disjoint bounds. The solid Boolean calculation detects contained and coincident steel as well as crossing surfaces. The reporting threshold is 1 mm³. Each certificate records both member marks and the overlap volume for every unresolved pair. Panel and hardware checks have their own scope in the existing certificate.
 
 Ordinary delivery and detached audit commands signal a hold for unresolved member geometry. The building index identifies each review copy. CI compares the identities and volumes of the pairs on a fresh rebuild with the reviewed snapshot, as well as checking the original bearings, geometry controls and source inventory.
-

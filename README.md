@@ -70,7 +70,10 @@ python -m pip install ".[test]"
 python -m pytest -q
 python tools/validate_examples.py --output building-deliveries --workers 2
 python tools/validate_examples.py --case hr:11 --output building-deliveries
+python tools/validate_examples.py --preserve-issued-drawings --output ifc-review
 ```
+
+The IFC-only revision command verifies the approved drawing archive, retains the PDF bytes, rebuilds the IFC from the frozen handoff and reruns the detached audit and bearing controls. To prepare these review files in Actions, select **Prepare a new IFC review issue** and **Include the independently checked drawing and model files**. Pull requests and main-branch rebuilds always compare against the published issue.
 
 The runner rebuilds each PDF and IFC in a revision-specific directory. It checks the saved files against the native handoff, measures each building against its brief and probes installed steel at recorded bearing locations. `--require-design-pass` additionally requires every supplied engineering decision to pass. The Bengaluru fixed-frame solar assessment has a local purlin failure at the proposed array load. The [native reproduction instructions](validation/README.md#reproduce-the-native-designs) explain how to regenerate the source calculations with the local BIS corpus. The [revision checklist](validation/revision-checklist.md) compares the frozen independent designs with the published examples.
 

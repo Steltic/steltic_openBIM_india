@@ -69,6 +69,8 @@ def test_saved_body_fits_twin_fins_and_audit_catches_replaced_body(tmp_path):
     path = folder/"model.ifc"
     model = ifcopenshell.open(str(path))
     beam, = model.by_type("IfcBeam")
+    assert all(rep.OfProductRepresentation or rep.RepresentationMap or rep.OfShapeAspect
+               for rep in model.by_type("IfcShapeRepresentation"))
     axis, body = beam.Representation.Representations
     assert axis.Items[0].Points[-1].Coordinates[-1] == 1000
     body.Items = [body.Items[0].FirstOperand]
@@ -90,3 +92,15 @@ def test_incomplete_fins_and_conflicting_bearing_stay_open():
     assert not connection_fits(data,held)
     assert held[0]["bearing_parts"] == ["seat"] and held[0]["member"] == "B"
 
+
+def test_delivery_exit_signals_unresolved_pairs_and_preserves_review_evidence(tmp_path):
+    from steltic_openbim_india.__main__ import main
+
+    data = fin_joint()
+    data["connections"] = []
+    source = tmp_path/"clash.json"
+    source.write_text(json.dumps(data))
+    assert main(["deliver",str(source),"--output",str(tmp_path/"issue")]) == 1
+    assert main(["deliver",str(source),"--output",str(tmp_path/"review"),"--for-review"]) == 0
+    report = json.loads((tmp_path/"review/certificate.json").read_bytes())
+    assert report["member_issue_hold"] and report["member_coordination"] == "hold"
