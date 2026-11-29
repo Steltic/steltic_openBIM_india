@@ -156,6 +156,8 @@ def notes(case, unit, validation):
     for joint in case["measured_joints"]:
         yield f"The complete-building IFC records {joint['ifc_gap_mm']:g} mm clear at separation joint {joint['id']}. The two sides are independent structural units."
     yield from case.get("reissued_connection_checks", [])
+    if case.get("source_decision"):
+        yield case["source_decision"]
     folder = (validation/case["native_evidence"]).parent
     for name, total, label in (("wall-guides.json","stud_ends","nonbearing stud ends"),
                                ("girt-clips.json","girt_ends","girt ends")):
@@ -419,6 +421,16 @@ def prepare(args):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .·/-]{0,119}", args.revision):
         raise ValueError("Specify a short publication revision")
     cases = {c["id"]: c for c in read(args.validation / "acceptance.json")["cases"]}
+    hr_review = args.validation/"hr/coordination-reissue.json"
+    if hr_review.is_file():
+        reviewed = read(hr_review)["cases"]
+        if len(reviewed) != 21 or {r["case"] for r in reviewed} != {c["id"] for c in cases.values() if c["module"]=="HR"}:
+            raise ValueError("Incomplete hot-rolled source decisions")
+        for record in reviewed:
+            case = cases[record["case"]]
+            if record["issued_handoff_sha256"] != case["sha256"]["handoff.json"]:
+                raise ValueError(f"{case['id']}: source decision refers to a different handoff")
+            case["source_decision"] = record["source_decision"]
     job_paths = read(args.job_paths) if getattr(args, "job_paths", None) else {}
     routes = read(args.routes)
     expected = {(c["id"], u) for c in cases.values() for u in c["native"]}
