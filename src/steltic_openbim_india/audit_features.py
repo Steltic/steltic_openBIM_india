@@ -2,7 +2,7 @@
 import ifcopenshell.geom
 import ifcopenshell.util.placement as placement
 import numpy as np
-from shapely.geometry import Polygon
+from shapely.geometry import Point, Polygon, box
 
 
 def mesh(settings,entity):
@@ -29,6 +29,33 @@ def stock_length(triangles,p,q):
     distances=(r*v).sum(axis=1)*inv
     hits=np.unique(distances[valid & (s>=-1e-8) & (t>=-1e-8) & (s+t<=1+1e-8)].round(5))
     return sum(max(0.,min(length,b)-max(0.,a)) for a,b in zip(hits[::2],hits[1::2]))
+
+
+def slot_probes(shell):
+    """Sample removed material near every boundary, including re-entrant corners."""
+    center=shell.representative_point()
+    samples=[(center.x,center.y)]
+    for ring in (shell.exterior,*shell.interiors):
+        vertices=list(ring.coords[:-1])
+        for i,(x,y) in enumerate(vertices):
+            old=Point(.95*x+.05*center.x,.95*y+.05*center.y)
+            if shell.contains(old):
+                samples.append((old.x,old.y))
+            # A line toward the global centre need not stay inside a concave
+            # cut. Intersect a local window with the actual cutter, which also
+            # keeps probes on the material-removal side of internal islands.
+            prev=Point(vertices[i-1])
+            nxt=Point(vertices[(i+1)%len(vertices)])
+            vertex=Point(x,y)
+            radius=.1*min(vertex.distance(prev),vertex.distance(nxt))
+            if radius<=0:
+                continue
+            nearby=shell.intersection(box(x-radius,y-radius,x+radius,y+radius))
+            sample=nearby.representative_point()
+            if not shell.contains(sample):
+                raise ValueError("Cannot place an interior probe near the declared slot corner")
+            samples.append((sample.x,sample.y))
+    return samples
 
 
 def check(row,obj,body,settings,matrix,expect,cache):
@@ -76,8 +103,7 @@ def check(row,obj,body,settings,matrix,expect,cache):
                    all(abs(p[2])<.02 for ring in rings for p in ring) and
                    np.linalg.norm((mat[:3,:3]@z)-normal*feature["thickness_mm"])<.02,
                    "member slot set-out and thickness",key)
-            centre=shell.representative_point()
-            xy=[(centre.x,centre.y)]+[(.95*x+.05*centre.x,.95*y+.05*centre.y) for x,y in shell.exterior.coords[:-1]]
+            xy=slot_probes(shell)
         samples.append((key,[(xyz(rel,[x,y,0.]),xyz(rel,np.array([x,y,0.])+z)) for x,y in xy]))
     token=(body.id(),tuple(signature))
     if token not in cache:

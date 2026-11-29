@@ -23,6 +23,39 @@ def member(tag, role, a, b, profile="bar"):
     return dict(id=tag, role=role, start=a, end=b, profile=profile, material="E250")
 
 
+def test_saved_concave_opening_removes_steel_and_a_void_in_air_fails(tmp_path):
+    from steltic_openbim_india.audit_ifc import audit_ifc
+
+    data=frame()
+    beam=member('B','beam',[0,0,500],[1000,0,500])
+    ring=[(100,-30),(200,-30),(200,-20),(110,-20),(110,20),(100,20)]
+    beam['member_voids']=[dict(id='relief',kind='slot',connection='J',
+        outline=[[x,y,449] for x,y in ring],thickness_mm=102)]
+    data['members']=[beam]
+    data['connections']=[dict(id='J',type='Prepared end',members=['B'],at=[100,0,500],parts=[])]
+    digest='a'*64
+    path=tmp_path/'concave.ifc'
+    write_ifc(data,digest,path)
+
+    def failed():
+        findings=[]
+        def expect(ok,check,subject):
+            if not ok:
+                findings.append((check,subject))
+        audit_ifc(data,path,digest,expect)
+        return findings
+
+    assert not [f for f in failed() if 'cut removes' in f[0] or 'member slot' in f[0]]
+    saved=ifcopenshell.open(str(path))
+    opening=saved.by_type('IfcOpeningElement')[0]
+    origin=opening.ObjectPlacement.RelativePlacement.Location
+    # Keep the saved slot profile and its IfcRelVoidsElement, but move the tool
+    # off the parent. The underlying stock then still occupies the intended cut.
+    origin.Coordinates=tuple(x+2000 for x in origin.Coordinates)
+    saved.write(str(path))
+    assert ('specified cut removes actual parent steel','B/void/relief') in failed()
+
+
 def test_contacts_hollow_sections_containment_and_coincident_steel(tmp_path):
     data = frame()
     data["members"] = [
