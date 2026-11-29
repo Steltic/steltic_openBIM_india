@@ -392,7 +392,7 @@ def validate_route(row, family):
                 raise ValueError("Unexpected companion report directory")
 
 
-def reissue_index(cases, routes, revision):
+def reissue_index(cases, routes, revision, run_url=None):
     def anchor(path, label):
         return f'<a href="{escape(relative(path,ASSET),quote=True)}">{escape(label)}</a>'
     rows = []
@@ -409,7 +409,9 @@ def reissue_index(cases, routes, revision):
             '<main><p><a href="../../india.html">India examples</a></p><h1>India design reissue register</h1>'
             f'<p>{escape(revision)}</p><p>The last two counts give overlapping pairs of steel members and drawing sheets. '
             'Each building certificate identifies the members and measured volumes. Buildings on hold require the listed joints to be resolved before fabrication.</p>'
-            '<p><a href="reissue.json">Download the machine-readable register</a></p><div style="overflow-x:auto"><table><thead>'
+            '<p><a href="reissue.json">Download the machine-readable register</a>'
+            + (f' · <a href="{escape(run_url,quote=True)}">Verified main rebuild</a>' if run_url else "")
+            + '</p><div style="overflow-x:auto"><table><thead>'
             '<tr><th>Building</th><th>Design</th><th>Engineering units</th><th>Design checks</th><th>Member fit</th>'
             '<th>Intersecting pairs</th><th>Sheets</th><th>Files</th></tr></thead><tbody>'
             + "".join(rows) + '</tbody></table></div></main></html>\n')
@@ -451,6 +453,20 @@ def prepare(args):
     written = runtime(args)
     if args.bundle_deliveries:
         register = []
+        locked = read(args.locked_rebuild) if getattr(args,"locked_rebuild",None) else None
+        if locked:
+            run = locked["run"]
+            verified = {c["id"]:c for c in locked["cases"]}
+            expected_url = REPO+"/actions/runs/"+str(run["databaseId"])
+            if (run["headSha"] != args.validation_revision or run["headBranch"] != "main" or
+                run["conclusion"] != "success" or run["event"] != "push" or run["url"] != expected_url or
+                len(locked["cases"]) != len(cases) or verified.keys() != cases.keys()):
+                raise ValueError("The locked rebuild receipt must identify this successful main revision and every building")
+            for key, c in cases.items():
+                if (verified[key]["ifc_sha256"] != c["sha256"]["model.ifc"] or
+                    verified[key]["members"] != c["members"] or verified[key]["sheets"] != c["sheets"] or
+                    verified[key]["member_pairs"] != c["member_pairs"]):
+                    raise ValueError(f"{key}: the locked rebuild differs from the proposed upload")
         comparison = args.validation/"coordination-reissue.json"
         deltas = {c["id"]:c for c in read(comparison)["cases"]} if comparison.is_file() else {}
         if deltas and deltas.keys() != cases.keys():
@@ -470,11 +486,13 @@ def prepare(args):
                 case["coordination_delta"] = delta
             register.append(item)
         path = ASSET / "reissue.json"
-        write(args.stage/path,json.dumps({"revision":args.revision,"validation_revision":args.validation_revision,
-                                        "cases":register},ensure_ascii=False,indent=2)+"\n")
+        index = {"revision":args.revision,"validation_revision":args.validation_revision,"cases":register}
+        if locked:
+            index["locked_rebuild"] = locked
+        write(args.stage/path,json.dumps(index,ensure_ascii=False,indent=2)+"\n")
         written.add(path)
         page = ASSET/"reissue.html"
-        write(args.stage/page,reissue_index(cases.values(),routes,args.revision))
+        write(args.stage/page,reissue_index(cases.values(),routes,args.revision,locked["run"]["url"] if locked else None))
         written.add(page)
     catalog = {}
     for family in ("hr", "cfs"):
@@ -608,6 +626,7 @@ if __name__ == "__main__":
     parser.add_argument("--revision", required=True)
     parser.add_argument("--job-paths",type=Path,help="Optional local JSON map from case ID to completed native job")
     parser.add_argument("--bundle-deliveries", action="store_true", help="Include each checked IFC/drawing archive and portable design package in the upload")
+    parser.add_argument("--locked-rebuild",type=Path,help="Checked main-push receipt with the frozen revision and all regenerated IFC hashes")
     parser.add_argument("--validation-revision", help="Published India commit for a copied validation directory, defaults to the commit of the checked-out acceptance index")
     parser.add_argument(
         "--pages-only",
