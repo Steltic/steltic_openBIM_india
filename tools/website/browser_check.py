@@ -105,7 +105,21 @@ async def exercise(context, base, row, args):
         await go(row["report"])
         header = page.locator("#coordination")
         record["decision"] = await header.locator("h2").inner_text()
-        assert ("fails" in record["decision"]) == (row["id"] == "IN_Ex5")
+        case = args.cases[row["id"]]
+        assert await header.get_attribute("data-design-status") == case["coordination"]
+        assert await header.get_attribute("data-member-status") == case["member_coordination"]
+        header_text = await header.inner_text()
+        if case["member_coordination"] == "hold":
+            assert f"{case['member_pairs']:,} intersecting member pairs" in header_text
+        if row["id"] == "IN_Ex5":
+            pv = json.loads((args.validation / "hr/IN_Ex5/solar-capacity.json").read_bytes())
+            if pv.get("retrofit"):
+                current = pv["retrofit"]
+                assert current["section"] in header_text and f"D/C {current['max_purlin_dc']:.3f}" in record["decision"]
+                assert ("passes" in record["decision"]) == (current["native_status"].lower() in ("complete","pass") and
+                    current["failing_purlins"] == 0 and current["max_purlin_dc"] <= 1 and current["support_check_max_dc"] <= 1)
+            else:
+                assert "fails" in record["decision"]
         assert await header.locator("a[href]").count() >= 5
         await header.locator("summary").click()
         assert await header.locator("li").count() > 0
@@ -193,11 +207,13 @@ if __name__ == "__main__":
     for key in ("browser", "root", "routes", "out"):
         parser.add_argument("--" + key, type=Path, required=True)
     parser.add_argument("--screens", type=Path)
+    parser.add_argument("--validation", type=Path, default=Path(__file__).resolve().parents[2] / "validation")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--case", action="append")
     for flag in ("mobile", "line", "pages-only"):
         parser.add_argument("--" + flag, action="store_true")
     args = parser.parse_args()
+    args.cases = {case["id"]:case for case in json.loads((args.validation/"acceptance.json").read_bytes())["cases"]}
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(args.root.resolve())))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()

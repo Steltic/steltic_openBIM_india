@@ -14,6 +14,7 @@ import tarfile
 from urllib.parse import urlsplit, unquote
 
 from scene import digest
+from upload_package import case_downloads, download_paths
 
 
 HERE = Path(__file__).resolve().parent
@@ -156,7 +157,26 @@ def notes(case, unit):
         yield f"The complete-building IFC records {joint['ifc_gap_mm']:g} mm clear at separation joint {joint['id']}. The two sides are independent structural units."
 
 
-def report_header(case, row, destination, directory, val, companion, revision):
+def solar_decision(pv):
+    retrofit = pv.get("retrofit")
+    if retrofit:
+        dc = retrofit["max_purlin_dc"]
+        passed = (retrofit["native_status"].lower() in ("complete","pass") and
+                  not retrofit["failing_purlins"] and dc <= 1 and retrofit["support_check_max_dc"] <= 1)
+        label = "Retrofit PV purlin check passes" if passed else "Retrofit PV purlin check requires review"
+        return f"{label} · D/C {dc:.3f}"
+    return "Proposed PV purlin check fails"
+
+
+def site_decision(case):
+    if case["coordination"] == "fail":
+        return "Building design check failed"
+    if case.get("member_coordination") == "hold":
+        return f"IFC coordination hold · {case['member_pairs']:,} intersecting pairs"
+    return "Building coordination checks passed" if case["coordination"] == "pass" else "Building coordination requires review"
+
+
+def report_header(case, row, destination, directory, val, companion, revision, bundled=False):
     unit = row["unit"]
     module = case["module"].lower()
 
@@ -165,7 +185,7 @@ def report_header(case, row, destination, directory, val, companion, revision):
 
     panel = case["coordination"]
     proof = f"{REPO}/blob/{revision}/validation"
-    title = "Building coordination requires review"
+    title = site_decision(case)
     sections = []
     if companion:
         sections.append(
@@ -173,19 +193,25 @@ def report_header(case, row, destination, directory, val, companion, revision):
         )
     else:
         sections.append("The native design calculation is complete for this structural unit.")
-    if panel == "fail":
-        failure = next(c for c in case["outstanding_checks"] if c["status"] == "fail")
+    if case["id"] == "IN_Ex5":
         pv = read(val / "hr/IN_Ex5/solar-capacity.json")
-        title = f"Proposed PV loading fails the purlin check · D/C {failure['utilization']:.3f}"
-        sections += [
-            f"The proposed {pv['covered_load_kNm2']:g} kN/m² array covers 75% of the roof. {pv['proposed_failure_count']} purlins exceed their IS 801 limit. The primary frame was checked separately at the area-averaged load of {pv['average_frame_load_kNm2']:g} kN/m².",
-            f"With the existing sections, the last passing uniform-load trial was {pv['last_passing_kNm2']:g} kN/m² and the first failing trial was {pv['first_failing_kNm2']:g} kN/m². Strengthening or a revised array requires a further design check.",
-        ]
+        title = solar_decision(pv)
+        sections.append(f"The array applies {pv['covered_load_kNm2']:g} kN/m² to 75% of the roof. The primary frame includes an area-averaged PV load of {pv['average_frame_load_kNm2']:g} kN/m².")
+        if pv.get("retrofit"):
+            original, current = pv["as_built"], pv["retrofit"]
+            sections.append(f"The as-built {original['section']} reached D/C {original['max_purlin_dc']:.3f}. The retrofit uses {current['section']} on {current['replaced_purlins']} spans, including {current['covered_purlins']} with array tributaries. The maximum purlin D/C is {current['max_purlin_dc']:.3f}. The maximum support-check D/C is {current['support_check_max_dc']:.3f}.")
+            if "as_modelled_70mm_with_pv_dc" in original:
+                sections.append(f"At the modeled 70 mm seat, the as-built section reached D/C {original['as_modelled_70mm_with_pv_dc']:.3f} under the specified PV load.")
+        elif panel == "fail":
+            failure = next(c for c in case["outstanding_checks"] if c["status"] == "fail")
+            title += f" · D/C {failure['utilization']:.3f}"
+            sections.append(f"{pv['proposed_failure_count']} as-built purlins exceed their IS 801 limit. The last passing uniform-load trial was {pv['last_passing_kNm2']:g} kN/m² and the first failing trial was {pv['first_failing_kNm2']:g} kN/m².")
     sections.extend(notes(case, unit))
     if case.get("member_coordination") == "hold":
         sections.append(f"The IFC is on coordination hold with {case['member_pairs']:,} intersecting member pairs. The certificate in the download lists their marks and overlap volumes.")
     engineering = "".join(f"<p>{escape(s)}</p>" for s in sections)
-    download = escape(archive_url(case, revision), quote=True)
+    model_zip, design_zip = download_paths(case)
+    download = link(model_zip) if bundled else escape(archive_url(case, revision), quote=True)
     links = [
         f'<a class="current-model" href="{link(destination / "viewer_3d.html")}">Physical model</a>',
         f'<a href="{link(destination / "analysis.html")}">Analytical view</a>',
@@ -193,11 +219,14 @@ def report_header(case, row, destination, directory, val, companion, revision):
     if companion:
         links.append(f'<a href="{link(destination / "report.html")}">Parent design report</a>')
     links.append(f'<a href="{download}">Download IFC and {case["sheets"]:,} drawing sheets (ZIP)</a>')
-    if panel == "fail":
+    if bundled:
+        links.append(f'<a href="{link(design_zip)}">Design handoff, evidence and checks (ZIP)</a>')
+    if case["id"] == "IN_Ex5":
         links.append(
             f'<a href="{link(ASSET / "solar-installer-note.pdf")}">PV assessment for the installer (PDF)</a>'
         )
-    links.append(f'<a href="{proof}/{case["native_evidence"]}">Design evidence</a>')
+    evidence_url = link(design_zip.parent/"native-evidence.json") if bundled else f'{proof}/{case["native_evidence"]}'
+    links.append(f'<a href="{evidence_url}">Design evidence</a>')
     out = case["outstanding_checks"]
     items = "".join(
         f'<li><strong>{escape(v["status"].capitalize())}</strong> · {escape(v["description"].replace("supplier and foundation EOR", "the supplier and the engineer responsible for the foundations"))}'
@@ -214,7 +243,7 @@ def report_header(case, row, destination, directory, val, companion, revision):
         if counts.get(k)
     )
     return (
-        f'<section id="coordination" class="publication {panel}" aria-label="Issued design and building coordination"><h2>{title}</h2>{engineering}'
+        f'<section id="coordination" class="publication {panel}" data-design-status="{panel}" data-member-status="{case.get("member_coordination","unverified")}" aria-label="Issued design and building coordination"><h2>{escape(title)}</h2>{engineering}'
         f'<p class="minor">Whole-building coordination checks: {summary}. Connections awaiting shop geometry: {joints:,}.</p><nav>{"".join(links)}</nav>'
         f"<details><summary>Open checks and assumptions for the whole building</summary><ul>{items}</ul><h3>Design assumptions</h3><ul>{assumptions}</ul></details>"
         f'<p class="minor">{escape(case["id"])} · {escape(unit)} · <a href="{proof}/{module}/README.md">Reproduce the native calculation</a></p></section>'
@@ -265,7 +294,7 @@ def prepare_report(args, case, row, src, dest, parent, companion=False):
     )
     content, n = re.subn(
         r"</h1>",
-        lambda m: m.group() + report_header(case, row, parent, dest, args.validation, companion, args.validation_revision),
+        lambda m: m.group() + report_header(case, row, parent, dest, args.validation, companion, args.validation_revision, args.bundle_deliveries),
         native,
         count=1,
         flags=re.I,
@@ -273,7 +302,7 @@ def prepare_report(args, case, row, src, dest, parent, companion=False):
     if n != 1:
         raise ValueError("Expected one report heading")
     if case["coordination"] == "fail":
-        content = content.replace("<title>", "<title>PV assessment fails · ", 1)
+        content = content.replace("<title>", "<title>Design check failed · ", 1)
     write(args.stage / dest / "report.html", content)
     return written
 
@@ -283,14 +312,14 @@ def redirect(target, parent):
     return f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Current frame calculation · Steltic India</title><meta http-equiv="refresh" content="0;url={url}"><a href="{url}">Open the current frame calculation</a></html>\n'
 
 
-def analytical_page(source, target, parent_link, case):
+def analytical_page(source, target, parent_link, case, pv=None):
     content = source.read_bytes().decode("utf8")
     nav = (
         f'<nav class="publication-links" aria-label="Example documents"><a href="{parent_link}">Physical model</a>'
         ' · <a href="report.html">Design report</a>'
     )
-    if case["coordination"] == "fail":
-        nav += '<br><a class="pv-decision" href="report.html#coordination">Proposed PV purlin loading fails · D/C 1.025</a>'
+    if pv:
+        nav += f'<br><a class="pv-decision" href="report.html#coordination">{escape(solar_decision(pv))}</a>'
     nav += "</nav>"
     is_portal = case["id"] == "IN_CFS_Ex3"
     anchor = "</header>" if is_portal else '<div class="modelline" id="modelLine"></div>'
@@ -337,11 +366,36 @@ def validate_route(row, family):
                 raise ValueError("Unexpected companion report directory")
 
 
+def reissue_index(cases, routes, revision):
+    def anchor(path, label):
+        return f'<a href="{escape(relative(path,ASSET),quote=True)}">{escape(label)}</a>'
+    rows = []
+    for c in cases:
+        options = [r for r in routes if r["id"] == c["id"]]
+        reports = "<br>".join(anchor(r["report"],r["unit"]+" report")+" · "+anchor(r["viewer"],"3D view") for r in options)
+        delivery, design = download_paths(c)
+        files = anchor(design,"Design")+" · "+anchor(delivery,"IFC and drawings")
+        rows.append(f'<tr><th scope="row">{escape(c["id"])}</th><td>{escape(c["name"])}</td><td>{reports}</td>'
+                    f'<td>{escape(c["coordination"])}</td><td>{escape(c["member_coordination"])}</td>'
+                    f'<td>{c["member_pairs"]:,}</td><td>{c["sheets"]:,}</td><td>{files}</td></tr>')
+    return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>India design reissue register</title><link rel="stylesheet" href="report.css">'
+            '<main><p><a href="../../india.html">India examples</a></p><h1>India design reissue register</h1>'
+            f'<p>{escape(revision)}</p><p>The last two counts give overlapping pairs of steel members and drawing sheets. '
+            'Each building certificate identifies the members and measured volumes. Buildings on hold require the listed joints to be resolved before fabrication.</p>'
+            '<p><a href="reissue.json">Download the machine-readable register</a></p><div style="overflow-x:auto"><table><thead>'
+            '<tr><th>Building</th><th>Design</th><th>Engineering units</th><th>Design checks</th><th>Member fit</th>'
+            '<th>Intersecting pairs</th><th>Sheets</th><th>Files</th></tr></thead><tbody>'
+            + "".join(rows) + '</tbody></table></div></main></html>\n')
+
+
 def prepare(args):
+    args.bundle_deliveries = getattr(args, "bundle_deliveries", False)
     args.validation_revision = release_revision(args.validation, args.validation_revision)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .·/-]{0,119}", args.revision):
         raise ValueError("Specify a short publication revision")
     cases = {c["id"]: c for c in read(args.validation / "acceptance.json")["cases"]}
+    job_paths = read(args.job_paths) if getattr(args, "job_paths", None) else {}
     routes = read(args.routes)
     expected = {(c["id"], u) for c in cases.values() for u in c["native"]}
     if len(routes) != len(expected) or {(r["id"], r["unit"]) for r in routes} != expected:
@@ -359,10 +413,36 @@ def prepare(args):
         ):
             raise ValueError("Use a separate publication directory")
     written = runtime(args)
+    if args.bundle_deliveries:
+        register = []
+        for case in cases.values():
+            written.update(case_downloads(args.validation,case,args.stage))
+            model_zip, design_zip = download_paths(case)
+            item = {k:case[k] for k in ("id","name","members","sheets","native","coordination","member_coordination","member_pairs")}
+            item.update(handoff_sha256=case["sha256"]["handoff.json"],delivery=str(model_zip),
+                        delivery_sha256=case["archive_sha256"],design=str(design_zip),design_sha256=digest(args.stage/design_zip))
+            register.append(item)
+        path = ASSET / "reissue.json"
+        write(args.stage/path,json.dumps({"revision":args.revision,"validation_revision":args.validation_revision,
+                                        "cases":register},ensure_ascii=False,indent=2)+"\n")
+        written.add(path)
+        page = ASSET/"reissue.html"
+        write(args.stage/page,reissue_index(cases.values(),routes,args.revision))
+        written.add(page)
     catalog = {}
     for family in ("hr", "cfs"):
         q = PurePosixPath("solutions_india") / family / "index.json"
-        copy(args.catalogs / q, args.stage / q)
+        entries = read(args.catalogs / q)
+        for entry in entries["examples"]:
+            route = next(r for r in routes if r["report"] == str(q.parent / entry["report"]))
+            case = cases[route["id"]]
+            if case.get("member_coordination") == "hold":
+                entry["flag"] += f" IFC coordination hold with {case['member_pairs']:,} intersecting member pairs."
+            if case["id"] == "IN_Ex5":
+                pv = read(args.validation / "hr/IN_Ex5/solar-capacity.json")
+                if pv.get("retrofit"):
+                    entry["flag"] += " " + solar_decision(pv) + "."
+        write(args.stage / q,json.dumps(entries,indent=2,ensure_ascii=False)+"\n")
         written.add(q)
         for entry in read(args.stage / q)["examples"]:
             catalog[str(q.parent / entry["report"])] = entry
@@ -374,6 +454,8 @@ def prepare(args):
         validate_route(row, family)
         base = args.hr_jobs if family == "HR" else args.cfs_jobs
         source = base.joinpath(*PurePosixPath(row["native_folder"]).parts[1:])
+        if case["id"] in job_paths:
+            source = Path(job_paths[case["id"]]).joinpath(*PurePosixPath(row["native_folder"]).parts[2:])
         dest = PurePosixPath(row["public_folder"])
         entry = catalog[row["report"]]
         if (
@@ -394,11 +476,10 @@ def prepare(args):
             raise FileNotFoundError(scene)
         written.add(scene)
         title = HR_TITLES[case["number"] - 1] if family == "HR" else entry["title"].split(" · ", 1)[-1]
-        decision = "Coordination under review"
-        if case["coordination"] == "fail":
-            decision = "PV purlin check fails · D/C 1.025"
-        elif case.get("member_coordination") == "hold":
-            decision = f"IFC coordination hold · {case['member_pairs']:,} intersecting pairs"
+        pv = read(args.validation / "hr/IN_Ex5/solar-capacity.json") if case["id"] == "IN_Ex5" else None
+        decision = site_decision(case)
+        if pv:
+            decision = solar_decision(pv) + " · " + decision
         info = {
             "title": title,
             "case_display": f"{family} example {case['number']}",
@@ -409,7 +490,7 @@ def prepare(args):
             "assets": relative(ASSET, dest),
             "scene": relative(scene, dest),
             "home": relative("india.html", dest),
-            "download": archive_url(case, args.validation_revision),
+            "download": relative(download_paths(case)[0],dest) if args.bundle_deliveries else archive_url(case, args.validation_revision),
             "status": case["coordination"],
             "decision": decision,
             "analysis_label": (
@@ -427,7 +508,7 @@ def prepare(args):
                 if family == "HR"
                 else args.cfs_views / case["id"] / "viewer_3d.html"
             )
-            analytical_page(analysis, args.stage / dest / "analysis.html", "viewer_3d.html", case)
+            analytical_page(analysis, args.stage / dest / "analysis.html", "viewer_3d.html", case, pv)
             written.add(dest / "analysis.html")
         if row.get("native_lateral_folder"):
             short = PurePosixPath(row["fresh_lateral_folder"])
@@ -478,6 +559,8 @@ if __name__ == "__main__":
     ):
         parser.add_argument("--" + key, required=True, type=Path)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--job-paths",type=Path,help="Optional local JSON map from case ID to completed native job")
+    parser.add_argument("--bundle-deliveries", action="store_true", help="Include each checked IFC/drawing archive and portable design package in the upload")
     parser.add_argument("--validation-revision", help="Published India commit for a copied validation directory, defaults to the commit of the checked-out acceptance index")
     parser.add_argument(
         "--pages-only",

@@ -12,7 +12,7 @@ from steltic_openbim_india.ifc import write_ifc
 WEBSITE = Path(__file__).resolve().parents[1] / "tools/website"
 sys.path.insert(0, str(WEBSITE))
 from scene import digest, export
-from stage_pages import archive_url, release_revision, report_header, validate_route
+from stage_pages import archive_url, release_revision, report_header, solar_decision, validate_route
 from verify_scenes import verify
 
 
@@ -24,6 +24,15 @@ def test_staged_report_links_reviewed_revision_and_exposes_member_hold():
     section = report_header(case, {"unit": "Main"}, Path("unit"), Path("unit"), validation, False, sha)
     assert archive_url(case, sha) in section and f"/blob/{sha}/validation/" in section
     assert "coordination hold with 321 intersecting member pairs" in section
+    bundled = report_header(case, {"unit":"Main"}, Path("unit"), Path("unit"), validation, False, sha, True)
+    assert "downloads/IN_Ex1/drawings-and-ifc.zip" in bundled and "downloads/IN_Ex1/design.zip" in bundled
+    assert archive_url(case,sha) not in bundled
+
+
+def test_solar_retrofit_title_requires_member_and_support_checks():
+    checked = dict(max_purlin_dc=.7, failing_purlins=0, native_status="complete", support_check_max_dc=.92)
+    assert solar_decision({"retrofit":checked}) == "Retrofit PV purlin check passes · D/C 0.700"
+    assert "requires review" in solar_decision({"retrofit":dict(checked,support_check_max_dc=1.01)})
 
 
 def test_issued_solid_instances_keep_panel_voids_and_source_identity(tmp_path):

@@ -102,6 +102,7 @@ def fresh_from_job(path,family):
 
 def compare(args):
     rows=[]
+    job_paths = read(args.job_paths) if getattr(args,"job_paths",None) else {}
     unit_names={11:["Office","Workshop"],12:["Classroom","Link","Gym"],19:["Flange","Stem"]}
     for family,source_dir in (("hr",args.hr_jobs),("cfs",args.cfs_jobs)):
         index=read(args.indexes/f"published-{family}.json")["examples"]
@@ -112,7 +113,7 @@ def compare(args):
             if not handoff:
                 raise ValueError(f"{ident}: freeze a design handoff before comparing")
             sha=digest(handoff)
-            native_dir=source_dir/ident
+            native_dir=Path(job_paths[ident]) if ident in job_paths else source_dir/ident
             if digest(native_dir/"design/openbim_handoff.json")!=sha:
                 raise ValueError(f"{ident}: private job differs from frozen public handoff")
             opener=gzip.open if handoff.suffix==".gz" else open
@@ -189,6 +190,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     for flag in ("indexes","reports","hr-jobs","cfs-jobs","output"):
         parser.add_argument("--"+flag,type=Path,required=True)
+    parser.add_argument("--job-paths",type=Path,help="Optional local JSON map from case ID to completed native job")
     a=parser.parse_args()
     data=compare(a)
     a.output.mkdir(parents=True,exist_ok=True)
