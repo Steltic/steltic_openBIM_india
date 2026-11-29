@@ -1,15 +1,16 @@
 """Build a cPanel upload from verified India publication files and the existing landing page."""
 
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
 from shutil import copyfileobj
 from tempfile import TemporaryDirectory
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
-from scene import digest, read_handoff
+from scene import digest
 
 
 DOWNLOADS = PurePosixPath("solutions_india/openbim/downloads")
@@ -24,7 +25,7 @@ def add_file(archive, name, source):
     item = ZipInfo(str(name), (2026, 1, 1, 0, 0, 0))
     item.create_system = 3
     item.external_attr = 0o100644 << 16
-    item.compress_type = ZIP_DEFLATED
+    item.compress_type = ZIP_STORED if source.suffix in {".zip",".gz"} else ZIP_DEFLATED
     with source.open("rb") as reader, archive.open(item, "w", force_zip64=True) as writer:
         copyfileobj(reader, writer, 1 << 20)
 
@@ -37,8 +38,10 @@ def case_downloads(validation, case, stage):
         raise ValueError(f"{case['id']}: changed building delivery")
     (stage / model_zip).parent.mkdir(parents=True, exist_ok=True)
     copyfile(source, stage / model_zip)
-    # read_handoff verifies the uncompressed interchange file, including .json.gz cases.
-    read_handoff(validation, case)
+    handoff = validation / case["handoff"]
+    with (gzip.open(handoff,"rb") if handoff.suffix == ".gz" else handoff.open("rb")) as stream:
+        if hashlib.file_digest(stream,"sha256").hexdigest() != case["sha256"]["handoff.json"]:
+            raise ValueError(f"{case['id']}: changed design handoff")
     evidence = validation / case["native_evidence"]
     if json.loads(evidence.read_bytes())["handoff_sha256"] != case["sha256"]["handoff.json"]:
         raise ValueError(f"{case['id']}: stale design evidence")

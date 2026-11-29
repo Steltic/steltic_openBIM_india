@@ -192,7 +192,7 @@ def report_header(case, row, destination, directory, val, companion, revision, b
             "This companion report covers the hot-rolled lateral frame within the cold-formed building."
         )
     else:
-        sections.append("The native design calculation is complete for this structural unit.")
+        sections.append(f"The native calculation records this structural unit as {case['native'][unit]}.")
     if case["id"] == "IN_Ex5":
         pv = read(val / "hr/IN_Ex5/solar-capacity.json")
         title = solar_decision(pv)
@@ -209,6 +209,13 @@ def report_header(case, row, destination, directory, val, companion, revision, b
     sections.extend(notes(case, unit))
     if case.get("member_coordination") == "hold":
         sections.append(f"The IFC is on coordination hold with {case['member_pairs']:,} intersecting member pairs. The certificate in the download lists their marks and overlap volumes.")
+    delta = case.get("coordination_delta")
+    if delta:
+        sections.append(f"Compared with the previous IFC, {delta['cleared']:,} member pairs cleared and {delta['added']:,} new pairs intersect. {delta['held_for_bearing']:,} proposed end cuts were withheld to preserve bearing and {delta['held_for_fin_support']:,} lack a verified fin receiving face.")
+        if delta["outstanding_role_pairs"]:
+            group = delta["outstanding_role_pairs"][0]
+            a,b = group["example"]["members"]
+            sections.append(f"The most frequent open interface is {' / '.join(group['roles'])}, with {group['pairs']:,} pairs. Inspect {a} and {b} in the IFC for the largest overlap in that group.")
     engineering = "".join(f"<p>{escape(s)}</p>" for s in sections)
     model_zip, design_zip = download_paths(case)
     download = link(model_zip) if bundled else escape(archive_url(case, revision), quote=True)
@@ -415,12 +422,23 @@ def prepare(args):
     written = runtime(args)
     if args.bundle_deliveries:
         register = []
+        comparison = args.validation/"coordination-reissue.json"
+        deltas = {c["id"]:c for c in read(comparison)["cases"]} if comparison.is_file() else {}
+        if deltas and deltas.keys() != cases.keys():
+            raise ValueError("Incomplete coordination comparison")
         for case in cases.values():
             written.update(case_downloads(args.validation,case,args.stage))
             model_zip, design_zip = download_paths(case)
             item = {k:case[k] for k in ("id","name","members","sheets","native","coordination","member_coordination","member_pairs")}
             item.update(handoff_sha256=case["sha256"]["handoff.json"],delivery=str(model_zip),
                         delivery_sha256=case["archive_sha256"],design=str(design_zip),design_sha256=digest(args.stage/design_zip))
+            if deltas:
+                delta = deltas[case["id"]]
+                if (delta["after_ifc_sha256"] != case["sha256"]["model.ifc"] or delta["after"] != case["member_pairs"] or
+                        sum(g["pairs"] for g in delta["outstanding_role_pairs"]) != case["member_pairs"]):
+                    raise ValueError(f"{case['id']}: stale coordination comparison")
+                item["coordination_changes"] = delta
+                case["coordination_delta"] = delta
             register.append(item)
         path = ASSET / "reissue.json"
         write(args.stage/path,json.dumps({"revision":args.revision,"validation_revision":args.validation_revision,

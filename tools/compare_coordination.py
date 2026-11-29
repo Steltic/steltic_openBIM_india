@@ -2,6 +2,8 @@
 
 import argparse
 from collections import Counter
+import gzip
+import hashlib
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -24,6 +26,23 @@ def certificate(path, case):
     if cert["sha256"] != case["sha256"]:
         raise ValueError(f"{case['id']}: certificate and index revisions differ")
     return cert
+
+
+def outstanding_groups(current, case, pairs):
+    handoff = current/case["handoff"]
+    with (gzip.open(handoff,"rb") if handoff.suffix == ".gz" else handoff.open("rb")) as stream:
+        raw = stream.read()
+    if hashlib.sha256(raw).hexdigest() != case["sha256"]["handoff.json"]:
+        raise ValueError(f"{case['id']}: handoff changed while classifying intersections")
+    roles = {m["id"]:m["role"] for m in json.loads(raw)["members"]}
+    groups = {}
+    for (a,b), volume in pairs.items():
+        key = tuple(sorted((roles[a].casefold(),roles[b].casefold())))
+        group = groups.setdefault(key,dict(roles=key,pairs=0,example=None))
+        group["pairs"] += 1
+        if group["example"] is None or group["example"]["overlap_mm3"] < volume:
+            group["example"] = dict(members=[a,b],overlap_mm3=volume)
+    return sorted(groups.values(),key=lambda group:(-group["pairs"],group["roles"]))
 
 
 def compare(previous, current):
@@ -51,6 +70,7 @@ def compare(previous, current):
                          smaller=delta["smaller"], larger=delta["larger"],
                          before_ifc_sha256=old[key]["sha256"]["model.ifc"], after_ifc_sha256=case["sha256"]["model.ifc"],
                          member_status=case["member_coordination"], design_status=case["coordination"],
+                         outstanding_role_pairs=outstanding_groups(current,case,after),
                          held_for_bearing=len(solids["end_fits_held_for_bearings"]),
                          held_for_fin_support=len(solids["end_fits_held_for_fin_support"])))
     return rows
