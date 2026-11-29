@@ -1,0 +1,92 @@
+import json
+from pathlib import Path
+
+import ifcopenshell
+import pytest
+
+from steltic_openbim_india.audit import audit
+from steltic_openbim_india.delivery import deliver
+from steltic_openbim_india.end_fits import connection_fits
+from steltic_openbim_india.ifc import write_ifc
+from steltic_openbim_india.member_clashes import measure_members
+
+
+def frame():
+    data = json.loads((Path(__file__).parent/"fixtures/metric_frame.json").read_bytes())
+    data.update(members=[], panels=[], connections=[])
+    data["profiles"].update(bar={"family":"PLATE","dimensions_mm":{"b":100,"t":100}},
+                            box={"family":"RHS","dimensions_mm":{"b":100,"d":100,"t":5}})
+    return data
+
+
+def member(tag, role, a, b, profile="bar"):
+    return dict(id=tag, role=role, start=a, end=b, profile=profile, material="E250")
+
+
+def test_contacts_hollow_sections_containment_and_coincident_steel(tmp_path):
+    data = frame()
+    data["members"] = [
+        member("A","column",[0,0,0],[0,0,1000]),
+        member("B","column",[0,0,1000],[0,0,2000]),
+        member("C","column",[0,0,0],[0,0,1000]),
+        member("D","column",[400,0,0],[400,0,1000],"box"),
+        member("E","brace",[400,0,100],[400,0,900],"Rod16"),
+        member("F","brace",[0,0,100],[0,0,900],"Rod16"),
+    ]
+    path = tmp_path/"contact.ifc"
+    write_ifc(data,"0"*64,path)
+    model = ifcopenshell.open(str(path))
+    report = measure_members(model,{m["id"] for m in data["members"]})
+    pairs = {(a,b): v for a,b,v in report["pairs"]}
+    assert pairs.keys() == {("A","C"), ("A","F"), ("C","F")}
+    assert pairs["A","C"] == pytest.approx(10_000_000)
+    assert pairs["A","F"] == pairs["C","F"] > 0
+    assert report["status"] == "hold" and report["members_checked"] == 6
+
+
+def fin_joint():
+    data = frame()
+    data["members"] = [member("C","column",[0,0,0],[0,0,1000]),
+                       member("B","beam",[0,0,500],[1000,0,500])]
+    def fin(tag,y):
+        outline = [[50,y,460],[50,y,540],[150,y,540],[150,y,460]]
+        hole = [[90,y,495],[100,y,495],[100,y,505],[90,y,505]]
+        return dict(id=tag, kind="plate",material="E250",outline=outline, thickness_mm=5, openings=[hole])
+    data["connections"] = [dict(id="J",type="Beam shear connection",members=["B","C"], at=[0,0,500],
+                                description="Twin fins at the support face.",parts=[fin("P1",8),fin("P2",-13)])]
+    return data
+
+
+def test_saved_body_fits_twin_fins_and_audit_catches_replaced_body(tmp_path):
+    data = fin_joint()
+    source = tmp_path/"source.json"
+    source.write_text(json.dumps(data))
+    folder = tmp_path/"review"
+    cert = deliver(source,folder)
+    assert cert["artifact_status"] == "pass", cert["findings"]
+    assert cert["member_coordination"] == "clear"
+    assert cert["readback"]["ifc"]["plate_fitted_ends"] == 1
+    path = folder/"model.ifc"
+    model = ifcopenshell.open(str(path))
+    beam, = model.by_type("IfcBeam")
+    axis, body = beam.Representation.Representations
+    assert axis.Items[0].Points[-1].Coordinates[-1] == 1000
+    body.Items = [body.Items[0].FirstOperand]
+    body.RepresentationType = "SweptSolid"
+    model.write(str(path))
+    result = audit(source,folder)
+    assert result["member_issue_hold"] and result["artifact_status"] == "fail"
+    assert result["readback"]["ifc"]["member_intersections"]["pairs"] == [["B","C",500000]]
+
+
+def test_incomplete_fins_and_conflicting_bearing_stay_open():
+    data = fin_joint()
+    fin = data["connections"][0]["parts"].pop()
+    assert not connection_fits(data)
+    data["connections"][0]["parts"].append(fin)
+    bearing = dict(fin, id="seat", outline=[[5,0,500],[25,0,500],[25,20,500],[5,20,500]], openings=[])
+    data["connections"].append(dict(id="seat-joint",type="purlin bearing",members=["B"],parts=[bearing]))
+    held = []
+    assert not connection_fits(data,held)
+    assert held[0]["bearing_parts"] == ["seat"] and held[0]["member"] == "B"
+

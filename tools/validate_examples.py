@@ -66,6 +66,9 @@ def run_case(family, number, output, pipeline, resume):
                    members=cert["readback"].get("ifc",{}).get("members",0),
                    parts=cert["readback"].get("ifc",{}).get("parts",0),
                    checks=cert["source_check_counts"],finding_counts=cert["finding_counts"])
+        solids = cert["readback"]["ifc"]
+        row.update(member_coordination=cert["member_coordination"], member_pairs=solids["member_intersections"]["pair_count"],
+                   plate_fitted_ends=solids["plate_fitted_ends"])
         geometry=cert["readback"].get("ifc",{}).get("building_geometry",{})
         model=ifcopenshell.open(str(delivery/"model.ifc"))
         for unit,values in installed_measurements(model,floor_areas=family=="cfs" and number in (6,14),
@@ -129,6 +132,7 @@ def main():
     def report(row):
         rows.append(row)
         print(f"{row['id']}: artifacts {row['artifact_status']}, brief {row.get('brief_geometry',{}).get('status','unknown')}, design {row['design_status']}; "
+              f"member coordination {row.get('member_coordination','unverified')} ({row.get('member_pairs','?')} pairs); "
               f"{row.get('sheets',0)} sheets, {row.get('members',0)} members. "
               f"{row.get('reason', row.get('first_finding',''))}",flush=True)
     if args.workers==1:
@@ -151,7 +155,7 @@ def main():
     name="validation.json" if len(tasks)==sum(CASES.values()) else f"validation-{suffix}.json"
     (output/name).write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
     return int(any(r["artifact_status"]!="pass" or r.get("brief_geometry",{}).get("status")!="pass" or
-                   (args.require_design_pass and r["design_status"]!="pass") for r in rows))
+                   (args.require_design_pass and (r["design_status"]!="pass" or r.get("member_coordination")!="clear")) for r in rows))
 
 
 if __name__=="__main__":

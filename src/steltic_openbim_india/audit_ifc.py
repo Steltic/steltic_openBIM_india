@@ -18,6 +18,8 @@ from shapely.strtree import STRtree
 from .audit_gaps import measure
 from .audit_features import check as check_member_openings, mesh as feature_mesh
 from .bolt_fit import assembly as measure_bolts
+from .end_fits import connection_fits, local_planes
+from .member_clashes import measure_members
 
 
 MM_TOL = 0.02
@@ -212,6 +214,9 @@ def audit_ifc(source, path, source_hash, expect):
         return trans
 
     footprints, column_points, axis_tops = {}, {}, {}
+    conflicting_fits = []
+    fits = connection_fits(source, conflicting_fits)
+    fitted_shapes = set()
     for row in source["members"]:
         key = row["id"]
         read = read_product(row)
@@ -248,7 +253,36 @@ def audit_ifc(source, path, source_hash, expect):
         direction=(end_b-end_a)/np.linalg.norm(end_b-end_a)
         d0,d1=row.get("end_cutbacks_mm",(0.,0.))
         actual_start,actual_end=end_a+d0*direction,end_b-d1*direction
-        if all(solid.is_a("IfcPolygonalFaceSet") for solid in body.Items):
+        stock = list(body.Items)
+        if key in fits:
+            expected_planes = local_planes(row, fits[key])
+            expected_refs = [{"end": f.end, "joint": f.joint, "plates": list(f.plates)} for f in fits[key]]
+            expect(json.loads(props.get("ConnectionEndFits", "null")) == expected_refs, "end fit connection identity", key)
+            expect(body.RepresentationType == "CSG", "connection end fit physical body", key)
+            for n, item in enumerate(stock):
+                for inward, offset in reversed(expected_planes):
+                    if not item.is_a("IfcBooleanResult") or item.Operator != "DIFFERENCE":
+                        expect(False, "connection end cut missing", key)
+                        break
+                    half = item.SecondOperand
+                    if not half.is_a("IfcHalfSpaceSolid") or not half.BaseSurface.is_a("IfcPlane"):
+                        expect(False, "connection end cut surface", key)
+                        break
+                    cut = placement.get_axis2placement(half.BaseSurface.Position)
+                    expect(not half.AgreementFlag and near(-cut[:3,2],inward,1e-7) and
+                           near(np.dot(inward,cut[:3,3]),offset), "connection plate stop plane", key)
+                    item = item.FirstOperand
+                stock[n] = item
+            token = (body.id(),expected_planes)
+            if token not in fitted_shapes:
+                vertices, faces = feature_mesh(settings,body)
+                for inward, offset in expected_planes:
+                    distances = vertices @ inward - offset
+                    cap = vertices[faces[np.all(np.abs(distances[faces]) <= MM_TOL, axis=1)]]
+                    area = np.linalg.norm(np.cross(cap[:,1]-cap[:,0],cap[:,2]-cap[:,0]),axis=1).sum()/2
+                    expect(distances.min() >= -MM_TOL and area > .01, "material ends at connection plate", key)
+                fitted_shapes.add(token)
+        if all(solid.is_a("IfcPolygonalFaceSet") for solid in stock):
             # A tapered arbitrary profile is represented as a capped loft. Compare
             # the actual two cap polygons (including holes), not an axis or label.
             a,b = actual_start,actual_end
@@ -257,7 +291,7 @@ def audit_ifc(source, path, source_hash, expect):
             expect(near(trans[:3,3],a) and near(world(trans,[0,0,length]),b), "loft endpoints",key)
             for z,profile_key in [(0.,row["profile"]), (length,row.get("end_profile",row["profile"]))]:
                 cap_rings=[]
-                for solid in body.Items:
+                for solid in stock:
                     points=np.array(solid.Coordinates.CoordList)
                     for face in solid.Faces:
                         coords=points[np.array(face.CoordIndex)-1]
@@ -279,15 +313,15 @@ def audit_ifc(source, path, source_hash, expect):
                             w=2*w-dims.get("tw",dims.get("t"))
                         expect(near([x1-x0,y1-y0],[w,dims.get("d",dims.get("t",dims.get("diameter")))]),"loft end dimensions",key)
             continue
-        for solid in body.Items:
+        for solid in stock:
             sweep(solid,obj,dict(row,start=actual_start,end=actual_end) if d0 or d1 else row,key)
         ends = [("SweptArea",row["profile"])]
         if row.get("end_profile", row["profile"]) != row["profile"]:
             ends.append(("EndSweptArea",row["end_profile"]))
         else:
-            expect(all(not item.is_a("IfcExtrudedAreaSolidTapered") for item in body.Items), "prismatic selection",key)
+            expect(all(not item.is_a("IfcExtrudedAreaSolidTapered") for item in stock), "prismatic selection",key)
         for attr, name in ends:
-            profiles = [getattr(v,attr,None) for v in body.Items]
+            profiles = [getattr(v,attr,None) for v in stock]
             if any(p is None for p in profiles):
                 expect(False, "taper profile missing",key)
                 continue
@@ -458,7 +492,10 @@ def audit_ifc(source, path, source_hash, expect):
             "flat_roof_plan_union_m2":round(unary_union([p for p,z0,z1 in roof_faces if abs(z1-z0)<=10]).area/1e6,3),
             "pitched_roof_plan_union_m2":round(unary_union([p for p,z0,z1 in roof_faces if abs(z1-z0)>10]).area/1e6,3),
             "floor_net_plan_m2_by_elevation_mm": {str(z):round(unary_union(polys).area/1e6,3) for z,polys in sorted(floors.items())}}
+    coordination = measure_members(model, {row["id"] for row in source["members"]})
     return dict(schema=model.schema, length_unit="mm", members=len(source["members"]), panels=len(source.get("panels",[])),
+                member_intersections=coordination, plate_fitted_ends=sum(map(len, fits.values())),
+                end_fits_held_for_bearings=conflicting_fits,
                 member_voids=sum(len(m.get("member_voids",[])) for m in source["members"]),
                 cutback_members=sum(any(m.get("end_cutbacks_mm",[])) for m in source["members"]),
                 assemblies=len(source.get("connections",[])), parts=len(parts), storeys=len(storeys),

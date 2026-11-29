@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import json
+import math
 from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
@@ -17,6 +18,19 @@ def release_index(directory):
     return accepted
 
 
+def member_pairs(cert):
+    fit = cert["readback"]["ifc"]["member_intersections"]
+    pairs = {(a,b): v for a,b,v in fit["pairs"]}
+    if (fit["volume_tolerance_mm3"] != 1.0 or len(pairs) != len(fit["pairs"]) or len(pairs) != fit["pair_count"]
+            or any(a >= b or not math.isfinite(v) or v < 1.0 for (a,b),v in pairs.items())
+            or fit["members_checked"] != cert["readback"]["ifc"]["members"]
+            or fit["status"] != ("hold" if pairs else "clear")
+            or cert["member_coordination"] != ("hold" if pairs or cert["readback"]["ifc"].get("end_fits_held_for_bearings") else "clear")
+            or cert["member_issue_hold"] != (cert["member_coordination"] == "hold" or cert["artifact_status"] != "pass")):
+        raise ValueError(f"{cert['project']}: inconsistent saved member clash register")
+    return pairs
+
+
 def verify_rebuild(directory, manifest):
     """Compare independent rebuilds with the source and counts in the published issue."""
     accepted = release_index(directory)
@@ -28,6 +42,12 @@ def verify_rebuild(directory, manifest):
         raise ValueError(f"{manifest.name}: incomplete rebuild or different openBIM implementation")
     for row in rows:
         case = cases[row["id"]]
+        cert = record(manifest.parent/row["delivery"]/"certificate.json")
+        with ZipFile(directory/case["archive"]) as archive:
+            prior = member_pairs(json.loads(archive.read("certificate.json")))
+        current = member_pairs(cert)
+        if current.keys()!=prior.keys() or any(not math.isclose(v,prior[k],rel_tol=.001,abs_tol=.5) for k,v in current.items()):
+            raise ValueError(f"{row['id']}: regenerated member pairs or overlap volumes differ from the reviewed release")
         if (row["handoff_sha256"] != case["sha256"]["handoff.json"] or
             row["artifact_status"] != case["artifact"] or row["design_status"] != case["coordination"] or
             row["brief_geometry"]["status"] != case["geometry_controls"]["status"] or
@@ -93,6 +113,10 @@ def verify(directory):
                 reg["source_sha256"]!=source or case["geometry_controls"]["status"]!="pass"):
                 raise ValueError(f"{key}: inconsistent acceptance certificate")
             model = cert["readback"]["ifc"]
+            pairs = member_pairs(cert)
+            if (case["member_pairs"] != len(pairs) or case["member_coordination"] != cert["member_coordination"]
+                    or case["plate_fitted_ends"] != model["plate_fitted_ends"] or reg["model_ifc_sha256"] != case["sha256"]["model.ifc"]):
+                raise ValueError(f"{key}: incorrect member coordination register or binding")
             pending = sum(detail["occurrences"] for detail in case["connections_awaiting_detail"].values())
             if (case["members"] != model["members"] or case["parts"] != model["parts"] or
                 case["coordination"] != cert["design_status"] or case["design_check_counts"] != cert["source_check_counts"] or

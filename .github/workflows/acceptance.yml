@@ -32,7 +32,10 @@ jobs:
         include:
           - {module: hr, first: 1, last: 7}
           - {module: hr, first: 8, last: 14}
-          - {module: hr, first: 15, last: 21}
+          - {module: hr, first: 15, last: 16}
+          - {module: hr, first: 17, last: 18}
+          - {module: hr, first: 19, last: 19}
+          - {module: hr, first: 20, last: 21}
           - {module: cfs, first: 1, last: 5}
           - {module: cfs, first: 6, last: 10}
           - {module: cfs, first: 11, last: 13}
@@ -45,6 +48,7 @@ jobs:
             src
             tools
             validation/${{ matrix.module }}
+            validation/deliveries
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -106,6 +106,9 @@ def package(args):
         del source
         details=build/row["delivery"]
         cert=record(details/"certificate.json")
+        fit=cert["readback"]["ifc"]["member_intersections"]
+        if cert["member_issue_hold"] and not args.for_review:
+            raise ValueError(f"{case}: {fit['pair_count']} member pairs on hold. Use --for-review for coordination copies.")
         if sum(group["occurrences"] for group in pending_details.values())!=cert["located_joints_without_parts"]:
             raise ValueError(f"{case}: inconsistent count of connections awaiting detail")
         parts={part:details/part for part in FILES}
@@ -131,6 +134,8 @@ def package(args):
                           handoff=handoff.relative_to(dest).as_posix(),native_evidence=evidence.relative_to(dest).as_posix(),
                           native=native,declared_project_decision=project_decision,declared_assumptions=assumptions,
                           coordination=cert["design_status"],artifact=cert["artifact_status"],
+                          member_coordination=cert["member_coordination"],member_pairs=fit["pair_count"],
+                          plate_fitted_ends=cert["readback"]["ifc"]["plate_fitted_ends"],
                           sheets=row["sheets"],members=row["members"],parts=row["parts"],
                           geometry_controls=row["brief_geometry"],design_check_counts=cert["source_check_counts"],
                           located_joints_without_parts=cert["located_joints_without_parts"],connections_awaiting_detail=pending_details,
@@ -151,11 +156,12 @@ def package(args):
            f"The 36 numbered briefs produced {summary['totals']['sheets']:,} drawing sheets and 36 IFC4 models. Each archive contains the issued PDF and IFC, the sheet register and its detached certificate. The individual evidence files give the independent inputs and calculations, corpus references and declared assumptions.","",
            "The native column records the engineering engine's decision for each structural unit. Coordination also considers open checks, connection geometry and separation joints. The brief column shows the independent dimensional and roof-footprint controls measured on the reopened IFC. The files remain available for design review wherever a gate is open.","",
            "[Numerical results and open items](acceptance.json) · [Worked-example revision checklist](revision-checklist.md) · [HR engineering review](hr/engineering-review.md) · [CFS engineering review](cfs/engineering-review.md) · [Independent CFS reruns](cfs/replay-results.json) · [Published report comparison](comparison.json) · [Drawing samples reviewed](visual-review.json) · [Specification manifest](corpus-verification.json) · [Installed workflow tests](workflow-verification.json) · [Pitched-roof analysis coupling tests](roof-link-verification.json)","",
-           "| Building | Native decision | Coordination | Brief | Sheets | Members | Files |","| --- | --- | --- | --- | ---: | ---: | --- |"]
+           "The member fit column reports positive-volume steel intersections above 1 mm³. Hold means that joint set-out remains open. The IFC certificate lists both occurrence IDs and the overlap volume for every pair.","",
+           "| Building | Native decision | Coordination | Member fit | Brief | Sheets | Members | Files |","| --- | --- | --- | --- | --- | ---: | ---: | --- |"]
     for r in cases:
         states=", ".join((k+" " if len(r["native"])>1 else "")+str(v) for k,v in r["native"].items())
         more="".join(f" · [{Path(link).stem}]({link})" for link in r["supplements"])
-        lines.append(f"| {r['id']} · {r['name']} | {states} | {r['coordination']} | {r['geometry_controls']['status']} | {r['sheets']} | {r['members']:,} | [PDF and IFC]({r['archive']}) · [Design evidence]({r['native_evidence']}){more} |")
+        lines.append(f"| {r['id']} · {r['name']} | {states} | {r['coordination']} | {r['member_coordination']} · {r['member_pairs']:,} pairs | {r['geometry_controls']['status']} | {r['sheets']} | {r['members']:,} | [PDF and IFC]({r['archive']}) · [Design evidence]({r['native_evidence']}){more} |")
     lines+=["","## Reproduce the native designs","",
             "Use the India HR and CFS repositories with their documented native solver environments. Install the India openBIM package in each design environment. Supply the local unpacked corpus and licensed PDF directory. A private output directory contains the full native calculations, source report, retrieval excerpts and the bound handoff. The published case evidence contains calculated values, input decisions, clause locators and fingerprints.","",
             "Run from the root of the openBIM checkout. Substitute the indicated directories for your local paths. HR uses the CFS design module for its cold-formed secondary checks. HR 5 uses the fresh HR 1 frame as its existing building. Keep the saved section and connection sizing decisions in the validation directory when reproducing the frozen design.","",
@@ -180,5 +186,6 @@ def package(args):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build",required=True,type=Path)
+    parser.add_argument("--for-review", action="store_true", help="Package verified models whose member coordination is on hold")
     parser.add_argument("--output",type=Path,help="Optional combined downloadable archive")
     package(parser.parse_args())

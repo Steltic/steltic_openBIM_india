@@ -17,6 +17,7 @@ from shapely import set_precision, to_wkb
 from .geometry import dot, frame, member_body_ends, project, sub, weld_outline
 from .model import at_level, design_status, panel_shape, unit_levels
 from .profiles import polygon, section_polygons
+from .end_fits import connection_fits, local_planes
 
 
 Z = (0., 0., 1.)
@@ -47,6 +48,8 @@ class Exchange:
         self.unit_origins = {u["id"]:u["origin_mm"] for u in data.get("units",[])} or {None:ORIGIN}
         self.levels = {u["id"]:unit_levels(data,u) for u in data.get("units",[])} or {None:data["levels"]}
         self.pts, self.directions, self.properties = {}, {}, {}
+        self.end_fits = connection_fits(data)
+        self.fitted_bodies = {}
         self.profiles, self.bodies, self.axes = {}, {}, {}
         self.shapes, self.panel_bodies, self.fastener_bodies = {}, {}, {}
         self.used_reps = set()
@@ -253,14 +256,48 @@ class Exchange:
         length = math.dist(a, b)
         p,q=member_body_ends(row)
         body = self.member_body(row["profile"], row.get("end_profile"), math.dist(p,q))
+        fits = self.end_fits.get(row["id"], ())
+        if fits:
+            body = self.fitted_body(row, body, math.dist(p,q), local_planes(row, fits))
         uid = row.get("unit") if self.data.get("units") else None
         level = at_level(self.data, row, min(a[2], b[2]),self.levels[uid])
         cutback=row.get("end_cutbacks_mm",[0,0])[0]
         obj = self.product(member_class(row["role"]), row, row["role"], p, x, z, [self.axis_rep(length,cutback), body], container=(uid,level))
         self.props(obj, row["id"], self.source_props(row, row["role"], WorklineLengthMm=length,
-                   EndCutbacksMm=row.get("end_cutbacks_mm"),DrilledFeatures=len(row["member_voids"]) if row.get("member_voids") else None))
+                   EndCutbacksMm=row.get("end_cutbacks_mm"),DrilledFeatures=len(row["member_voids"]) if row.get("member_voids") else None,
+                   ConnectionEndFits=[{"end": f.end, "joint": f.joint, "plates": f.plates} for f in fits] or None))
         for feature in row.get("member_voids",[]):
             self.member_void(obj,feature,p,(x,y,z))
+
+    def fitted_body(self, row, stock, length, planes):
+        key = (stock.id(), planes)
+        if key in self.fitted_bodies:
+            return self.fitted_bodies[key]
+        items = list(stock.Items)
+        if any(item.is_a("IfcExtrudedAreaSolidTapered") for item in items):
+            # Use the two designed end sections for a closed loft. Clipping a
+            # shortened tapered sweep directly would rescale the entire taper.
+            start = section_polygons(self.data["profiles"][row["profile"]])
+            finish = section_polygons(self.data["profiles"][row["end_profile"]])
+            if any(len(a.exterior.coords) != len(b.exterior.coords) or
+                   len(a.interiors) != len(b.interiors) or
+                   any(len(h.coords) != len(k.coords) for h,k in zip(a.interiors,b.interiors))
+                   for a,b in zip(start,finish)) or len(start) != len(finish):
+                raise ValueError(f"{row['id']}: incompatible taper rings for a connection end fit")
+            items = [self.loft(a,b,length) for a,b in zip(start,finish)]
+        for inward, offset in planes:
+            point = tuple(offset*v for v in inward)
+            outward = tuple(-v for v in inward)
+            position = self.m.create_entity("IfcAxis2Placement3D", Location=self.point(point), Axis=self.direction(outward),
+                                            RefDirection=self.direction(frame(ORIGIN, outward)[0]))
+            half = self.m.create_entity("IfcHalfSpaceSolid", BaseSurface=self.m.create_entity("IfcPlane", Position=position),
+                                        AgreementFlag=False)
+            items = [self.m.create_entity("IfcBooleanResult", Operator="DIFFERENCE", FirstOperand=item, SecondOperand=half)
+                     for item in items]
+        result = self.m.create_entity("IfcShapeRepresentation", ContextOfItems=self.body_context, RepresentationIdentifier="Body",
+                                      RepresentationType="CSG", Items=items)
+        self.fitted_bodies[key] = result
+        return result
 
     def member_void(self,obj,feature,host_origin,host_axes):
         def local(v):

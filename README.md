@@ -53,6 +53,14 @@ Under **Request register and drawing revisions**, choose a drawing set, name the
 
 `artifact_status` reports agreement between the saved delivery and the input handoff. `design_status` incorporates the supplied native and coordination checks, including open connection details and inter-unit clashes. The [validation index](validation/README.md) also gives the native engine decision and dimensional controls measured against each building brief. Use the applicable decisions together when issuing a model.
 
+### Member intersections
+
+The IFC exporter fits physical ends to the recorded faces of portal end plates, column division plates and paired beam fins. The analytical axes and native profiles remain available for quantity and design traceability. Where a proposed end cut would remove a declared bearing, the certificate identifies the member, joint and bearing parts for coordination.
+
+The independent reader intersects the placed material of every beam, column and structural member, including machined openings. Face contact has zero volume. Each pair above 1 mm³ is listed by occurrence ID and volume in `certificate.json` under `readback.ifc.member_intersections`. A coordination hold produces a nonzero exit code from `deliver`, `deliver-job` and the detached audit. Use `--for-review` on a delivery command to obtain a checked review copy. The saved certificate and the Hub display the hold.
+
+The release check compares the pair identities and volumes in independently rebuilt files with the published review registers. Changes to a frozen detail require a new reviewed issue. See the [member coordination review](validation/member-coordination.md) for the release scope and outstanding set-out decisions.
+
 ## Reproduce the acceptance runs
 
 The website publication tools build a physical viewer from each issued IFC and pair it with the native report and analytical results at the existing example address. [Website publication guide](tools/website/README.md)
