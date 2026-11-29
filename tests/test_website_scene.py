@@ -95,6 +95,10 @@ def test_issued_solid_instances_keep_panel_voids_and_source_identity(tmp_path):
         volumes[o["name"]] = abs(np.sum(tri[:, 0] * np.cross(tri[:, 1], tri[:, 2])) / 6)
     assert volumes["W2"] == pytest.approx(6 * 3.8 * 0.004, rel=1e-5)
     assert volumes["W1"] == pytest.approx((6 * 3.8 - 1.2 * 1.95) * 0.004, rel=1e-5)
+    assert glb.count(b'"checks":["T1"]') == 1
+    (tmp_path / f"{case['id']}-Main.glb").write_bytes(glb.replace(b'"checks":["T1"]', b'"checks":["T2"]'))
+    with pytest.raises(AssertionError, match="viewer check links"):
+        verify(tmp_path, tmp_path)
     # Reversing one triangle preserves the bounding box, profile and recorded IFC hash.
     prim = doc["meshes"][0]["primitives"][0]
     faces = doc["accessors"][prim["indices"]]

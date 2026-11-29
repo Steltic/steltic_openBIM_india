@@ -97,6 +97,9 @@ def verify(root, out, cases=None):
                 for r in source[k]
                 if r.get("unit", "Main") == unit
             }
+            linked = {check for row in rows.values() for check in row.get("checks", [])}
+            expected_checks = {check["id"]:check for check in source["checks"] if check["id"] in linked}
+            assert doc["extras"]["checks"] == expected_checks, (case["id"], unit, "viewer calculation records")
             products = [doc["nodes"][i] for i in doc["nodes"][0]["children"]]
             assert len(products) == len(rows) and set(rows) == {o["name"] for o in products}
             assert len({o["extras"]["guid"] for o in products}) == len(rows)
@@ -107,6 +110,7 @@ def verify(root, out, cases=None):
                 obj = o["extras"]
                 points = meshes[o["mesh"]]
                 assert (obj["role"], obj["material"]) == (row["role"], row["material"])
+                assert obj["checks"] == row.get("checks", []), (case["id"], row["id"], "viewer check links")
                 assert (obj["guid"], signatures[o["mesh"]]) == expected_surfaces[row["id"]], (
                     case["id"], row["id"], "viewer surface differs from the saved IFC Body"
                 )
