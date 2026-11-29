@@ -110,7 +110,7 @@
   "assumptions": [
     "Core and four arms share a three-tier column schedule. Four re-entrant corners require a rigid/flexible diaphragm envelope. Soil assumed soft pending site report.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
@@ -5169,7 +5169,7 @@
   "physical_panel_count": 640,
   "connection_occurrences": 7006,
   "profile_count": 7,
-  "handoff_sha256": "efefbd0a12abdb5ec0436dcc2dc4c91c4535062e3879f4884d37b46f18ef6501",
+  "handoff_sha256": "9131f0bdd7a8a62341b24e412a653620063ff7c7aeecfcde33813aa532dfb6bb",
   "native_files": {
     "design/calc_package_cfs.json": "2638c4fc1b6118997c44cbddb7fd5e97575110533bd249f8f0c719b30b195901",
     "cfg_snapshot.json": "8f4bfa35598dd7f66e30c03ec1e2dcfc4a13958ab3660cd7cd681b32b604d8b1",

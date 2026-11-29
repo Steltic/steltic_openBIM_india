@@ -102,7 +102,7 @@
   "assumptions": [
     "South half walkout below north grade. North supports start at +3 m. Lower diaphragm is the south half only. The design uses the provisional imaging-suite load on every upper floor.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
@@ -2687,7 +2687,7 @@
   "physical_panel_count": 160,
   "connection_occurrences": 2181,
   "profile_count": 6,
-  "handoff_sha256": "c2ce8bc0e4ac672e0f7004f83a002ba74f6ff7e069252886e98080364338b430",
+  "handoff_sha256": "e14dd1a458d357252792deec5cd222f86cf5a83e92370df5b827f203f35fd214",
   "native_files": {
     "design/calc_package_cfs.json": "495670fc12650a706e70244a0eea15297e0c130b7f7a6d1e245ca999bb76f6ac",
     "cfg_snapshot.json": "a4e7f9b81950a5e560b39e605fd3709d258cb0d6588bdb9a7e965c3353614115",

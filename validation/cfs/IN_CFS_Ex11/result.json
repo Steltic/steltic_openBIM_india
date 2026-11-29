@@ -110,7 +110,7 @@
   "assumptions": [
     "North gabled wing and lower amenity roof over the west leg share the re-entrant collector line. Accessible deck carries a 4 kPa imposed load.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
@@ -4052,7 +4052,7 @@
   "physical_panel_count": 471,
   "connection_occurrences": 5834,
   "profile_count": 8,
-  "handoff_sha256": "e303473b526fef8ac2dea04d49d91dad2ca3abcac637c347668166e6d6a10a4c",
+  "handoff_sha256": "ae1261798a3e3233624e164bf11a2243cc161994ec1ad079f2fa92cb0b1e496f",
   "native_files": {
     "design/calc_package_cfs.json": "7ccf285d62f592c5849642b1ddd338c62e2adea415988ff9b64db8c18f03ba27",
     "cfg_snapshot.json": "374e5d423f93e84045b440d470c8d75aea95a0d77ad487cb6230be36e3bfadd2",

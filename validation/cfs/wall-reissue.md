@@ -4,7 +4,7 @@ The reissue fits 20,815 of 46,770 nonbearing stud ends and 3,817 of 6,768 girt e
 
 The engineer responsible for the building must confirm receiver local strength, cladding and sheathing support, site welding and retained pin assemblies. The head detail requires project movement within the 25 mm available in each direction. Each row identifies an interface to resolve using the project's joint and envelope drawings. The independent saved-IFC issue register supplies the member IDs and remaining interference volumes.
 
-Across the 15 buildings, the new modeled plates, pins and welds contain 11.23 tonnes of steel at 7,850 kg/m³. The heaviest assembly is 1.72 kg. The largest building total is 20.92 kN in Kolkata. The replay receipt records each building's added hardware weight before allowance for cutback steel. Confirm the installed hardware quantity against the native permanent-load allowances as part of the receiving-frame review.
+Across the 15 buildings, the new modeled plates, pins and welds contain 11.23 tonnes of steel at 7,850 kg/m³. The cutbacks and drilled material reduce the portfolio's net modeled steel mass by 8.63 tonnes after adding the hardware. Separate native gravity and seismic runs added the full hardware weight to the frozen permanent loads. All 15 passed on their issued sections. [Permanent-load checks and site verification](wall-weight-check.md)
 
 | Building | Stud ends fitted / total | Girt ends fitted / total | Project detail to resolve |
 |---|---:|---:|---|

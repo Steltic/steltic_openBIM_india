@@ -106,7 +106,7 @@
   "assumptions": [
     "Office wing 24 by 12 m adjoins the northeast corner. Align the upper office roof to the 7.3 m high-bay eave; upper storey 4.0 m (brief approximately 3.3 m). High-bay columns span continuously. The south storefront stays open with full-height bracing in its two returns and transverse bracing one bay back.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
@@ -2037,7 +2037,7 @@
   "physical_panel_count": 85,
   "connection_occurrences": 1455,
   "profile_count": 8,
-  "handoff_sha256": "5a003866f077d027a579a993a00fd7204598f58a75f9aec29fda33d0e6557081",
+  "handoff_sha256": "3d283d9914c2e9fdf2d953c98ad0b2b5b5c00b00f8830528150d83f50b1b862c",
   "native_files": {
     "design/calc_package_cfs.json": "ccbbd2f436b0a2958f1cc7b5585b9fbc794c67046eda5230b6ba9998a36088b9",
     "cfg_snapshot.json": "f9bf61526f34ddc2d5692a0dd82346524ab98c03b4abfc75a023bf38e473b733",

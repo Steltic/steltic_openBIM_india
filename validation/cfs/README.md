@@ -20,6 +20,16 @@ individual design ratios and held-end counts in `wall-guides.json` and
 The all-case register gives fitted end counts and the next joint or envelope
 decision for each building. [Wall framing decisions](wall-reissue.md)
 
+The permanent-load companion quantifies cuts, drilled webs and added hardware,
+then reruns the frozen sections with the gross new load in gravity and seismic
+combinations. [Native load checks](wall-weight-check.md)
+
+The corrected G-series fabrication note identifies the registered physical end
+planes and M-series member preparations. Each issued and independently replayed
+handoff was compared byte for byte after substituting that single sentence
+block, including its complete member geometry and connection quantities.
+[Fabrication-note reissue evidence](fabrication-note-reissue.json)
+
 The replay checks each fitted member end, attachment plane, original connected
 joint datum and pin path through the clip, packer and drilled member web.
 The design engineer still needs to confirm receiving-frame local actions,

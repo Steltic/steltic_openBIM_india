@@ -104,7 +104,7 @@
   "assumptions": [
     "2 m double-loaded corridor flanked by 5 m spans. Protected external fasteners. Soil assumed soft pending site report.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
@@ -2873,7 +2873,7 @@
   "physical_panel_count": 130,
   "connection_occurrences": 1722,
   "profile_count": 6,
-  "handoff_sha256": "c9553463ce281ea8e23df51eec85e935e8757863e3ff542cbcfe7669c96e768a",
+  "handoff_sha256": "f81567bc1e77aec8693c61f35c9cd9c9fb3209694747bc7a68844321b97a6b2c",
   "native_files": {
     "design/calc_package_cfs.json": "26f5733b3e6a96d6944bafae8f8846e7048cba09745127be49a7a68fced62097",
     "cfg_snapshot.json": "2bd023344e7129bf66964f791b2d4ceb757c08aa17e0b4d71a7928f8a96bd55d",

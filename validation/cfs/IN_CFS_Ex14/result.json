@@ -122,7 +122,7 @@
   "assumptions": [
     "Two full podium plates with composite deck, five residential levels forming a U open to the north. Braced lines continue below the U to the foundation. L1 retail and parking take 4.5 kPa permanent and 4 kPa imposed. L2 including the court takes 5.0 kPa permanent and 5 kPa imposed. Upper dwellings take 1.65 kPa permanent and 3 kPa imposed, plus partitions.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
@@ -4277,7 +4277,7 @@
   "physical_panel_count": 548,
   "connection_occurrences": 7197,
   "profile_count": 6,
-  "handoff_sha256": "0a7490b223fba001da5be82ffcbbded70debdad9f95366c39f9df723f60136ea",
+  "handoff_sha256": "6a1726ca271997a248f10c4b29f4974a7d670549910f19250596c88ed965ea3a",
   "native_files": {
     "design/calc_package_cfs.json": "26f4f9ea9ec69bd873e5c4275d4a18fc494f4197118a8a2daaaa1614a3a56ad3",
     "cfg_snapshot.json": "a19c1999a5b48e50f48e5c1c1a08db95ba31ac1eefd9bf8cb572860244a5f478",

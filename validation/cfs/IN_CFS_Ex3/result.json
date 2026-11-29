@@ -109,7 +109,7 @@
   "assumptions": [
     "Two 12 m gables rise to 8.4 m. Fixed-base paired channels. A 12 m by 8 m independently braced mezzanine at +3.5 m occupies the west span at the south end.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
@@ -1739,7 +1739,7 @@
   "physical_panel_count": 45,
   "connection_occurrences": 1258,
   "profile_count": 6,
-  "handoff_sha256": "717721a25d5220dc42456635ae952077dd6c896a94329c2ca60b68d5c69b58a6",
+  "handoff_sha256": "3575b30d7326bc7d886c787828d139686772c81773ca260834f70ca86bbc6ef1",
   "native_files": {
     "design/calc_package_cfs.json": "694637997ce0c86f88e824b0573b4ff2855e497650136609deac6f2f8171769c",
     "cfg_snapshot.json": "ccac325b636e3021c6fad47de43be9a06fadc8b29ce73adcdda74e1bbddeb674",

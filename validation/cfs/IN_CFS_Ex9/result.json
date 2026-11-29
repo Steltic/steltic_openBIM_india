@@ -108,7 +108,7 @@
   "assumptions": [
     "Entry recess 8 by 4 m. East 12 m steps down one storey. Check the lower east roof and west pitched truss roof independently.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
@@ -3402,7 +3402,7 @@
   "physical_panel_count": 338,
   "connection_occurrences": 3851,
   "profile_count": 10,
-  "handoff_sha256": "0a239ad02676d4234c92f56f536e156c3d22fbd7d5a7cfe9738386329fb7b515",
+  "handoff_sha256": "c4d82fc722812797f64f0943fd4d9e23f96b3045a0479c718357bb8aa3e39e4c",
   "native_files": {
     "design/calc_package_cfs.json": "b6602c471e9122d740e2242e165304ad0d4e253591fdf9199bd1ffc8f5874ba9",
     "cfg_snapshot.json": "7a6367fae3fae40d3f326ddfccd5fdd1b20d434aeaef82b18b32c3db2188a5ab",

@@ -106,7 +106,7 @@
   "assumptions": [
     "Two 46 by 18 m guest wings are joined by an 18 m long, 8 m wide corridor. Its opposite edges align with the end grids of the wings, producing two re-entrant corners. Mechanical roof allowance included.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
@@ -5410,7 +5410,7 @@
   "physical_panel_count": 816,
   "connection_occurrences": 7929,
   "profile_count": 7,
-  "handoff_sha256": "e0850a42377b6ffcd9af9b6941c75cab44844c1e778ba5611980d04f16712661",
+  "handoff_sha256": "21a3011eaf4e69861314d856ca666e1a8f9ae51a9a17346f6e54b6cbee623e9f",
   "native_files": {
     "design/calc_package_cfs.json": "d9e8420c6ae458a5bbf46eb3bf38d9e8515e3dc3f9c8e5660879d1028b23fb29",
     "cfg_snapshot.json": "4ac4b6bb6e9a51e234cb68d14a064ee2aa34e325279645143dc9cf48586b9e11",

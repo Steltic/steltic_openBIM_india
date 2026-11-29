@@ -106,7 +106,7 @@
   "assumptions": [
     "Retain continuous braced bays either side of the ground-level mid-bar breezeway. Exterior corridor load envelopes the guestrooms. Hot-dip galvanised members and coastal fasteners with compatible metals.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
@@ -2507,7 +2507,7 @@
   "physical_panel_count": 190,
   "connection_occurrences": 1570,
   "profile_count": 7,
-  "handoff_sha256": "299ff8fa8b0d49c1311f939bc9597a7738e0c3a32972760ef65a832c3ab7c76d",
+  "handoff_sha256": "fd1d0673d7a0638956882ee4826b6318054c824a4457f5b2a76aed200236f575",
   "native_files": {
     "design/calc_package_cfs.json": "fc53a993a3cd0f21fb3f4710b197bb46a0ac4602684d9c45291c3352f03a8a83",
     "cfg_snapshot.json": "7a708164a6de66327c79f0bfefb80b7516ad06df5183af7012e6a15835c5ee04",

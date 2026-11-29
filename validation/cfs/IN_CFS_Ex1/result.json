@@ -103,7 +103,7 @@
   "assumptions": [
     "Fixed-base transverse moment portals. Roof rises 1.5 m to the central ridge. End bays in both sidewalls are X-braced, with roof-plane bracing.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
@@ -1409,7 +1409,7 @@
   "physical_panel_count": 36,
   "connection_occurrences": 630,
   "profile_count": 8,
-  "handoff_sha256": "ef6782f94ebcb30dcbc490b75f7dc7942c70142b87f0ec6ceae5fe10983383f2",
+  "handoff_sha256": "ab51fe199f7cb08bb46759916240e536bec1b157f62c580f16cbbac75b454a14",
   "native_files": {
     "design/calc_package_cfs.json": "bb223747117093818b29ef7a0c64c17efe40c3467a6d72b571888042ec92e2d8",
     "cfg_snapshot.json": "d6c6876c19267acd96281d8e6bc2e2f80aa75fc8c1567cdea7472a01a9bd7abc",
