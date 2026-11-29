@@ -426,7 +426,7 @@ def validate_route(row, family):
                 raise ValueError("Unexpected companion report directory")
 
 
-def reissue_index(cases, routes, revision, run_url=None):
+def reissue_index(cases, routes, revision, run_url=None, paper_review=False):
     def anchor(path, label):
         return f'<a href="{escape(relative(path,ASSET),quote=True)}">{escape(label)}</a>'
     cases = list(cases)
@@ -457,6 +457,7 @@ def reissue_index(cases, routes, revision, run_url=None):
             f'<p>{escape(revision)}</p>{comparison}<p>Each building certificate identifies both members in each intersecting pair and gives '
             'the measured overlap volume. Buildings on hold require the listed joints to be resolved before fabrication.</p>'
             '<p><a href="reissue.json">Download the machine-readable register</a>'
+            + (' · <a href="drawing-inspection.json">Drawing inspection findings</a>' if paper_review else "")
             + (f' · <a href="{escape(run_url,quote=True)}">Verified main rebuild</a>' if run_url else "")
             + '</p><div style="overflow-x:auto"><table><thead>'
             '<tr><th>Building</th><th>Design</th><th>Engineering units</th><th>Design checks</th><th>Member fit</th>'
@@ -517,6 +518,16 @@ def prepare(args):
                     raise ValueError(f"{key}: the locked rebuild differs from the proposed upload")
         comparison = args.validation/"coordination-reissue.json"
         deltas = {c["id"]:c for c in read(comparison)["cases"]} if comparison.is_file() else {}
+        paper_path = args.validation/"drawing-inspection.json"
+        if paper_path.is_file():
+            proof = read(paper_path)
+            if (proof["visual_review_sha256"] != digest(args.validation/"visual-review.json") or
+                    {row["id"]:row["drawing_pdf_sha256"] for row in proof["cases"]} !=
+                    {k:c["sha256"]["drawings.pdf"] for k,c in cases.items()}):
+                raise ValueError("Drawing inspection and sample record differ from the proposed upload")
+            for name in ("drawing-inspection.json","visual-review.json"):
+                copy(args.validation/name,args.stage/ASSET/name)
+                written.add(ASSET/name)
         if deltas and deltas.keys() != cases.keys():
             raise ValueError("Incomplete coordination comparison")
         for case in cases.values():
@@ -535,12 +546,14 @@ def prepare(args):
             register.append(item)
         path = ASSET / "reissue.json"
         index = {"revision":args.revision,"validation_revision":args.validation_revision,"cases":register}
+        if paper_path.is_file():
+            index["drawing_inspection"] = {"findings":"drawing-inspection.json","sample_record":"visual-review.json"}
         if locked:
             index["locked_rebuild"] = locked
         write(args.stage/path,json.dumps(index,ensure_ascii=False,indent=2)+"\n")
         written.add(path)
         page = ASSET/"reissue.html"
-        write(args.stage/page,reissue_index(cases.values(),routes,args.revision,locked["run"]["url"] if locked else None))
+        write(args.stage/page,reissue_index(cases.values(),routes,args.revision,locked["run"]["url"] if locked else None,paper_path.is_file()))
         written.add(page)
     catalog = {}
     for family in ("hr", "cfs"):

@@ -67,7 +67,7 @@ def main():
     for message in sorted({line for _, messages in results for line in messages}):
         print(message, file=sys.stderr)
     target = args.output / "visual-review.json"
-    target.write_text(json.dumps(reviews, indent=2) + "\n", encoding="utf-8")
+    target.write_text(json.dumps(reviews, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Rendered {sum(len(row['poppler_samples']) for row in reviews)} drawing samples in {args.output}")
 
 

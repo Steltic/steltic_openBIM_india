@@ -1,0 +1,892 @@
+{
+  "release_candidate_commit": "853da34b0e4622b6a3bb39e9a32dadf5ac6e7dd5",
+  "workflow_run": "https://github.com/Steltic/steltic_openBIM_india/actions/runs/46254279851",
+  "pipeline_sha256": "4bb0fe72e03a98a801c4dd31d314052c8403dc7d23f833c6533c6392cc2f33e4",
+  "visual_review_sha256": "2b27c47eb16f9b7d2a104d72b7ca2fe38b27f37a51fb7589dd83094d07866e79",
+  "disposition": "Paper review complete. All 36 drawing sets carry design review status. The per-building engineering and installation holds govern their use.",
+  "inspection": {
+    "buildings": 36,
+    "certificate_audited_and_rasterized_sheets": 12974,
+    "full_size_issue_format": "A1",
+    "primary_poppler_samples": {
+      "plan": 36,
+      "elevation": 36,
+      "details": 36
+    },
+    "title_selected_sheets": 12,
+    "source_mark_renders": 25,
+    "source_mark_distinct_sheets": 24,
+    "cfs_general_notes_visually_checked": 15,
+    "detail_and_dense_frame_close_views": 15,
+    "distinct_sheets_visually_inspected": 152,
+    "printed_source_assumptions_matched": 235,
+    "legacy_cfs_end_assumption_occurrences": 0
+  },
+  "selection": "Each case contributes the plan with the most member IDs, the busiest on-grid elevation and the connection detail with the most parts. Additional sheets were selected from their actual titles, part marks and calculation IDs. Printed geometry, note references, as-issued PDF hashes, frozen handoff hashes and the sample rasters were checked.",
+  "observations": {
+    "framing": "Plans and elevations distinguish grids, dimensions, openings and member outlines. Close views resolve the warehouse roof and high-density CFS floor and wall grids. The CFS13 S-103 and S-218 samples represent 4,766 and 1,248 members, respectively.",
+    "connections": "The sampled three-view details show receiving members, fasteners and the specified plates. Their part or fabrication schedules are readable.",
+    "cfs_note": "The 15 final CFS general sheets direct users to the registered end planes, cutbacks and M-series member preparations. Each frozen source has physical member cutbacks. The obsolete universal untrimmed-end statement was removed on all 15.",
+    "rendering": "Poppler 26.11.0 reported missing display mappings for Symbol and ArialUnicode. The inspected 108 PDF pages reference Helvetica and Helvetica-Bold. The roof load superscript and the printed slot travel rendered legibly.",
+    "limits": "Visual inspection covered 152 distinct sheets. The automated PDF certificate for each building rasterized and checked its full set. Engineering capacity, clashes and installation release are covered by the separate source and IFC records."
+  },
+  "changes": {
+    "IN_Ex5": "P-001 shows the 280 x 75 x 25 x 3.0 mm G350 Z section. D-001 and D-001-P show the purlin bearing and bolted web attachment. M-003 records four 18 mm purlin bores. G-001-2 gives 180 replacement lengths, 360 supported ends and 720 M16 bolts. K-001-3 prints 0.7049 for the covered purlin and 0.9209 for its governing support check. G-001 and K-001-3 carry the installation hold for 66 rafter stays pending engineer-of-record release.",
+    "IN_Ex7": "M-001 and P-002 identify the MC350 cap. K-001 records 270.0 mm direct bearing on the NPB girder and 0.0000 mm² of cap/girder profile intersection.",
+    "IN_Ex11": "D-068 and D-068-P show Office-J25-3 and its receiving members. M-002-3 maps Office-E241 to PR-042. M-003-10 lists four 22 mm web bores and four 18.6 mm-deep flange reliefs. K-001-3 reports the supported fin check and its 0.8979 utilization.",
+    "IN_CFS_Ex1": "D-024 and D-024-P show the packed girt shear cleat GC-M00494-1, its receiving steel, pins, welds and packing. The frozen M00494 physical ends have 10.5 mm cutbacks on both sides.",
+    "IN_CFS_Ex7": "D-021/D-021-P show the slotted stud-head clip with retained pins. D-025/D-025-P show the bearing-foot plate and round holes. M-003 documents the stud-web drilling.",
+    "IN_CFS_Ex14": "D-032 shows the two elongated head slots and retained pins. D-031 shows the foot plate and two round holes. The two details dimension the representative clips at 166 mm and 66 mm high."
+  },
+  "cases": [
+    {
+      "id": "IN_Ex1",
+      "handoff_sha256": "2efd4365024e218c98a7431a41d0e620f3d68075a83aecc5f9147cf3e553cf41",
+      "drawing_pdf_sha256": "a587edd97c21995f1de8509fb231318e008d81952fd3997b68dcd5ca72a8bee0",
+      "total_sheets": 144,
+      "primary_sheets": [
+        "S-102",
+        "S-201",
+        "D-042"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 7,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex2",
+      "handoff_sha256": "393de1fa97b0fa8794c45a0d13a23dd6c5281a6f92e1f98c9547d1d0062d9a92",
+      "drawing_pdf_sha256": "228ea7d2901b267a8064f92125e6508c851f6dca98684e6f7839fc7c394e3ee5",
+      "total_sheets": 329,
+      "primary_sheets": [
+        "S-102",
+        "S-201",
+        "D-095"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 10,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": [
+        "S-102"
+      ]
+    },
+    {
+      "id": "IN_Ex3",
+      "handoff_sha256": "e58d3706af4d6810a5c8464485f42065022c9b78245362af19cbdd0ba3ed7c18",
+      "drawing_pdf_sha256": "11fde93b45c6ed2a68b7e3c2060f76feda3ab241e618f3159262df539ab3ad10",
+      "total_sheets": 102,
+      "primary_sheets": [
+        "S-102",
+        "S-201",
+        "D-023"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 5,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex4",
+      "handoff_sha256": "16c8ef867729272e9d9cc5eb567460b5665cd3d656a5c48913a24e1122e51c54",
+      "drawing_pdf_sha256": "9613ec76a5cd5eec9c56ee5a4c4359c564baab5f144f954091a71897dca6d09e",
+      "total_sheets": 195,
+      "primary_sheets": [
+        "S-102",
+        "S-201",
+        "D-060"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 8,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex5",
+      "handoff_sha256": "61c372961170acf5595c2c299a1ed990cf3b47bb9f2df0abb5e02a9d339967b6",
+      "drawing_pdf_sha256": "cdd4fb74351b9b328eebc7357a607f03ca7ca471852d1655e70765d655041354",
+      "total_sheets": 151,
+      "primary_sheets": [
+        "S-102",
+        "S-201",
+        "D-042"
+      ],
+      "general_sheets": [
+        "G-001",
+        "G-001-2"
+      ],
+      "assumptions_matched": 12,
+      "additional_title_selected_sheets": [
+        "M-003",
+        "M-004"
+      ],
+      "verified_source_marks": [
+        {
+          "sheet": "P-001",
+          "page": 35,
+          "purpose": "roof-section",
+          "sample_png_sha256": "11733ec17deea5981c51460b56f0922309548b23015b9bd3a58517b659e5a2d1"
+        },
+        {
+          "sheet": "D-001",
+          "page": 49,
+          "purpose": "roof-bearing",
+          "sample_png_sha256": "f2df7f43ca1337c2a9af347cb510fc526320f11b3bafe3627a06f81bc7d51082"
+        },
+        {
+          "sheet": "D-001-P",
+          "page": 50,
+          "purpose": "bearing-parts",
+          "sample_png_sha256": "f552bc4020f977d13b6c1a530989afb98d48aaae9c7d2213b598969c657dfc3d"
+        },
+        {
+          "sheet": "M-003",
+          "page": 32,
+          "purpose": "drilling",
+          "sample_png_sha256": "ff3b6760c16ff898a3685338af8b8623ec7e97d96e39839302c8193ba1e6b78f"
+        },
+        {
+          "sheet": "G-001-2",
+          "page": 2,
+          "purpose": "replacement-note",
+          "sample_png_sha256": "135755d205fd4902d8c810db5bb9a1c5c335fc8f68a3603a42c5b6dc0c7bd70c"
+        },
+        {
+          "sheet": "K-001-3",
+          "page": 23,
+          "purpose": "purlin-check",
+          "sample_png_sha256": "fb24ed674690a541aad9e8f2252ff64ca5bb66bae23c0297a0a9dd4277f9375a"
+        },
+        {
+          "sheet": "G-001",
+          "page": 1,
+          "purpose": "fly-installation-hold",
+          "sample_png_sha256": "319a880c64f0a7162d3f5d80febc49f3d0d74a6c6317e7e303a8b4328d482343"
+        },
+        {
+          "sheet": "K-001-3",
+          "page": 23,
+          "purpose": "fly-toe-check",
+          "sample_png_sha256": "fb24ed674690a541aad9e8f2252ff64ca5bb66bae23c0297a0a9dd4277f9375a"
+        }
+      ],
+      "zoom_sheets": [
+        "G-001",
+        "K-001-3"
+      ]
+    },
+    {
+      "id": "IN_Ex6",
+      "handoff_sha256": "59cf70df765eab3a50cf4172d13516eb65b27d3831f1f883a1bccdeadf1474d0",
+      "drawing_pdf_sha256": "973ba92f75ddca8fcebe0261cce3d2b7d331f1928071c2516f2355e973bf69ea",
+      "total_sheets": 165,
+      "primary_sheets": [
+        "S-103",
+        "S-201",
+        "D-057"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 3,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex7",
+      "handoff_sha256": "e6a286ce5c4b902bea077b5adea58f025d9fae18fd3cc4dee55f507bbd0a430b",
+      "drawing_pdf_sha256": "f0147f439771983ec3962a5bf79e365365d897848ac00cc62c4f86965ce2a022",
+      "total_sheets": 133,
+      "primary_sheets": [
+        "S-102",
+        "S-201",
+        "D-003"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 4,
+      "additional_title_selected_sheets": [
+        "P-001"
+      ],
+      "verified_source_marks": [
+        {
+          "sheet": "P-002",
+          "page": 24,
+          "purpose": "cap-section",
+          "sample_png_sha256": "1249213de9583d656539bc577a8cb9c01767ceadfeeda4d83b3dfc6252bc09c0"
+        },
+        {
+          "sheet": "M-001",
+          "page": 17,
+          "purpose": "girder-mark",
+          "sample_png_sha256": "6e619757e5ad02f514f641be451a54e23e9466ac30d94465156f3d98db9c91e8"
+        },
+        {
+          "sheet": "K-001",
+          "page": 18,
+          "purpose": "runway-check",
+          "sample_png_sha256": "ee7606d0f51d297fc91c41952724edf55f638ff22080d41c7ca36b49af307a76"
+        }
+      ],
+      "zoom_sheets": [
+        "K-001"
+      ]
+    },
+    {
+      "id": "IN_Ex8",
+      "handoff_sha256": "f2e9d631fc80a697ef9b5c3397347471b9e04c138438b3528d7465a2e092bf7a",
+      "drawing_pdf_sha256": "1d7bc8e077fa27e1cf65f654c9e4da7cf3b1c6c09b49a626f558caa63be83ca2",
+      "total_sheets": 117,
+      "primary_sheets": [
+        "S-102",
+        "S-201",
+        "D-001"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 4,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex9",
+      "handoff_sha256": "1bf25e63fc90ac3cf737a936e42616e239c8ec3914f1ab14af38e81367dec5f5",
+      "drawing_pdf_sha256": "48c14a0968f0be6b8f25112ca00eabb993a85c607e2111f741fd3a01d4ccfe92",
+      "total_sheets": 144,
+      "primary_sheets": [
+        "S-102",
+        "S-201",
+        "D-002"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 4,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex10",
+      "handoff_sha256": "41c0cc6f30d63f6a7a3fc2a8f074e20d1a3a9ef4d8694caa9dc58e0ebac2ac51",
+      "drawing_pdf_sha256": "5a5a3fd028c15302d7e58345f9190f155b44d86a286965520d1fdf87e87a8f70",
+      "total_sheets": 318,
+      "primary_sheets": [
+        "S-102",
+        "S-209",
+        "D-002"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 4,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex11",
+      "handoff_sha256": "3ea29681aff22a25ce3c0b5a4d226101fd7c25f15ce6581286916d115cbc9a82",
+      "drawing_pdf_sha256": "c48d9afa3b1eb6159f60bd1d22abda0295a1e8ce383ec58b7734f14db2ff2169",
+      "total_sheets": 540,
+      "primary_sheets": [
+        "S-103",
+        "S-201",
+        "D-002"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 4,
+      "additional_title_selected_sheets": [
+        "M-003",
+        "M-004"
+      ],
+      "verified_source_marks": [
+        {
+          "sheet": "D-068",
+          "page": 247,
+          "purpose": "roof-fin",
+          "sample_png_sha256": "4b8f50e33bbc1d67b1bf55183c3971b5e9736d4ec1b7637b24f47e5dd00663c9"
+        },
+        {
+          "sheet": "D-068-P",
+          "page": 248,
+          "purpose": "fin-parts",
+          "sample_png_sha256": "4238bb42fc0506e68a4ae8b43533f8acd939d2613373c6b85ad25c49032a88d8"
+        },
+        {
+          "sheet": "M-002-3",
+          "page": 43,
+          "purpose": "member-prep",
+          "sample_png_sha256": "ca1fdf72b67252d416d16c1fab4243efa826587020e8e834ca5e92ea5e05cfa0"
+        },
+        {
+          "sheet": "M-003-10",
+          "page": 55,
+          "purpose": "flange-relief",
+          "sample_png_sha256": "42452150dd55690414d808057156550a4c943f4171d7117cbdbc774a8b0b40bf"
+        },
+        {
+          "sheet": "K-001-3",
+          "page": 37,
+          "purpose": "fin-results",
+          "sample_png_sha256": "7ca99adc787eb907bb6ea3cc5a9b328478d2b8b58d8d3389ffaed355eeae1a11"
+        }
+      ],
+      "zoom_sheets": [
+        "M-002-3",
+        "M-003-10"
+      ]
+    },
+    {
+      "id": "IN_Ex12",
+      "handoff_sha256": "043a9a08b98aed81c6b217c48f896b8f73ba9123625d5547ae7f449b7643695b",
+      "drawing_pdf_sha256": "be3fc2b8a0df145dbf49184a1f4eb35b9591992083804a56a40bd9f7537bb785",
+      "total_sheets": 472,
+      "primary_sheets": [
+        "S-103",
+        "S-201",
+        "D-153"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 6,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex13",
+      "handoff_sha256": "7de8c2f5b5f42236fe41ea17783c4be2c237680a12c0bd53643e5805ca1cc661",
+      "drawing_pdf_sha256": "90a0940f3bc810fa2c265153d170c55702a26dc53adfc21097b6a99373b87f9c",
+      "total_sheets": 346,
+      "primary_sheets": [
+        "S-103",
+        "S-201",
+        "D-002"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 2,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex14",
+      "handoff_sha256": "4aa1a4033cdb29ca0b2c0818adb7891fbff4e9f71ede189bfa77917cc999dd21",
+      "drawing_pdf_sha256": "4d1ae6db30c45ce2f0dd06dfda8347456606b39c13fc45cd5b9ad3d81156631d",
+      "total_sheets": 645,
+      "primary_sheets": [
+        "S-103",
+        "S-201",
+        "D-002"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 2,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex15",
+      "handoff_sha256": "144923eef3d87fb9604907a93a6af0ee8f726248f5e57d52ae6e6c3dbd5a5d01",
+      "drawing_pdf_sha256": "0573fc7885bda8de57ed34c47b3144cf24619662777d8f63a442dba7ce4dea2c",
+      "total_sheets": 790,
+      "primary_sheets": [
+        "S-103",
+        "S-212",
+        "D-001"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 5,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex16",
+      "handoff_sha256": "263c01c03410a896818baae93a55a759240c1735986d0cc98634ae7f37e10067",
+      "drawing_pdf_sha256": "9f1e53c195e0afdcb2dea41aebf9bb1c7d50df628d471b6905be36a8d03a785d",
+      "total_sheets": 441,
+      "primary_sheets": [
+        "S-103",
+        "S-201",
+        "D-001"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 3,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": [
+        "D-001"
+      ]
+    },
+    {
+      "id": "IN_Ex17",
+      "handoff_sha256": "5c0bba87ec28736702ebc7b1e0cf7a9cd5a86c5d023a625f46cbb5dcdd918967",
+      "drawing_pdf_sha256": "a5e3be0ac53cb0718c00f336771996a217d43ba076ec10ccd26239ee175c79fa",
+      "total_sheets": 707,
+      "primary_sheets": [
+        "S-103",
+        "S-208",
+        "D-002"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 2,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": [
+        "D-002"
+      ]
+    },
+    {
+      "id": "IN_Ex18",
+      "handoff_sha256": "eff462029de7e37248e09e75def868fad236aa9aca70f3b24235ff679985d528",
+      "drawing_pdf_sha256": "42035df9673a02578958fd9ad8b9fe36db75acecd9c03af6c07e2fd67cf4b4b2",
+      "total_sheets": 475,
+      "primary_sheets": [
+        "S-103",
+        "S-206",
+        "D-001"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 3,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex19",
+      "handoff_sha256": "0d069e274ca59b7c3b3145eed7da3b454771ec6304ce1b225c33e52dc4f2e68a",
+      "drawing_pdf_sha256": "b7f77fc7884ad52adf90fbfbb3c2ac6d43a1e6273dc7f45c4b119caada62a931",
+      "total_sheets": 1385,
+      "primary_sheets": [
+        "S-103",
+        "S-208",
+        "D-002"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 6,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": [
+        "S-208"
+      ]
+    },
+    {
+      "id": "IN_Ex20",
+      "handoff_sha256": "4fcbc152a25c0a4621d7f230a4fd1ea74d56fbd21d1e1c4e847ff5c577160295",
+      "drawing_pdf_sha256": "e95c29c6e1d2ea41c4e52492e09ad14307e555bbec47e798ebf9beda1bc6eeb5",
+      "total_sheets": 477,
+      "primary_sheets": [
+        "S-103",
+        "S-205",
+        "D-002"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 2,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_Ex21",
+      "handoff_sha256": "c1c765c3729c76b023e3f7b6f4f910d48f43b323b6019ab8d38864da70cc4a70",
+      "drawing_pdf_sha256": "3094f8bf837187ad0e6ac5c721bf58d86e0e890ff78426546212777c1296ca1b",
+      "total_sheets": 124,
+      "primary_sheets": [
+        "S-102",
+        "S-203",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 3,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex1",
+      "handoff_sha256": "ab51fe199f7cb08bb46759916240e536bec1b157f62c580f16cbbac75b454a14",
+      "drawing_pdf_sha256": "a77ba3fe0d60a859cf895d2ede3ba0350fcc44f4ff69ff6372f1094061555de9",
+      "total_sheets": 115,
+      "primary_sheets": [
+        "S-102",
+        "S-210",
+        "D-008"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 8,
+      "additional_title_selected_sheets": [
+        "D-024",
+        "M-003"
+      ],
+      "verified_source_marks": [
+        {
+          "sheet": "D-024",
+          "page": 108,
+          "purpose": "girt-cleat",
+          "sample_png_sha256": "ddaffcb7f35dd38da85d19ffd4bded0c93db78bdef2cc9b07cdf9ede69e1bf8a"
+        },
+        {
+          "sheet": "D-024-P",
+          "page": 109,
+          "purpose": "girt-parts",
+          "sample_png_sha256": "d0adb93bc92d98edb00aaa64ad1187760b48bcd94af186ca1973402f798866bb"
+        }
+      ],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex2",
+      "handoff_sha256": "ad19a05ce6d8af1eb3e4574c2ca0e4d18ea4e57e9cca32f92a28871d2fd1c873",
+      "drawing_pdf_sha256": "7dbc333133b85e978b2489cf6b6bbd414f7ce2bd3752714ae72001092384150b",
+      "total_sheets": 259,
+      "primary_sheets": [
+        "S-102",
+        "S-221",
+        "D-006"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 10,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex3",
+      "handoff_sha256": "3575b30d7326bc7d886c787828d139686772c81773ca260834f70ca86bbc6ef1",
+      "drawing_pdf_sha256": "f8280282f80473e67b255f6679d1db7ad5a8bb19af2e7d94e8020489248cdae0",
+      "total_sheets": 162,
+      "primary_sheets": [
+        "S-103",
+        "S-202",
+        "D-025"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 11,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex4",
+      "handoff_sha256": "3d283d9914c2e9fdf2d953c98ad0b2b5b5c00b00f8830528150d83f50b1b862c",
+      "drawing_pdf_sha256": "bb25405f0326e8a2a0c1c5f480c670168280f76c4ebf5e1e45b16ec4bc528e37",
+      "total_sheets": 255,
+      "primary_sheets": [
+        "S-103",
+        "S-213",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 11,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex5",
+      "handoff_sha256": "fd1d0673d7a0638956882ee4826b6318054c824a4457f5b2a76aed200236f575",
+      "drawing_pdf_sha256": "faaa614cc9efe3df78e3d4848bb4dc0d9bbeb8c83b368150faa0f7515ca5f1ec",
+      "total_sheets": 274,
+      "primary_sheets": [
+        "S-103",
+        "S-213",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 9,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex6",
+      "handoff_sha256": "e14dd1a458d357252792deec5cd222f86cf5a83e92370df5b827f203f35fd214",
+      "drawing_pdf_sha256": "4ce853a0812be0ea9793f7d250cb5a530f2f41db8ff370af85764e9c007957c2",
+      "total_sheets": 228,
+      "primary_sheets": [
+        "S-104",
+        "S-208",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 8,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex7",
+      "handoff_sha256": "889db4a5eb88aba80ab17848bf89a505b27ccd061bd7e1bb3f97a9ea945e77d7",
+      "drawing_pdf_sha256": "742f958566658c97b2d5c127d318ea1bfbc95e92af2ec24bdd613ce988e47bc4",
+      "total_sheets": 114,
+      "primary_sheets": [
+        "S-103",
+        "S-204",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 8,
+      "additional_title_selected_sheets": [
+        "D-021",
+        "D-025",
+        "M-003"
+      ],
+      "verified_source_marks": [
+        {
+          "sheet": "D-021",
+          "page": 103,
+          "purpose": "slip-head",
+          "sample_png_sha256": "5ba34a48cf4cad39227f2634bdd64c3415d1e4548d3f5fed390e6cbd8a7c7986"
+        },
+        {
+          "sheet": "D-021-P",
+          "page": 104,
+          "purpose": "head-parts",
+          "sample_png_sha256": "1b66ab189b37b6d390495a36fc7c895301bf126d47617467aaff70d7f0cc90ae"
+        },
+        {
+          "sheet": "D-025",
+          "page": 111,
+          "purpose": "foot-clip",
+          "sample_png_sha256": "f35d75a0c0929abeb82984ce5cb58d23fedb12dde7193b6cb8133bfac3631e03"
+        },
+        {
+          "sheet": "D-025-P",
+          "page": 112,
+          "purpose": "foot-parts",
+          "sample_png_sha256": "d0f2c60ac0468d354bf992e0072367bcd9d2616197892d338cf79bf990c35043"
+        },
+        {
+          "sheet": "M-003",
+          "page": 26,
+          "purpose": "stud-bore",
+          "sample_png_sha256": "94054e4650830b9341c16f2422bd61fc0cf68de0a4e724f61536e9b51058f36f"
+        }
+      ],
+      "zoom_sheets": [
+        "D-021",
+        "D-025"
+      ]
+    },
+    {
+      "id": "IN_CFS_Ex8",
+      "handoff_sha256": "e3a987828fd3da226c10b57e2ef2f902ede583474d04088bce7e678519f3a326",
+      "drawing_pdf_sha256": "b75aa4caf288456a8921e84e0704e3cffd2e19d4fac147421f54dd873d708d2a",
+      "total_sheets": 411,
+      "primary_sheets": [
+        "S-103",
+        "S-219",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 10,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex9",
+      "handoff_sha256": "c4d82fc722812797f64f0943fd4d9e23f96b3045a0479c718357bb8aa3e39e4c",
+      "drawing_pdf_sha256": "b032e7e159f74f99eb0698d502b111d4dc2ec8cb9d0a55d3ba64760b883b4070",
+      "total_sheets": 387,
+      "primary_sheets": [
+        "S-103",
+        "S-217",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 10,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex10",
+      "handoff_sha256": "f81567bc1e77aec8693c61f35c9cd9c9fb3209694747bc7a68844321b97a6b2c",
+      "drawing_pdf_sha256": "d567fbec165508bf9e49ae204b8ba4374ddfdb9b35c9dc9aa89f556135c0107c",
+      "total_sheets": 174,
+      "primary_sheets": [
+        "S-103",
+        "S-206",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 8,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex11",
+      "handoff_sha256": "ae1261798a3e3233624e164bf11a2243cc161994ec1ad079f2fa92cb0b1e496f",
+      "drawing_pdf_sha256": "a62086806df605fce1dd800c3400d958dee5f7c216f316750de29743aab76a27",
+      "total_sheets": 486,
+      "primary_sheets": [
+        "S-103",
+        "S-220",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 10,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex12",
+      "handoff_sha256": "41ed1eed60d9b065a382eda8a8e54dd5204434b9173bec0ae427adb75ee7f2f7",
+      "drawing_pdf_sha256": "b0d3e57b0f9e557120e24c49df7a14d174790ab01142e63e8fe4532fa59813c7",
+      "total_sheets": 264,
+      "primary_sheets": [
+        "S-103",
+        "S-208",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 8,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    },
+    {
+      "id": "IN_CFS_Ex13",
+      "handoff_sha256": "21a3011eaf4e69861314d856ca666e1a8f9ae51a9a17346f6e54b6cbee623e9f",
+      "drawing_pdf_sha256": "525408f7edb665918f4f6d3e7658b02b56126cfb5e9905120f81735a31a658be",
+      "total_sheets": 572,
+      "primary_sheets": [
+        "S-103",
+        "S-218",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 9,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": [
+        "S-103",
+        "S-218"
+      ]
+    },
+    {
+      "id": "IN_CFS_Ex14",
+      "handoff_sha256": "6a1726ca271997a248f10c4b29f4974a7d670549910f19250596c88ed965ea3a",
+      "drawing_pdf_sha256": "b67a5b932b40000f6f991666a45b93f340c27d641359253414524e71b6e63247",
+      "total_sheets": 492,
+      "primary_sheets": [
+        "S-105",
+        "S-210",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 8,
+      "additional_title_selected_sheets": [
+        "D-031",
+        "D-032"
+      ],
+      "verified_source_marks": [
+        {
+          "sheet": "D-032",
+          "page": 479,
+          "purpose": "slip-head",
+          "sample_png_sha256": "36bb1143f4e811b904ed6b63c4351270f0c0d9e78d22ceb0f5e6ed6b733766ef"
+        },
+        {
+          "sheet": "D-031",
+          "page": 477,
+          "purpose": "foot-clip",
+          "sample_png_sha256": "cd2634f7d1ad4cff8176e0d390d56504dfe617cd805397c4961c0cf60e500d24"
+        }
+      ],
+      "zoom_sheets": [
+        "D-032",
+        "D-031"
+      ]
+    },
+    {
+      "id": "IN_CFS_Ex15",
+      "handoff_sha256": "9131f0bdd7a8a62341b24e412a653620063ff7c7aeecfcde33813aa532dfb6bb",
+      "drawing_pdf_sha256": "86108af7e85a5e6d1de2a011dab852c3fe9ba5d9c1c1d209cbf8600af5b4c2de",
+      "total_sheets": 581,
+      "primary_sheets": [
+        "S-103",
+        "S-203",
+        "D-011"
+      ],
+      "general_sheets": [
+        "G-001"
+      ],
+      "assumptions_matched": 8,
+      "additional_title_selected_sheets": [],
+      "verified_source_marks": [],
+      "zoom_sheets": []
+    }
+  ],
+  "rendered_visual_review_sha256": "d93bf3bf23ad4ff22d2efab7691bc811318d38885d30424688d23eff4585d91b"
+}
