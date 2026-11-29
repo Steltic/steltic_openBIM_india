@@ -10,9 +10,9 @@
     "handoff_sha256": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad"
   },
   "replacement": {
-    "certificate_sha256": "62230cb1db4dda14dd96f0d82b9103857ea3dc24ac7308ac912c6d89a6989e23",
-    "ifc_sha256": "a897ba4743e1b04e612d88cfb090dc2be5162721dcc60a766eff2b157d9acc49",
-    "handoff_sha256": "0ea79c47fedbf4f923926eb12a17241c3aecbc51c6cf8e6b4ccb019eeb1cd70a"
+    "certificate_sha256": "aa161fd3bb8a6ef8ff2a484d0ebb9dedea05df8124d13115773f827f748092b6",
+    "ifc_sha256": "b1fd405345de98393c73b7be9ee0db4d52540d9ba933df7e862da9a26c6cdf73",
+    "handoff_sha256": "61c372961170acf5595c2c299a1ed990cf3b47bb9f2df0abb5e02a9d339967b6"
   },
   "native_calc_package_sha256": "cb94622cd68a003de41f68f5035aa536ba7b069ae2465b7293702085a2f4511a",
   "native_cfg_snapshot_sha256": "4605f33279528d7b75cc848403f83354667faf1f61faac47c5f5dbb65ca898b8",
@@ -37,6 +37,9 @@
       "pairs_remeasured": 66,
       "stay_connection_relationships": 0,
       "stay_bores": 0,
+      "installation_hold_check_id": "Main-RAFTER-FLY-TOE-HOLD",
+      "linked_stays": 66,
+      "linked_purlins": 66,
       "maximum_difference_from_rounded_certificate_mm3": 0.000388,
       "acceptance_tolerance_mm3": 0.002
     }

@@ -12,9 +12,42 @@ SPACING = 1500.
 BEARING = 70.
 
 from functools import lru_cache
+import csv
 import math
 import sys
 from pathlib import Path
+
+
+STAY_HOLD_ID = "Main-RAFTER-FLY-TOE-HOLD"
+STAY_INSTALLER_NOTE = ("INSTALLATION HOLD. Keep this rafter stay and its receiving purlin in place until temporary "
+                       "restraint and the permanent toe connection have engineer-of-record release. See solar-fly-stay-hold.csv.")
+
+
+def held_stay_pairs():
+    """The engineer's registered disposition is an input to the next IFC issue."""
+    with Path(__file__).with_name('solar-stay-pairs.csv').open(newline='',encoding='utf-8') as f:
+        rows=list(csv.DictReader(f))
+    pairs=[(r['rafter_stay_id'],r['receiving_purlin_id']) for r in rows]
+    if len(pairs)!=66 or len({s for s,_ in pairs})!=66 or len({p for _,p in pairs})!=66:
+        raise ValueError('HR5 requires the 66 individually reviewed stay and purlin pairs')
+    return pairs
+
+
+def add_stay_hold(data,members):
+    from handoff import check
+    pairs=held_stay_pairs()
+    check(data['checks'],STAY_HOLD_ID,STAY_INSTALLER_NOTE,status='review',
+          reference='HR5 stay survey and connection register, solar-fly-stay-hold.csv. IS 800:2007 clause 8.3.2.')
+    for stay_id,purlin_id in pairs:
+        stay,purlin=members[stay_id],members[purlin_id]
+        if (stay['role']!='rafter flange brace' or purlin['role']!='purlin' or
+            not stay.get('basis','').split(';')[0].endswith(' of '+purlin_id)):
+            raise ValueError(f'{stay_id} and {purlin_id} no longer share the reviewed stay workpoint')
+        for member in (stay,purlin):
+            member.setdefault('checks',[]).append(STAY_HOLD_ID)
+    data['assumptions'].insert(0,'HR5 INSTALLATION HOLD. Keep the 66 marked rafter stays and their receiving purlins in place. '
+        'Obtain engineer-of-record release of temporary restraint and the permanent toe detail before removal or installation. '
+        'See solar-fly-stay-hold.csv and page 3 of solar-installer-note.pdf.')
 
 
 def slope_normal_force(cfg):
@@ -275,6 +308,7 @@ def detail(model,regions):
     ratio=max(max(extras)/unit_allowance,sum(extras)/roof_allowance)
     check(data['checks'],model.pre+'PV-RETROFIT-MASS',f'Added steel and attachment weight {sum(extras):.2f} kN against {roof_allowance:.2f} kN on the native roof. Heaviest span {max(extras):.3f} kN against {unit_allowance:.3f} kN.', 'pass' if ratio<=1 else 'fail',ratio,'IS 875 Part 1 permanent actions; measured occurrence take-off')
     data['assumptions'].append('HR5 uses 180 cut-to-length 7.5 m replacement purlins, 360 independently supported ends and 720 M16 bolts. Provide positive sheet restraint and torsional bridging of both flanges at both third points of each span. Supplier to confirm stiffness, rail/clamp reactions and local wind pressures within the calculated envelope, coating repair and attachment of retained rafter fly braces. Erection requires engineer-approved temporary restraint.')
+    add_stay_hold(data,ms)
     return dict(section=SECTION,original_section=ORIGINAL,max_purlin_dc=covered['dc'],covered=covered,clear=clear,
                 support=support,support_check_max_dc=support['max_dc'],replaced_purlins=piece_count,covered_purlins=covered_count,
                 clear_purlins=piece_count-covered_count,ends=ends,bolts=2*ends,max_packing_mm=worst_pack,

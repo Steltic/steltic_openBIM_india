@@ -112,10 +112,20 @@ def test_hr5_stay_register_binds_each_toe_force_and_the_issued_ifc():
     rows=list(csv.DictReader(register.decode('utf-8').splitlines()))
     assert len(rows)==review['increased_pairs']==review['affected_stays']==review['affected_purlins']==66
     assert len({r['rafter_stay_id'] for r in rows})==len({r['receiving_purlin_id'] for r in rows})==66
+    model=json.loads(handoff)
+    hold_id='Main-RAFTER-FLY-TOE-HOLD'
+    named=[c for c in model['checks'] if c['id']==hold_id]
+    assert len(named)==1 and named[0]['status']=='review' and 'utilization' not in named[0]
+    assert 'Keep this rafter stay and its receiving purlin in place' in named[0]['description']
+    assert model['assumptions'][0].startswith('HR5 INSTALLATION HOLD.')
+    affected={r[k] for r in rows for k in ('rafter_stay_id','receiving_purlin_id')}
+    assert {m['id'] for m in model['members'] if hold_id in m.get('checks',[])}==affected
+    saved=review['independent_solid_comparison']['replacement']
+    assert saved['installation_hold_check_id']==hold_id and saved['linked_stays']==saved['linked_purlins']==66
     for target in review['independent_solid_comparison'].values():
         assert target['pairs_remeasured']==66 and target['stay_connection_relationships']==target['stay_bores']==0
         assert target['maximum_difference_from_rounded_certificate_mm3']<=target['acceptance_tolerance_mm3']
-    ms={r['id']:r for r in json.loads(handoff)['members']}
+    ms={r['id']:r for r in model['members']}
     for r in rows:
         a,b=ms[r['rafter_stay_id']]['start'],ms[r['rafter_stay_id']]['end']
         assert [float(r['purlin_toe_workpoint_'+k+'_mm']) for k in 'xyz']==b

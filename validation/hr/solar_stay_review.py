@@ -14,7 +14,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from solar_retrofit import COVERED_PV_KPA, ORIGINAL, SECTION, section_checks, section_data
+from solar_retrofit import COVERED_PV_KPA, ORIGINAL, SECTION, STAY_HOLD_ID, STAY_INSTALLER_NOTE, held_stay_pairs, section_checks, section_data
 
 
 REGISTER = 'solar-fly-stay-hold.csv'
@@ -57,6 +57,24 @@ def measure_saved_toes(model_bytes,rows,volume_column):
     stays={r['rafter_stay_id'] for r in rows}
     wanted=stays|{r['receiving_purlin_id'] for r in rows}
     model=ifcopenshell.file.from_string(model_bytes.decode('ascii'))
+    release={}
+    if volume_column=='replacement_overlap_mm3':
+        from ifcopenshell.util.element import get_psets
+        project=get_psets(model.by_type('IfcProject')[0])['Steltic_India_Source']
+        checks=[c for c in json.loads(project['Checks']) if c['id']==STAY_HOLD_ID]
+        if len(checks)!=1 or checks[0]['status']!='review' or checks[0]['description']!=STAY_INSTALLER_NOTE or 'utilization' in checks[0]:
+            raise ValueError('The saved IFC is missing the specific field hold or has merged it with a capacity check.')
+        if not any(s.startswith('HR5 INSTALLATION HOLD.') for s in json.loads(project['Assumptions'])):
+            raise ValueError('The saved IFC omits the site hold from the general notes')
+        linked=set()
+        for rel in model.by_type('IfcRelDefinesByProperties'):
+            pset=rel.RelatingPropertyDefinition
+            if not pset.is_a('IfcPropertySet') or pset.Name!='Steltic_India_Source':continue
+            check_ids=next((p.NominalValue.wrappedValue for p in pset.HasProperties if p.Name=='CheckIds'),None)
+            if check_ids and STAY_HOLD_ID in json.loads(check_ids):
+                linked.update(x.Tag for x in rel.RelatedObjects)
+        if linked!=wanted:raise ValueError('The saved IFC hold is not linked to precisely the registered stays and purlins.')
+        release=dict(installation_hold_check_id=STAY_HOLD_ID,linked_stays=len(stays),linked_purlins=len(wanted-stays))
     for connection in model.by_type('IfcRelConnectsElements'):
         if any(getattr(end,'Tag',None) in stays for end in (connection.RelatingElement,connection.RelatedElement)):
             raise ValueError('A saved stay has a physical joint. Reassess the receiver before issuing the hold.')
@@ -88,7 +106,7 @@ def measure_saved_toes(model_bytes,rows,volume_column):
         error=abs(volume-row[volume_column])
         if error>.002:raise ValueError(f"Saved toe intersection differs from its certificate at {row['rafter_stay_id']}: {error} mm³")
         errors.append(error)
-    return dict(pairs_remeasured=len(errors),stay_connection_relationships=0,stay_bores=0,
+    return dict(pairs_remeasured=len(errors),stay_connection_relationships=0,stay_bores=0,**release,
                 maximum_difference_from_rounded_certificate_mm3=round(max(errors),6),
                 acceptance_tolerance_mm3=.002)
 
@@ -204,6 +222,8 @@ def review(args):
     cfg=json.loads(cfg_raw)
     detail=cfg['flange_braces']['members']['default']
     rows=register_rows(first,last,model,json.loads(old),force)
+    if {(row['rafter_stay_id'],row['receiving_purlin_id']) for row in rows}!=set(held_stay_pairs()):
+        raise ValueError('The measured pairs differ from the declared physical installation hold. Reassess each changed toe.')
     added=set(last)-set(first)
     if added or not rows:
         raise ValueError('The joint inventory changed. Reassess and replace the saved joint disposition.')

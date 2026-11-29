@@ -391,7 +391,7 @@
       ]
     }
   ],
-  "handoff_sha256": "0ea79c47fedbf4f923926eb12a17241c3aecbc51c6cf8e6b4ccb019eeb1cd70a",
+  "handoff_sha256": "61c372961170acf5595c2c299a1ed990cf3b47bb9f2df0abb5e02a9d339967b6",
   "members": 658,
   "panels": 56,
   "connections": 449,
@@ -415,6 +415,7 @@
   },
   "checked_design_status": "review",
   "assumptions": [
+    "HR5 INSTALLATION HOLD. Keep the 66 marked rafter stays and their receiving purlins in place. Obtain engineer-of-record release of temporary restraint and the permanent toe detail before removal or installation. See solar-fly-stay-hold.csv and page 3 of solar-installer-note.pdf.",
     "PV retrofit of the Ex1 primary frame. Replace all 180 main roof purlins and provide the scheduled bolted web attachments. The solar assessment preserves the Ex1 as-built comparison.",
     "Array weight is 0.15 kN/m² on 75% of plan. Local clamps, rails, and design wind on PV require supplier details.",
     "Site soil Type II pending geotechnical confirmation.",

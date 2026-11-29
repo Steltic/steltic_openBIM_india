@@ -320,7 +320,7 @@
       "viewer_3d.html": "e0a7d93b0e0d093ae534922b8c12c8800e446736eafcbaa9306fdc61b2538732",
       "design/calc_package.json": "cb94622cd68a003de41f68f5035aa536ba7b069ae2465b7293702085a2f4511a",
       "design/cfg_snapshot.json": "4605f33279528d7b75cc848403f83354667faf1f61faac47c5f5dbb65ca898b8",
-      "design/openbim_handoff.json": "0ea79c47fedbf4f923926eb12a17241c3aecbc51c6cf8e6b4ccb019eeb1cd70a",
+      "design/openbim_handoff.json": "61c372961170acf5595c2c299a1ed990cf3b47bb9f2df0abb5e02a9d339967b6",
       "design/bom.csv": "981c4a617921d3c8440c68d49b6de2e3f09a27d8845c92c8fb28d42e49059a7a",
       "design/member_schedule.csv": "2fa19775809b420519f585a6057ffef1e4690c707b19797a8f83e0292fd0c300",
       "inputs/solar-secondary.json": "f8da1136e134e1c48f069f22b9b747507cd455302e7c85cf94bd92c3a8d689ea"
@@ -413,8 +413,8 @@
     "affected_purlins": 66,
     "maximum_increase_mm3": 748.408,
     "previous_ifc_sha256": "2ad43224aec06cfe2eeae35f570c9e16439f73b736bf806ec7bec14b20fdfa2b",
-    "replacement_ifc_sha256": "a897ba4743e1b04e612d88cfb090dc2be5162721dcc60a766eff2b157d9acc49",
-    "assessment_sha256": "0c888fdf74913bb7fed5208150b8e180690740ac57c8da7745d6d4cd64d684af",
+    "replacement_ifc_sha256": "b1fd405345de98393c73b7be9ee0db4d52540d9ba933df7e862da9a26c6cdf73",
+    "assessment_sha256": "a07b6cf0df477dc17a42c1f883c638349a205aa5275495754e5ad0d47c07701b",
     "register_sha256": "0ded27806ba78696699a98e2f27fa803d2cca2a280d0346ff6e73144edc6bb68"
   }
 }
