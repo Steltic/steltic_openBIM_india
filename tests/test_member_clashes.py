@@ -105,6 +105,17 @@ def test_fin_roots_require_actual_full_height_receiving_steel():
     assert [f["supported_mm"] for f in held[0]["fin_roots"]] == [40,40]
 
 
+def test_beam_stop_preserves_a_direct_joist_bearing():
+    data = fin_joint()
+    joist = member("F","joist",[10,0,600],[10,1000,600])
+    data["members"].append(joist)
+    held = []
+    assert not connection_fits(data,held)
+    assert held[0]["bearing_parts"] == ["F"]
+    joist.update(start=[110,0,600],end=[110,1000,600])
+    assert len(connection_fits(data)["B"]) == 1
+
+
 def test_delivery_exit_signals_unresolved_pairs_and_preserves_review_evidence(tmp_path):
     from steltic_openbim_india.__main__ import main
 

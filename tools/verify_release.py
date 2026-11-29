@@ -45,10 +45,14 @@ def verify_rebuild(directory, manifest):
         case = cases[row["id"]]
         cert = record(manifest.parent/row["delivery"]/"certificate.json")
         with ZipFile(directory/case["archive"]) as archive:
-            prior = member_pairs(json.loads(archive.read("certificate.json")))
+            issued = json.loads(archive.read("certificate.json"))
+            prior = member_pairs(issued)
         current = member_pairs(cert)
         if current.keys()!=prior.keys() or any(not math.isclose(v,prior[k],rel_tol=.001,abs_tol=.5) for k,v in current.items()):
             raise ValueError(f"{row['id']}: regenerated member pairs or overlap volumes differ from the reviewed release")
+        for field in ("plate_fitted_ends","end_fits_held_for_bearings","end_fits_held_for_fin_support","fin_receiver_contact_probes"):
+            if cert["readback"]["ifc"][field] != issued["readback"]["ifc"][field]:
+                raise ValueError(f"{row['id']}: regenerated {field} differs from the reviewed release")
         if (row["handoff_sha256"] != case["sha256"]["handoff.json"] or
             row["artifact_status"] != case["artifact"] or row["design_status"] != case["coordination"] or
             row["brief_geometry"]["status"] != case["geometry_controls"]["status"] or

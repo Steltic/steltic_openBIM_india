@@ -8,6 +8,7 @@ from shapely.ops import unary_union
 
 from .geometry import dot, frame, member_body_ends, plane, project, sub
 from .profiles import section_polygons
+from .top_bearing import TopBearings
 
 
 @dataclass(frozen=True)
@@ -23,9 +24,10 @@ def connection_fits(data, conflicts=None, unsupported_fins=None):
     members = {row["id"]: row for row in data["members"]}
     result = defaultdict(list)
     bearings = defaultdict(list)
+    top_bearings = None
     profiles = {}
     for joint in data.get("connections", []):
-        if "bearing" in joint["type"].casefold():
+        if "bearing" in joint["type"].casefold() or joint["type"].casefold() == "purlin cleat":
             plates = [part for part in joint.get("parts", []) if part["kind"] == "plate"]
             for key in joint["members"]:
                 bearings[key].extend(plates)
@@ -65,6 +67,10 @@ def connection_fits(data, conflicts=None, unsupported_fins=None):
                                                      "receivers":[c["id"] for c in receivers], "fin_roots":coverage})
                         continue
                 affected = []
+                if fin:
+                    if top_bearings is None:
+                        top_bearings = TopBearings(data)
+                    affected.extend(top_bearings.affected(row, fit))
                 for bearing in bearings[row["id"]]:
                     normal = plane(bearing["outline"])[3]
                     far_face = dot(fit.inward, normal)*bearing["thickness_mm"]
@@ -74,7 +80,7 @@ def connection_fits(data, conflicts=None, unsupported_fins=None):
                 if affected:
                     if conflicts is not None:
                         conflicts.append({"member": row["id"], "joint": fit.joint, "end": fit.end,
-                                          "end_plates": list(fit.plates), "bearing_parts": sorted(affected)})
+                                          "end_plates": list(fit.plates), "bearing_parts": sorted(set(affected))})
                 else:
                     result[row["id"]].append(fit)
     return result
