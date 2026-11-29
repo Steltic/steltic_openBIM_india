@@ -176,6 +176,12 @@ def notes(case, unit, validation):
         yield (f"The supplementary gravity and seismic check includes the full {weight['gross_added_kN']:.3f} kN "
                f"of new wall hardware and {decision}. The maximum clip-root demand/capacity ratio including "
                f"self-weight is {weight['clip_root_gravity']['max_ratio']:.3f}.")
+        governing = weight["supplemental_governing"]
+        cold_formed = governing["cfs_members"]
+        if cold_formed["ratio"] is not None and .99995 <= cold_formed["ratio"] <= 1:
+            yield (f"The native check for {cold_formed['id']} is at its displayed limit "
+                   f"(D/C {cold_formed['ratio']:.4f}). The primary-frame member check in this load run reaches "
+                   f"D/C {governing['primary_members']['ratio']:.4f}.")
         yield weight["local_external_action"]
     fly_path = folder/"solar-fly-stay-review.json"
     if fly_path.is_file():

@@ -25,9 +25,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
           cache: pip
-      - run: python -m pip install '.[test]'
+      - run: python -m pip install -c tools/acceptance-constraints.txt '.[test]'
       - run: python -m pytest -q
       - name: Check the published building archives and visual review
         if: github.event_name != 'workflow_dispatch' || (!inputs.prepare_review_issue && !inputs.prepare_coordinated_issue)
@@ -60,9 +60,9 @@ jobs:
             validation/deliveries
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
           cache: pip
-      - run: python -m pip install .
+      - run: python -m pip install -c tools/acceptance-constraints.txt .
       - name: Generate and read back each PDF and IFC
         shell: bash
         env:
