@@ -360,7 +360,8 @@
     },
     "missing_field_inputs": [
       "Survey existing frame and packing, corrosion, rafter flange/web thickness and weldability.",
-      "Certify GP350 coil properties, positive sheet fastener restraint, two lines of torsional bridging per bay and existing fly-brace attachments.",
+      "Certify GP350 coil properties, positive sheet fastener restraint and two lines of torsional bridging per bay.",
+      "Hold work at the registered rafter fly stays until survey, toe hardware, restraint stiffness, force transfer into the receiving steel and temporary restraint have engineer-of-record release.",
       "PV supplier to check array-specific wind, clamps, rail reactions, roof-sheet fastening and watertightness.",
       "Engineer of record and foundation engineer to review support reactions, anchors, cast-in embedment and installation sequence."
     ]
@@ -401,5 +402,19 @@
     "door lintel",
     "roof brace"
   ],
-  "assessment": "Three stages: the frozen HR1 as built, the original steel with the full proposed PV load, and the replacement with the same PV array. Every purlin with any array tributary carries the full local PV load."
+  "assessment": "Three stages: the frozen HR1 as built, the original steel with the full proposed PV load, and the replacement with the same PV array. Every purlin with any array tributary carries the full local PV load.",
+  "fly_stay_release": {
+    "status": "installation_hold",
+    "register": "solar-fly-stay-hold.csv",
+    "assessment": "solar-fly-stay-review.json",
+    "disposition": "Hold removal, alteration and installation at this stay and its receiving purlin pending an engineered toe and temporary restraint.",
+    "increased_pairs": 66,
+    "affected_stays": 66,
+    "affected_purlins": 66,
+    "maximum_increase_mm3": 748.408,
+    "previous_ifc_sha256": "2ad43224aec06cfe2eeae35f570c9e16439f73b736bf806ec7bec14b20fdfa2b",
+    "replacement_ifc_sha256": "a897ba4743e1b04e612d88cfb090dc2be5162721dcc60a766eff2b157d9acc49",
+    "assessment_sha256": "0c888fdf74913bb7fed5208150b8e180690740ac57c8da7745d6d4cd64d684af",
+    "register_sha256": "0ded27806ba78696699a98e2f27fa803d2cca2a280d0346ff6e73144edc6bb68"
+  }
 }

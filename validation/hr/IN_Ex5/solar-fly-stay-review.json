@@ -1,0 +1,234 @@
+{
+  "case": "IN_Ex5",
+  "status": "installation_hold",
+  "register": "solar-fly-stay-hold.csv",
+  "assessment": "solar-fly-stay-review.json",
+  "disposition": "Hold removal, alteration and installation at this stay and its receiving purlin pending an engineered toe and temporary restraint.",
+  "as_built": {
+    "certificate_sha256": "a05c83840e9bb90882fedf54897877b48121d2f87751fe3ee8ea65b28766d9b0",
+    "ifc_sha256": "2ad43224aec06cfe2eeae35f570c9e16439f73b736bf806ec7bec14b20fdfa2b",
+    "handoff_sha256": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad"
+  },
+  "replacement": {
+    "certificate_sha256": "62230cb1db4dda14dd96f0d82b9103857ea3dc24ac7308ac912c6d89a6989e23",
+    "ifc_sha256": "a897ba4743e1b04e612d88cfb090dc2be5162721dcc60a766eff2b157d9acc49",
+    "handoff_sha256": "0ea79c47fedbf4f923926eb12a17241c3aecbc51c6cf8e6b4ccb019eeb1cd70a"
+  },
+  "native_calc_package_sha256": "cb94622cd68a003de41f68f5035aa536ba7b069ae2465b7293702085a2f4511a",
+  "native_cfg_snapshot_sha256": "4605f33279528d7b75cc848403f83354667faf1f61faac47c5f5dbb65ca898b8",
+  "previous_pair_count": 554,
+  "replacement_pair_count": 554,
+  "new_pair_count": 0,
+  "increased_pairs": 66,
+  "affected_stays": 66,
+  "affected_purlins": 66,
+  "total_rafter_stays": 132,
+  "physical_joints_attached_to_affected_stays": 0,
+  "register_sha256": "0ded27806ba78696699a98e2f27fa803d2cca2a280d0346ff6e73144edc6bb68",
+  "independent_solid_comparison": {
+    "as_built": {
+      "pairs_remeasured": 66,
+      "stay_connection_relationships": 0,
+      "stay_bores": 0,
+      "maximum_difference_from_rounded_certificate_mm3": 0.000361,
+      "acceptance_tolerance_mm3": 0.002
+    },
+    "replacement": {
+      "pairs_remeasured": 66,
+      "stay_connection_relationships": 0,
+      "stay_bores": 0,
+      "maximum_difference_from_rounded_certificate_mm3": 0.000388,
+      "acceptance_tolerance_mm3": 0.002
+    }
+  },
+  "replacement_end_readback": {
+    "record": "bearing-proof.json",
+    "status": "pass",
+    "blocks": 366,
+    "interfaces": 966,
+    "purlin_ends": 360,
+    "bolts": 720,
+    "host_openings": 2160
+  },
+  "delta_threshold": "Replacement overlap exceeds previous overlap by more than the larger of 0.5 mm³ or 0.1% of the previous volume.",
+  "ranges": {
+    "increase_mm3": [
+      15.402,
+      748.408
+    ],
+    "previous_overlap_mm3": [
+      1467.61,
+      2355.123
+    ],
+    "replacement_overlap_mm3": [
+      1483.012,
+      3103.531
+    ],
+    "toe_from_adjacent_end_mm": [
+      880.736,
+      1049.618
+    ],
+    "stay_axis_length_mm": [
+      1245.549,
+      1484.383
+    ],
+    "stay_axial_kN": [
+      18.09528,
+      18.09528
+    ],
+    "toe_compression_Fz_kN": [
+      12.669113,
+      12.773196
+    ],
+    "toe_compression_My_about_purlin_workline_kNm": [
+      -0.532682,
+      -0.521141
+    ]
+  },
+  "worst_example": {
+    "rafter_stay_id": "Main-FLY-R-0-1-1",
+    "receiving_purlin_id": "Main-PU-19-1",
+    "adjacent_rafter_at_seat": "Main-E408",
+    "adjacent_purlin_end_seat": "Main-SEAT-188",
+    "array_tributary": "covered",
+    "stay_section": "ISA100X100X10",
+    "receiving_section": "Z280X75X25X3.0-G350",
+    "rafter_workpoint_x_mm": 28468.9051,
+    "rafter_workpoint_y_mm": 0.0,
+    "rafter_workpoint_z_mm": 9839.0509,
+    "purlin_toe_workpoint_x_mm": 28592.2897,
+    "purlin_toe_workpoint_y_mm": 880.7361,
+    "purlin_toe_workpoint_z_mm": 10711.1015,
+    "stay_axis_length_mm": 1245.549,
+    "toe_from_adjacent_end_mm": 880.736,
+    "lateral_restraint_kN": 12.795295,
+    "stay_axial_kN": 18.09528,
+    "toe_compression_Fx_kN": 1.792526,
+    "toe_compression_Fy_kN": 12.795295,
+    "toe_compression_Fz_kN": 12.669113,
+    "toe_compression_My_about_purlin_workline_kNm": -0.532682,
+    "previous_overlap_mm3": 2355.123,
+    "replacement_overlap_mm3": 3103.531,
+    "increase_mm3": 748.408,
+    "original_to_final_toe_shift_mm": 0.3844,
+    "status": "INSTALLATION HOLD"
+  },
+  "tied_worst_count": 33,
+  "native_rafter_restraint": {
+    "id": "conn-peb-flange-brace-rafter",
+    "compression_flange_force_kN": 1279.5295,
+    "point_force_kN": 12.795295493996159,
+    "point_stations_from_eave_mm": [
+      1500.0,
+      3000.0,
+      4500.0,
+      6000.0,
+      9000.0,
+      12000.0
+    ],
+    "angle_section": "ISA100X100X10",
+    "installation_length_limit_mm": 1500,
+    "bolt_count": 2,
+    "bolt": {
+      "d_mm": 20,
+      "d0_mm": 22,
+      "grade": "8.8",
+      "t_mm": 8,
+      "fu_plate_MPa": 410,
+      "e_mm": 40,
+      "p_mm": 65
+    },
+    "angle_design_compression_kN": 210.8500133990039,
+    "single_bolt_design_shear_or_bearing_kN": 79.51515151515152
+  },
+  "load_convention": "The native IS 800 design restraint is parallel to global Y. Resolve its magnitude along the actual stay axis. Listed toe force is the compression thrust from rafter to purlin in global XYZ. Tension reverses these signs. My is the transfer moment about the modelled purlin longitudinal workline, calculated from the modelled toe eccentricity. Obtain signed load combinations and compatible service actions before combining with IS 801 checks.",
+  "toe_detail": "The rafter angles end at nominal points inside the Z bottom flange. No joint, receiver plate, gauge, bolts, drilled holes or weld group at these stay toes is present in the frozen handoff. The native M20 check uses an 8 mm receiver with Fu 410 MPa, 22 mm holes, 40 mm edge and 65 mm pitch. The actual Z is 3.0 mm thick. The M16 end fins connect purlin ends to the rafters at a different station.",
+  "consequences": "The numerical replacement purlin and end-bearing checks cover roof and PV actions. They do not verify the concentrated stay reaction, torsion, flange transfer or rafter stability with the restraint removed. The modelled intersection does not establish a load path. Retain the selected section, support both flanges during removal and obtain the erection engineer’s temporary-restraint design before disturbing an affected stay.",
+  "required_for_release": [
+    "Survey both stay ends, angle orientation, true face planes, existing holes and bolt gauge, receiver and rafter flange thickness and grade, clearances, coating and site weldability. Record measurements against each register ID.",
+    "Detail the connected leg, receiving plate or bracket, fit and grip, hole and bolt positions, edge distances, pitch, welds or fasteners and a load path from the receiver to the roof bracing or primary steel.",
+    "Check both load signs in compatible combinations, angle compression and tension, net section and block shear, bolt shear, bearing and tension, pull-through, prying, local Z-flange and web bending, eccentric torsion, purlin biaxial bending/axial interaction and restraint stiffness.",
+    "Verify transfer through adjacent purlin supports, bracing, diaphragm or independent receiver, and the rafter lower-flange unbraced length and restraint stiffness. Review the fastening, bridging and temporary erection sequence.",
+    "Obtain engineer-of-record and supplier sign-off, model the approved physical parts and bores, reissue, and reopen the saved IFC to verify both load-bearing interfaces, clearance and the registered pair."
+  ],
+  "original_envelope_options": {
+    "as_built_with_end_detail_only": {
+      "section": "LZ280X75X20X2.55",
+      "base_metal_mm": 2.55,
+      "Fy_MPa": 240,
+      "roof_dead_kPa": 0.16,
+      "covered_PV_kPa": 0.15,
+      "net_outward_wind_kPa": 1.25,
+      "end_bearing_mm": 70,
+      "checks": {
+        "IS 801 gravity bending": 1.0570766682155535,
+        "IS 801 wind reversal bending": 0.9102948071349627,
+        "Gravity deflection L/150": 0.6389022032109916,
+        "Wind deflection L/150": 0.6234551977923536,
+        "IS 801 web shear": 0.2068939411495759,
+        "IS 801 end web crippling at 70 mm": 1.1572453975669503,
+        "IS 801 rail point web crippling at 50 mm": 0.033490131901274846,
+        "IS 801 combined web bending and shear, gravity": 0.49078913441819955,
+        "IS 801 combined web bending and shear, uplift": 0.351435273975178,
+        "Bending at the two 18 mm web holes per end": 0.020933677866416197
+      },
+      "gravity_deflection_mm": 31.94511016054958,
+      "wind_deflection_mm": 31.17275988961768,
+      "allowable_deflection_mm": 50.0
+    },
+    "original_dimensions_with_GP350": {
+      "section": "Z280X75X20X2.55-G350",
+      "base_metal_mm": 2.55,
+      "Fy_MPa": 350.0,
+      "roof_dead_kPa": 0.195,
+      "covered_PV_kPa": 0.15,
+      "net_outward_wind_kPa": 1.25,
+      "end_bearing_mm": 70,
+      "checks": {
+        "IS 801 gravity bending": 1.675538151811379,
+        "IS 801 wind reversal bending": 1.1682215787292018,
+        "Gravity deflection L/150": 0.6503478847116887,
+        "Wind deflection L/150": 0.6179733186251312,
+        "IS 801 web shear": 0.21249246336578753,
+        "IS 801 end web crippling at 70 mm": 0.9728115943621598,
+        "IS 801 rail point web crippling at 50 mm": 0.025732647871595224,
+        "IS 801 combined web bending and shear, gravity": 0.5004588624867156,
+        "IS 801 combined web bending and shear, uplift": 0.34893078488914464,
+        "Bending at the two 18 mm web holes per end": 0.03313313350418136
+      },
+      "gravity_deflection_mm": 32.51739423558443,
+      "wind_deflection_mm": 30.89866593125656,
+      "allowable_deflection_mm": 50.0,
+      "required_lip_mm": 20.228650427356047,
+      "gravity_bending_dc_without_added_dead_allowance": 1.6319245462054888,
+      "supplied_lip_mm": 20.0,
+      "coil_availability": "POSCO India lists GP350 Class 2 coil from the Gwangyang mill in 0.2 to 3.2 mm. The published coil range does not establish stock or tooling for this finished section.",
+      "mill_range_source": "https://www.poscoipc.com/products/hot-dip-galvanized-steel-gi-crcg/",
+      "grade_basis": "IS 801:1975 clauses 2.2, 5.2.2.1 and 6.2(c). The native IS 277 GP350 family uses the 36 kgf/mm² Table 2 row and checks the 20 mm lip as unstiffened. Material certification is required."
+    },
+    "issued_replacement": {
+      "section": "Z280X75X25X3.0-G350",
+      "base_metal_mm": 3.0,
+      "Fy_MPa": 350.0,
+      "roof_dead_kPa": 0.195,
+      "covered_PV_kPa": 0.15,
+      "net_outward_wind_kPa": 1.25,
+      "end_bearing_mm": 70,
+      "checks": {
+        "IS 801 gravity bending": 0.6245388384694901,
+        "IS 801 wind reversal bending": 0.5871056070296379,
+        "Gravity deflection L/150": 0.5504290219019558,
+        "Wind deflection L/150": 0.5186272461549958,
+        "IS 801 web shear": 0.13049944015819054,
+        "IS 801 end web crippling at 70 mm": 0.7048788811004608,
+        "IS 801 rail point web crippling at 50 mm": 0.018155166827914255,
+        "IS 801 combined web bending and shear, gravity": 0.3000095775221285,
+        "IS 801 combined web bending and shear, uplift": 0.20740816162984327,
+        "Bending at the two 18 mm web holes per end": 0.012568868780970714
+      },
+      "gravity_deflection_mm": 27.521451095097788,
+      "wind_deflection_mm": 25.931362307749787,
+      "allowable_deflection_mm": 50.0
+    }
+  }
+}

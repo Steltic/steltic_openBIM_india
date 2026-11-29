@@ -65,11 +65,15 @@ def occurrences(args,cfg,retrofit):
                 refs=m.get('source_elements') or ([m['source_element']] if m.get('source_element') else [])
                 demands=[elements['e'+str(r['tag'])] for r in refs if elements['e'+str(r['tag'])][0] is not None]
                 if demands:ratio,governing=max(demands,key=lambda a:a[0])
+        action='Verify local component resistance and anchorage before installation.' if ratio is None else ''
+        if key in model and model[key]['role']=='purlin':
+            action='Replace both end attachments and the purlin. Check the fly-stay hold register before removal.'
+        if key in model and model[key]['role']=='rafter flange brace':
+            action='Check both stay attachments and the local purlin load path. Observe the solar-fly-stay-hold.csv installation holds.'
         rows.append(dict(id=key,category=row['category'],baseline_section=row['section'],as_built_pv_section=row['section'],
             retrofit_section=current_sec,baseline_dc=row['baseline_dc'],baseline_check=row['baseline_check'],
             as_built_pv_dc=row['retrofit_dc'],as_built_pv_check=row['retrofit_check'],retrofit_dc=ratio,retrofit_check=governing,
-            action='Replace both end attachments and the purlin.' if key in model and model[key]['role']=='purlin' else
-                   ('Verify local component resistance and anchorage before installation.' if ratio is None else '')))
+            action=action))
     for joint in h['connections']:
         if joint['type']=='purlin bearing':
             for member in joint['members'][1:]:
@@ -114,7 +118,8 @@ def publish(args,cfg,bracket):
     if calc['native_status']!='complete' or not all(calc['native_gates'].values()):
         raise ValueError('The replacement primary-frame analysis has an open gate')
     calc['missing_field_inputs']=['Survey existing frame and packing, corrosion, rafter flange/web thickness and weldability.',
-        'Certify GP350 coil properties, positive sheet fastener restraint, two lines of torsional bridging per bay and existing fly-brace attachments.',
+        'Certify GP350 coil properties, positive sheet fastener restraint and two lines of torsional bridging per bay.',
+        'Hold work at the registered rafter fly stays until survey, toe hardware, restraint stiffness, force transfer into the receiving steel and temporary restraint have engineer-of-record release.',
         'PV supplier to check array-specific wind, clamps, rail reactions, roof-sheet fastening and watertightness.',
         'Engineer of record and foundation engineer to review support reactions, anchors, cast-in embedment and installation sequence.']
     as_built=dict(section=ORIGINAL,max_purlin_dc=max(r['as_built_pv_dc'] for r in series),
@@ -133,6 +138,8 @@ def publish(args,cfg,bracket):
                 average_frame_load_kNm2=.1125,fields_mm=fields(),proposed_failure_count=new_failed,physical_member_count=658,
                 unquantified_physical_roles=sorted({r['category'][9:] for r in rows if r['category'].startswith('physical ') and r['retrofit_dc'] is None}),
                 assessment='Three stages: the frozen HR1 as built, the original steel with the full proposed PV load, and the replacement with the same PV array. Every purlin with any array tributary carries the full local PV load.')
+    from solar_stay_review import held_release
+    result['fly_stay_release']=held_release()
     (args.out/'solar-capacity.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     frozen_source=(args.existing_pv/'design/openbim_handoff.json').read_bytes()
     (args.out/'solar-as-built-handoff.json.gz').write_bytes(gzip.compress(frozen_source,mtime=0))

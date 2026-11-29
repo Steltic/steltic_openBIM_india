@@ -40,8 +40,9 @@ def section_data(cfs):
     return generic.props(SECTION),catalogue.props(ORIGINAL)
 
 
-def section_checks(cfs,cfg,pv):
-    p,_=section_data(cfs)
+def section_checks(cfs,cfg,pv,*,profile=None):
+    selected,_=section_data(cfs)
+    p=selected if profile is None else profile
     import is801_members as c
     adverse=max([0.]+[max(row['roof_leeward_kNm2'],row['roof_windward_kNm2']) for row in cfg['load_plan']['member_wind']])
     suction=max(LOCAL_NET_UPLIFT_KPA,*[-min(row['roof_leeward_kNm2'],row['roof_windward_kNm2']) for row in cfg['load_plan']['member_wind']])
@@ -84,7 +85,7 @@ def section_checks(cfs,cfg,pv):
     ratios['Bending at the two 18 mm web holes per end']=max(gravity,wind)*32*(SPAN-32)/2/(ix_net*min(up['Fb_design_MPa'],down['Fb_design_MPa'])/(p['h']/2))
     if not all(isinstance(v,(int,float)) and math.isfinite(v) and v>=0 for v in ratios.values()):
         raise ValueError('Incomplete IS 801 retrofit section checks')
-    return dict(section=SECTION,checks=ratios,governing=max(ratios,key=ratios.get),dc=max(ratios.values()),
+    return dict(section=p['label'],checks=ratios,governing=max(ratios,key=ratios.get),dc=max(ratios.values()),
         gravity_line_N_mm=gravity,net_uplift_line_N_mm=wind,gravity_reaction_kN=gravity*SPAN/2000,
         uplift_reaction_kN=wind*SPAN/2000,gravity_deflection_mm=gravity_deflection,uplift_deflection_mm=wind_deflection,
         allowable_deflection_mm=SPAN/150,gravity_moment_capacity_kNm=down['Ma_kNm'],uplift_moment_capacity_kNm=up['Ma_kNm'],

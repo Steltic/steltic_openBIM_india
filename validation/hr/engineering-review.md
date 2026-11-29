@@ -9,6 +9,9 @@
 ## Existing-roof solar assessment, IN_Ex5
 
 - [x] The original HR1 purlin reaches D/C 1.025 with the array and 100 mm assumed bearing. The shared 140 mm pack gives each end 70 mm, increasing the bearing D/C to 1.122 on the original section. HR5 replaces 180 purlins with Z280×75×25×3.0 GP350 and supplies a bolted, stiffened end attachment. With the same array, the new purlin reaches 0.705 and its support reaches 0.921. Confirm the surveyed steel, restraint, vendor wind and attachment loads before installation. [Three-stage assessment](IN_Ex5/solar-capacity.json) · [Member and support changes](IN_Ex5/solar-before-after.csv) · [Installer note](IN_Ex5/solar-installer-note.pdf)
+- [ ] **Hold work at 66 retained rafter stays and their receiving purlins.** All 554 previous member intersections remain in the Bengaluru issue. The upgraded purlins increase the overlap at 66 retained stays by 15.402 to 748.408 mm³. The native restraint check assumes an 8 mm receiving plate. The physical toe detail and transfer into the 3.0 mm Z remain open. Survey both ends and check the 18.095 kN stay action, its eccentricity and the temporary load path before removal. List the site detail against each occurrence and rerun the saved-body checks after approval. [Affected stays and coordinates](IN_Ex5/solar-fly-stay-hold.csv) · [IFC and native restraint review](IN_Ex5/solar-fly-stay-review.json)
+
+To reproduce the stay register after producing HR5, run `verify_peb_bearings.py HANDOFF IFC --output CASE/bearing-proof.json` on the IFC being issued. Then run `solar_stay_review.py --as-built-issue OLD --replacement-issue NEW --case-dir CASE --job NATIVE_HR5 --cfs INDIA_CFS`. OLD and NEW accept either a delivered directory or its ZIP. The check binds both certificates to the supplied IFCs and handoffs, measures every affected toe in both files and regenerates the register, PV assessment and installer note.
 
 ## Crane bays, roof drainage and heavy plate
 

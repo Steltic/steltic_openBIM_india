@@ -7,7 +7,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
 
-def write_note(path,result):
+def write_note(path,result,stay_review=None):
     c=Canvas(str(path),pagesize=A4,invariant=1)
     w,h=A4; left=18*mm; body=w-2*left
     ink=HexColor('#153343'); teal=HexColor('#236476'); grey=HexColor('#537080'); pale=HexColor('#e9f1f3')
@@ -22,7 +22,7 @@ def write_note(path,result):
         c.drawString(left,h-23*mm,title)
         c.setFillColor(grey);c.setFont('Helvetica',8)
         c.drawString(left,10*mm,'PV installer and steelwork contractor  |  Design coordination issue')
-        c.drawRightString(w-left,10*mm,f'{num} / 2')
+        c.drawRightString(w-left,10*mm,f'{num} / 3')
     def text(content,y,size=10,width=body,x=left):
         st=ParagraphStyle('body',fontName='Helvetica',fontSize=size,leading=size*1.32,textColor=ink)
         p=Paragraph(content,st);_,th=p.wrap(width,500*mm);p.drawOn(c,x,y-th);return y-th-3.1*mm
@@ -68,7 +68,7 @@ def write_note(path,result):
         c.drawString(left,Z(-103),'Side elevation, schematic. The surveyed taper sets the fin height below the purlin soffit.')
     header('Rooftop PV replacement schedule',1)
     y=h-42*mm
-    y=text('Replace all 180 main roof purlins before adding the 1,687.5 m² array. This issue provides the steel replacement and end connection for coordination. The engineer of record releases installation after the field and supplier checks on page 2.',y,11)
+    y=text('Replace all 180 main roof purlins before adding the 1,687.5 m² array. Hold removal and installation at the affected rafter stays. The engineer of record must release the end fittings, temporary restraint and stay connections on pages 2 and 3.',y,11)
     y=heading('The three design stages',y-1*mm)
     head=['Configuration','Purlin section','Maximum D/C']; widths=[68*mm,68*mm,37*mm]
     data=[head,['Original roof, no PV','LZ280 x 75 x 20 x 2.55',f"{old['zero_pv_max_purlin_dc']:.3f}"],
@@ -96,11 +96,34 @@ def write_note(path,result):
     y=text('Install two M16 class 4.6 bearing bolts per end in 18 mm holes. Center the bolts 32 mm from the grid at 55 and 115 mm above the soffit. Put a 40 x 40 x 4 mm square washer against the sheet at each bolt. Fit the nuts, preserve tool clearance and repair the zinc coating.',y)
     y=text('Align a 10 mm E250 B0 transverse stiffener below each fin on the rafter. Cut to 90 mm from the web centreline and 110 mm deep, with 16 mm relief for the existing flange-to-web weld. Seat the stiffener against the web and the underside of the top flange.',y)
     y=text('Use E41 or equivalent compatible weld metal. Provide continuous 6 mm site fillets on both sides of the fin foot (60 mm actual length), both sides of the stiffener-to-flange edge (at least 60 mm actual) and both sides of the stiffener-to-web edge (at least 88 mm actual). Secure the widened pack to the rafter with two 60 mm long 6 mm fillets per purlin end. Dress the fit to the measured taper. Require fit-up root gap under 2 mm. Verify WPS, weld access and inspect before recladding.',y)
-    y=text(f"End reaction per covered purlin is {fix['gravity_kN']:.2f} kN downward or {fix['uplift_kN']:.2f} kN upward. The governing site-fin weld D/C is {fix['max_dc']:.3f}. This local check covers net outward pressure up to {cov['local_net_uplift_kPa']:.2f} kN/m² with no stabilising dead-load credit.",y)
+    y=text(f"Covered end reactions are {fix['gravity_kN']:.2f} kN down or {fix['uplift_kN']:.2f} kN up at {cov['local_net_uplift_kPa']:.2f} kN/m² net suction. The site-fin weld D/C is {fix['max_dc']:.3f}. Page 3 covers stay forces.",y)
     y=heading('Release checks before installation',y-1*mm)
     y=text(f"Verify the surveyed section properties, rafter flange thickness of at least 25 mm, web thickness of at least 12 mm, pack height up to 260 mm and sound parent metal. Appoint the erection engineer to specify temporary bracing, staged removal and fall protection.",y,9.7)
     y=text(f"Provide positive sheet restraint and torsional bridging to both flanges at both third points, 2.5 m and 5.0 m into each bay. The supplier must substantiate these restraints, retained fly-brace connections and all sheet and PV fixings. The calculation uses four equal gravity rail reactions of up to {cov['rail_pv_service_vertical_kN']:.3f} kN per purlin bay at the eighth-points with at least 50 mm bearing. Each rail station is limited to {cov['rail_service_net_uplift_kN']:.3f} kN net outward load. Submit actual reactions, wind zones, eccentricity and torsion for verification.",y,9.7)
     y=text('The foundation engineer must check existing anchors, concrete breakout, pedestal and soil against the reaction envelope. Submit the steel certificates, connection inspection records and supplier checks to the engineer of record for release.',y,9.7)
     if y<86*mm:raise ValueError(f'Installer page 2 exceeds the text area: {y/mm:.1f} mm')
     end_sketch(y-2*mm)
+    c.showPage();header('Rafter stay connections on hold',3)
+    y=h-42*mm
+    y=text('<b>Keep each listed stay and its receiving purlin in place until the erection engineer supplies temporary restraint and the engineer of record releases the permanent connection.</b> Use solar-fly-stay-hold.csv to match member IDs to both workpoints in the IFC.',y,11)
+    if stay_review:
+        r=stay_review
+        witness=r['worst_example']
+        y=heading('Measured on the two saved IFCs',y)
+        y=text(f"Both issues contain {r['replacement_pair_count']} intersecting member pairs. The replacement introduces {r['new_pair_count']} new pair identities. The overlap increases at {r['increased_pairs']} rafter stays, all against their assigned Z purlin. At {witness['rafter_stay_id']} / {witness['receiving_purlin_id']} it rises from {witness['previous_overlap_mm3']:,.3f} to {witness['replacement_overlap_mm3']:,.3f} mm³. The CSV gives both volumes and the full X, Y and Z set-out for every affected joint.",y)
+        y=heading('Force transfer at the toe',y)
+        native=r['native_rafter_restraint'];ranges=r['ranges']
+        lo,hi=ranges['toe_from_adjacent_end_mm']
+        y=text(f"The native check assigns {native['point_force_kN']:.3f} kN of lateral restraint at each scheduled point. The affected angles deliver up to {ranges['stay_axial_kN'][1]:.3f} kN along their axes. Their toe workpoints lie {lo:,.0f} to {hi:,.0f} mm from the adjacent purlin end. The CSV gives the compression force components and torque about the purlin workline. Reverse the sign for tension and obtain concurrent actions before checking the receiving member.",y)
+        y=text(f"The vertical thrust reaches {ranges['toe_compression_Fz_kN'][1]:.2f} kN and the transfer torque reaches {max(abs(m) for m in ranges['toe_compression_My_about_purlin_workline_kNm']):.3f} kNm about the purlin workline. The {new['max_purlin_dc']:.3f} purlin D/C covers roof and PV loads. The stay reaction requires its own combination and local transfer check.",y)
+        y=text('The native angle check assumes two M20 class 8.8 bolts, 22 mm holes, 40 mm edge distance, 65 mm pitch and an 8 mm receiving plate. The saved handoff supplies no toe plate, gauge, holes, bolts or welds. The lower Z flange is 3.0 mm thick. Its M16 end fittings transfer roof and PV reactions at the frame grid.',y)
+    y=heading('Information needed for release',y)
+    y=text('Survey both ends of each angle, the connected leg and orientation, contact planes, existing holes, clearances, steel thickness, grade and condition. Provide a dimensioned receiver and load path to the roof bracing or primary steel. Check both force signs, bolt and weld groups, pull-through, local flange and web resistance, torsion, purlin interaction and rafter restraint stiffness. Verify temporary bracing, update the model and reopen the reissued IFC.',y)
+    if stay_review:
+        alt=stay_review['original_envelope_options']['original_dimensions_with_GP350'];check=alt['checks']
+        y=heading('Original-size grade comparison',y)
+        y=text(f"At 280 × 75 × 20 × 2.55 mm, GP350 needs a {alt['required_lip_mm']:.2f} mm lip for stiffened-flange credit. Under the specified array and local wind, native D/C is {check['IS 801 gravity bending']:.3f} in gravity bending and {check['IS 801 wind reversal bending']:.3f} in wind reversal. Retain the scheduled 25 mm lip and 3.0 mm base metal.",y)
+        old_check=stay_review['original_envelope_options']['as_built_with_end_detail_only']['checks']
+        y=text(f"Keeping the original steel and changing only the end fitting gives D/C {old_check['IS 801 gravity bending']:.3f} in bending and {old_check['IS 801 end web crippling at 70 mm']:.3f} at the 70 mm bearing under the updated wind envelope, even with zero added dead load. See solar-fly-stay-review.json for the inputs and checks.",y)
+    if y<18*mm:raise ValueError(f'Installer page 3 exceeds the text area: {y/mm:.1f} mm')
     c.showPage();c.save()

@@ -90,3 +90,51 @@ def test_hr5_rejects_a_frozen_native_run_for_the_replacement(monkeypatch):
     require_native_retrofit(applied,dict(applied,pv_purlin_retrofit=selected,peb_secondary=schedule))
     with pytest.raises(ValueError,match='additional permanent'):
         require_native_retrofit(applied,dict(applied,D_roof=.16))
+
+
+def test_hr5_stay_register_binds_each_toe_force_and_the_issued_ifc():
+    summary=json.loads((CASE/'solar-capacity.json').read_bytes())
+    hold=summary['fly_stay_release']
+    data=(CASE/hold['assessment']).read_bytes()
+    register=(CASE/hold['register']).read_bytes()
+    assert hashlib.sha256(data).hexdigest()==hold['assessment_sha256']
+    assert hashlib.sha256(register).hexdigest()==hold['register_sha256']
+    review=json.loads(data)
+    proof=json.loads((CASE/'bearing-proof.json').read_bytes())
+    original=gzip.decompress((CASE/'solar-as-built-handoff.json.gz').read_bytes())
+    handoff=(CASE/'handoff.json').read_bytes()
+    assert review['as_built']['handoff_sha256']==hashlib.sha256(original).hexdigest()
+    assert review['replacement']['handoff_sha256']==hashlib.sha256(handoff).hexdigest()
+    assert review['replacement']['ifc_sha256']==proof['ifc_sha256']==hold['replacement_ifc_sha256']
+    assert review['native_calc_package_sha256']==summary['retrofit']['sha256']['design/calc_package.json']
+    assert review['previous_pair_count']==review['replacement_pair_count']==554 and review['new_pair_count']==0
+    assert review['physical_joints_attached_to_affected_stays']==0
+    rows=list(csv.DictReader(register.decode('utf-8').splitlines()))
+    assert len(rows)==review['increased_pairs']==review['affected_stays']==review['affected_purlins']==66
+    assert len({r['rafter_stay_id'] for r in rows})==len({r['receiving_purlin_id'] for r in rows})==66
+    for target in review['independent_solid_comparison'].values():
+        assert target['pairs_remeasured']==66 and target['stay_connection_relationships']==target['stay_bores']==0
+        assert target['maximum_difference_from_rounded_certificate_mm3']<=target['acceptance_tolerance_mm3']
+    ms={r['id']:r for r in json.loads(handoff)['members']}
+    for r in rows:
+        a,b=ms[r['rafter_stay_id']]['start'],ms[r['rafter_stay_id']]['end']
+        assert [float(r['purlin_toe_workpoint_'+k+'_mm']) for k in 'xyz']==b
+        f=[float(r['toe_compression_F'+k+'_kN']) for k in 'xyz']
+        length=math.dist(a,b)
+        assert math.dist((0,0,0),f)==pytest.approx(float(r['stay_axial_kN']),abs=2e-6)
+        assert abs(f[1])==pytest.approx(review['native_rafter_restraint']['point_force_kN'],abs=1e-6)
+        for axis,component in enumerate(f):
+            assert component==pytest.approx(float(r['stay_axial_kN'])*(b[axis]-a[axis])/length,abs=2e-6)
+        p=ms[r['receiving_purlin_id']]['start']
+        torque=((b[2]-p[2])*f[0]-(b[0]-p[0])*f[2])/1000
+        assert torque==pytest.approx(float(r['toe_compression_My_about_purlin_workline_kNm']),abs=1e-6)
+        assert float(r['replacement_overlap_mm3'])-float(r['previous_overlap_mm3'])==pytest.approx(float(r['increase_mm3']))
+        assert r['status']=='INSTALLATION HOLD'
+    assert max(float(r['increase_mm3']) for r in rows)==pytest.approx(748.408)
+    options=review['original_envelope_options']
+    grade=options['original_dimensions_with_GP350']
+    assert grade['required_lip_mm']>grade['supplied_lip_mm'] and grade['gravity_bending_dc_without_added_dead_allowance']>1
+    assert grade['checks']['IS 801 wind reversal bending']>1 and grade['checks']['IS 801 end web crippling at 70 mm']<1
+    original_check=options['as_built_with_end_detail_only']['checks']
+    assert original_check['IS 801 gravity bending']>1 and original_check['IS 801 end web crippling at 70 mm']>1
+    assert max(options['issued_replacement']['checks'].values())==pytest.approx(summary['retrofit']['max_purlin_dc'])
