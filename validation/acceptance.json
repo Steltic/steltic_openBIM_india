@@ -26,6 +26,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 554,
+      "plate_fitted_ends": 54,
       "sheets": 142,
       "members": 658,
       "parts": 2720,
@@ -86,7 +89,7 @@
         ],
         "observations": {
           "Main": {
-            "minimum_rafter_soffit_mm": 9452.729545384505,
+            "minimum_rafter_soffit_mm": 9529.675293594772,
             "outer_roof_z_range_mm": [
               10850.2195,
               12350.717018595104
@@ -492,7 +495,7 @@
         "portal_contact_area": {
           "project": "IN_Ex1",
           "handoff_sha256": "2efd4365024e218c98a7431a41d0e620f3d68075a83aecc5f9147cf3e553cf41",
-          "ifc_sha256": "7e866b6042137d19a4eaa87090e033027333a399172e9a99f42c846b789ddf3f",
+          "ifc_sha256": "5d5e9f80ad4ee6fbe1ae4e83b84ca4c86f085fa6b3185c6c8351445f763b1e21",
           "status": "pass",
           "counts": {
             "blocks": 366,
@@ -678,12 +681,12 @@
       },
       "sha256": {
         "handoff.json": "2efd4365024e218c98a7431a41d0e620f3d68075a83aecc5f9147cf3e553cf41",
-        "model.ifc": "7e866b6042137d19a4eaa87090e033027333a399172e9a99f42c846b789ddf3f",
+        "model.ifc": "5d5e9f80ad4ee6fbe1ae4e83b84ca4c86f085fa6b3185c6c8351445f763b1e21",
         "drawings.pdf": "c53b40e23ee0af27b7bf919be3e8a8505be684fb46c9e12cde5a29b0bbd8ef5d",
-        "drawing_register.json": "369e44f09884a93b997bc394f93ac717928fd9aa48e300f1fed1b78b144d6433"
+        "drawing_register.json": "b9d94750f92930a25ead4de70b546d4bf7db0fca1ec04df943ec8bd95a58cf67"
       },
       "archive": "deliveries/IN_Ex1.zip",
-      "archive_sha256": "1ba5c5999ac173ab39a296969e0ae82efe6648b77cbde290f6889891d5113c18"
+      "archive_sha256": "3e4f952070222872a64d1cd43a94e6209ffcf6f2a150e6e83193a258efdd4662"
     },
     {
       "id": "IN_Ex2",
@@ -714,6 +717,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 2733,
+      "plate_fitted_ends": 66,
       "sheets": 327,
       "members": 3680,
       "parts": 6739,
@@ -754,7 +760,7 @@
             "required": {
               "minimum": 12000
             },
-            "measured": 12525.592639033024,
+            "measured": 12568.39914150238,
             "pass": true
           },
           {
@@ -792,7 +798,7 @@
         ],
         "observations": {
           "Main": {
-            "minimum_rafter_soffit_mm": 12525.592639033024,
+            "minimum_rafter_soffit_mm": 12568.39914150238,
             "outer_roof_z_range_mm": [
               13791.9881,
               16192.48747616944
@@ -1263,7 +1269,7 @@
         "portal_contact_area": {
           "project": "IN_Ex2",
           "handoff_sha256": "393de1fa97b0fa8794c45a0d13a23dd6c5281a6f92e1f98c9547d1d0062d9a92",
-          "ifc_sha256": "f99cdafbc98986cdaafada03e469c2923f9d64e5bd520be2f65d919caae3ca88",
+          "ifc_sha256": "a5df4e9ad1cb3ca52ede3b0647998a38bb07feb95664755e65734be87f4091f1",
           "status": "pass",
           "counts": {
             "blocks": 2393,
@@ -1607,12 +1613,12 @@
       },
       "sha256": {
         "handoff.json": "393de1fa97b0fa8794c45a0d13a23dd6c5281a6f92e1f98c9547d1d0062d9a92",
-        "model.ifc": "f99cdafbc98986cdaafada03e469c2923f9d64e5bd520be2f65d919caae3ca88",
+        "model.ifc": "a5df4e9ad1cb3ca52ede3b0647998a38bb07feb95664755e65734be87f4091f1",
         "drawings.pdf": "d86d4d90b05197471dea987dd53105a2cf19e92e1e516e9a325247f22b2da55c",
-        "drawing_register.json": "37e4e162da0415e551a5e7085b73fd5fc0c7d2222059d159e8916619ec0a09c0"
+        "drawing_register.json": "8a4ef3345c62b08b3a7f268d708825ce1126cd0c66d906519dbc6b42ba87180d"
       },
       "archive": "deliveries/IN_Ex2.zip",
-      "archive_sha256": "a98a58afbacb6b4a2488d5bb2e4a31fd0f288d01654acbf8b83af44e42b941e5"
+      "archive_sha256": "cc3c2818affd37d805fa75037797a74587aac766503f21a9b767413d805793fe"
     },
     {
       "id": "IN_Ex3",
@@ -1638,6 +1644,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 484,
+      "plate_fitted_ends": 56,
       "sheets": 100,
       "members": 560,
       "parts": 2560,
@@ -1691,7 +1700,7 @@
         ],
         "observations": {
           "Main": {
-            "minimum_rafter_soffit_mm": 9552.233264405504,
+            "minimum_rafter_soffit_mm": 9613.806421463863,
             "outer_roof_z_range_mm": [
               10739.6708,
               11940.168318595104
@@ -2097,7 +2106,7 @@
         "portal_contact_area": {
           "project": "IN_Ex3",
           "handoff_sha256": "e58d3706af4d6810a5c8464485f42065022c9b78245362af19cbdd0ba3ed7c18",
-          "ifc_sha256": "f25bf44cb4fc9b5ac7953150dd685198eab2734b563d906f91b6b66812f597a2",
+          "ifc_sha256": "a7df2a259d4e88a5fb7bb80f39a023469ce4f92b795163fe55dcfeb25bd98ebe",
           "status": "pass",
           "counts": {
             "blocks": 312,
@@ -2226,12 +2235,12 @@
       },
       "sha256": {
         "handoff.json": "e58d3706af4d6810a5c8464485f42065022c9b78245362af19cbdd0ba3ed7c18",
-        "model.ifc": "f25bf44cb4fc9b5ac7953150dd685198eab2734b563d906f91b6b66812f597a2",
+        "model.ifc": "a7df2a259d4e88a5fb7bb80f39a023469ce4f92b795163fe55dcfeb25bd98ebe",
         "drawings.pdf": "4f7a275a4da2301f2a4acce8a4aabcc1de1f4ba2d0f9d41a9d7050d8543ee843",
-        "drawing_register.json": "9a672e4b45d8ad1daf9912e0f0c9abd037409ab8c30c413af1956b396d0b4b81"
+        "drawing_register.json": "b43ac17ddad68b65231a692f22d381e44e286d5abef9f19f7cd68ecbb858ae20"
       },
       "archive": "deliveries/IN_Ex3.zip",
-      "archive_sha256": "a80009231fac065b1b1a0d64fdd8c549a12e428635d1965991a569a1a2ece5b8"
+      "archive_sha256": "3b71d2507750ab01ad98003918fcd5bc274b186d1e1635446355ee5bcf08bf96"
     },
     {
       "id": "IN_Ex4",
@@ -2260,6 +2269,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 757,
+      "plate_fitted_ends": 66,
       "sheets": 193,
       "members": 962,
       "parts": 3956,
@@ -2320,7 +2332,7 @@
         ],
         "observations": {
           "Main": {
-            "minimum_rafter_soffit_mm": 9977.605475139755,
+            "minimum_rafter_soffit_mm": 10049.407285341706,
             "outer_roof_z_range_mm": [
               11345.1945,
               12845.692018595104
@@ -2726,7 +2738,7 @@
         "portal_contact_area": {
           "project": "IN_Ex4",
           "handoff_sha256": "16c8ef867729272e9d9cc5eb567460b5665cd3d656a5c48913a24e1122e51c54",
-          "ifc_sha256": "37afac5ba90e33040cdb5a26b6451d9ddd1a7cc6a9203414e92382673ba1cf10",
+          "ifc_sha256": "69421bb618bca5a9bf7841b79ddbeba9f9db359b481ea0f91a7371a930b9f947",
           "status": "pass",
           "counts": {
             "blocks": 544,
@@ -2954,12 +2966,12 @@
       },
       "sha256": {
         "handoff.json": "16c8ef867729272e9d9cc5eb567460b5665cd3d656a5c48913a24e1122e51c54",
-        "model.ifc": "37afac5ba90e33040cdb5a26b6451d9ddd1a7cc6a9203414e92382673ba1cf10",
+        "model.ifc": "69421bb618bca5a9bf7841b79ddbeba9f9db359b481ea0f91a7371a930b9f947",
         "drawings.pdf": "804f8d1007d1c3c8c258713aa6ab6ee8ce8c0eab8083e4bfec0572e26fba9039",
-        "drawing_register.json": "e84459699167aad17863d5d39042c3eb840f609d30501df41b71b7a5f430c004"
+        "drawing_register.json": "f1512e4bc760150e69d16732a5ec83fd4d40b34afbfe0759c44c63846444e5c3"
       },
       "archive": "deliveries/IN_Ex4.zip",
-      "archive_sha256": "43492a9f7dd556dc32e6ade8d7d8b48a6dd6e4292f270171573ca52a69e223e9"
+      "archive_sha256": "0b5d8dd1d89d238fb7ebfe99a820518578dff8f2560db91bc51d989d2dc652ee"
     },
     {
       "id": "IN_Ex5",
@@ -2994,6 +3006,9 @@
       ],
       "coordination": "fail",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 554,
+      "plate_fitted_ends": 54,
       "sheets": 142,
       "members": 658,
       "parts": 2720,
@@ -3060,7 +3075,7 @@
             "unit": "Main",
             "control": "minimum PV-to-sheet normal clearance (mm)",
             "required": 100,
-            "measured": 99.99995025583826,
+            "measured": 99.99995025583824,
             "pass": true
           },
           {
@@ -3109,7 +3124,7 @@
         ],
         "observations": {
           "Main": {
-            "minimum_rafter_soffit_mm": 9452.729545384505,
+            "minimum_rafter_soffit_mm": 9529.675293594772,
             "outer_roof_z_range_mm": [
               10850.2195,
               12350.717018595104
@@ -3515,7 +3530,7 @@
         "portal_contact_area": {
           "project": "IN_Ex5",
           "handoff_sha256": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad",
-          "ifc_sha256": "f7065b25d0e3293890687a9112f75e344939fa338fe36e87dedc79a08b147065",
+          "ifc_sha256": "2ad43224aec06cfe2eeae35f570c9e16439f73b736bf806ec7bec14b20fdfa2b",
           "status": "pass",
           "counts": {
             "blocks": 366,
@@ -3708,12 +3723,12 @@
       },
       "sha256": {
         "handoff.json": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad",
-        "model.ifc": "f7065b25d0e3293890687a9112f75e344939fa338fe36e87dedc79a08b147065",
+        "model.ifc": "2ad43224aec06cfe2eeae35f570c9e16439f73b736bf806ec7bec14b20fdfa2b",
         "drawings.pdf": "81eac5cff948787aab4907c5cc5123ccf879cbdc96f7b09a5080c4c0553eaa56",
-        "drawing_register.json": "64364ec0632fa0e9e69446f912a080b1a8ebf41d5962f05a206d791a00700c23"
+        "drawing_register.json": "573a01409bc927ee456726efba6e06fd8a8e15bb58c75e827e72e713ee38fe6b"
       },
       "archive": "deliveries/IN_Ex5.zip",
-      "archive_sha256": "f96376f516f1f1613af8055fcc2f4ed9fc42b6b179935b37eff61297b36cfe2c"
+      "archive_sha256": "f370185d72517e82c5146b0ba26e82bdd737c4577b694804ba41735678f89f81"
     },
     {
       "id": "IN_Ex6",
@@ -3738,6 +3753,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 88,
+      "plate_fitted_ends": 30,
       "sheets": 164,
       "members": 297,
       "parts": 2797,
@@ -4938,7 +4956,7 @@
         "eave_weld_faces": {
           "project": "IN_Ex6",
           "handoff_sha256": "59cf70df765eab3a50cf4172d13516eb65b27d3831f1f883a1bccdeadf1474d0",
-          "ifc_sha256": "94453ac37760441e2be6e81be6e74206856dc0d66d323efd83cb335ba88719c4",
+          "ifc_sha256": "b75607f425ca5d023a6375df38e6af36a80c4854419c3e5d7df0421b7501ad59",
           "status": "pass",
           "brackets": 8,
           "fillet_parent_faces": 176,
@@ -5061,12 +5079,12 @@
       },
       "sha256": {
         "handoff.json": "59cf70df765eab3a50cf4172d13516eb65b27d3831f1f883a1bccdeadf1474d0",
-        "model.ifc": "94453ac37760441e2be6e81be6e74206856dc0d66d323efd83cb335ba88719c4",
+        "model.ifc": "b75607f425ca5d023a6375df38e6af36a80c4854419c3e5d7df0421b7501ad59",
         "drawings.pdf": "e61c116c3c33f69158a517b0d4ed3332d56758f54f767417bcc5b9d602ddad57",
-        "drawing_register.json": "bf19acf0d158d4341f416b244a2ff0b8c038efc02e85aa50740f80fc956ca2e9"
+        "drawing_register.json": "4fb393fcda7c94eac14852d1811f1809bad25d20787f51ae46b8d1cf3df1b8ac"
       },
       "archive": "deliveries/IN_Ex6.zip",
-      "archive_sha256": "883e9f3a069d51470eefc60f5fcd70bb594c22e28bde4f5f234c754129ec6bfe"
+      "archive_sha256": "9b60d6192ae6eec8af96a6107530050eeddc4aad14116b4f0fa78827dfd664b8"
     },
     {
       "id": "IN_Ex7",
@@ -5092,6 +5110,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 689,
+      "plate_fitted_ends": 0,
       "sheets": 133,
       "members": 642,
       "parts": 4074,
@@ -6206,7 +6227,7 @@
         "eave_weld_faces": {
           "project": "IN_Ex7",
           "handoff_sha256": "180cad02d26148e578f54fd96004f363e34fce5313d48edd9e3fcbddd6dd64e1",
-          "ifc_sha256": "2a729b7af50e2adf4517d69b30037db028c33a270979ddee2b6e228f5e29490b",
+          "ifc_sha256": "410cf9283daec1a1b2a9af762b4c0b9fa03d4759bedc72d973124c8a838984d4",
           "status": "pass",
           "brackets": 18,
           "fillet_parent_faces": 416,
@@ -6432,12 +6453,12 @@
       },
       "sha256": {
         "handoff.json": "180cad02d26148e578f54fd96004f363e34fce5313d48edd9e3fcbddd6dd64e1",
-        "model.ifc": "2a729b7af50e2adf4517d69b30037db028c33a270979ddee2b6e228f5e29490b",
+        "model.ifc": "410cf9283daec1a1b2a9af762b4c0b9fa03d4759bedc72d973124c8a838984d4",
         "drawings.pdf": "9b980a092fab35bed810e87b0c7891dc48d011816b6f8fb874cdc1567f0e6f67",
-        "drawing_register.json": "2911e21493b30bd49c00ee099b5384897f0c6a0629ce42ba70c7d30c98113b70"
+        "drawing_register.json": "5cee6ae2f69a3ba7f773b4d1108944362418268c1c4b129246487fe26eb97132"
       },
       "archive": "deliveries/IN_Ex7.zip",
-      "archive_sha256": "7bae86ba6ec459b771292bf35a74b0b4834fa61ae861a5679005a9e6bfb6e781"
+      "archive_sha256": "e1e08ebb0ded47271562f3dcff8af01d8b09fdf96883d138fdb77e8b09159475"
     },
     {
       "id": "IN_Ex8",
@@ -6463,6 +6484,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 3876,
+      "plate_fitted_ends": 0,
       "sheets": 117,
       "members": 990,
       "parts": 2828,
@@ -7577,7 +7601,7 @@
         "eave_weld_faces": {
           "project": "IN_Ex8",
           "handoff_sha256": "f2e9d631fc80a697ef9b5c3397347471b9e04c138438b3528d7465a2e092bf7a",
-          "ifc_sha256": "b58603efdc3750ebc6ed8e774988a7b76ba2c6eaa2fd8d23740631b9d709ed83",
+          "ifc_sha256": "a2c6c0e07cbc82474cafe2d771a2613bf798cddd66fecfaf714fe694daaa756e",
           "status": "pass",
           "brackets": 14,
           "fillet_parent_faces": 320,
@@ -7761,12 +7785,12 @@
       },
       "sha256": {
         "handoff.json": "f2e9d631fc80a697ef9b5c3397347471b9e04c138438b3528d7465a2e092bf7a",
-        "model.ifc": "b58603efdc3750ebc6ed8e774988a7b76ba2c6eaa2fd8d23740631b9d709ed83",
+        "model.ifc": "a2c6c0e07cbc82474cafe2d771a2613bf798cddd66fecfaf714fe694daaa756e",
         "drawings.pdf": "87557ca4aedfed3c3ecda30edaecc89ad27b49d8458e79fc909a086d0388e6cb",
-        "drawing_register.json": "f7d016760abb333e2f93200092ba30ed118b31cb4b07647ee13763218003dab4"
+        "drawing_register.json": "ead0efac48b496d3e962cdec6ec7fcb5a2d3714cd352bb874fbc51857d9dab1c"
       },
       "archive": "deliveries/IN_Ex8.zip",
-      "archive_sha256": "18d86b87c2e91be5485a19ce390267db76adeb0c2eee44499ce5cb788856ec75"
+      "archive_sha256": "90bbd15ea482049f6526f104dbb6b931df60ce24f1c4d059977994fec8048f58"
     },
     {
       "id": "IN_Ex9",
@@ -7792,6 +7816,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 3977,
+      "plate_fitted_ends": 0,
       "sheets": 144,
       "members": 1348,
       "parts": 8861,
@@ -8954,7 +8981,7 @@
         "eave_weld_faces": {
           "project": "IN_Ex9",
           "handoff_sha256": "1bf25e63fc90ac3cf737a936e42616e239c8ec3914f1ab14af38e81367dec5f5",
-          "ifc_sha256": "d199cd8c5990b3806d06ee2e40a7ef8b0eabfeeb1088c1ce938b961f6fa936e8",
+          "ifc_sha256": "6667e4e99d73a0bef3b13ce1474d8c168f25a28e52236369c0eaedfd76688a8c",
           "status": "pass",
           "brackets": 18,
           "fillet_parent_faces": 416,
@@ -9180,12 +9207,12 @@
       },
       "sha256": {
         "handoff.json": "1bf25e63fc90ac3cf737a936e42616e239c8ec3914f1ab14af38e81367dec5f5",
-        "model.ifc": "d199cd8c5990b3806d06ee2e40a7ef8b0eabfeeb1088c1ce938b961f6fa936e8",
+        "model.ifc": "6667e4e99d73a0bef3b13ce1474d8c168f25a28e52236369c0eaedfd76688a8c",
         "drawings.pdf": "ac82a6ed0b380b2ec78f30074ae76a4b5239d890ba341eac8678def67ba22be5",
-        "drawing_register.json": "215ca46d1cb47c72d55141993d1c786d477806ac51a51b7d6a86299397d45c2e"
+        "drawing_register.json": "5eb6d4d9dc9bfe4646e1184d09a96db17a1f6558ac3b579943eecc47bb583980"
       },
       "archive": "deliveries/IN_Ex9.zip",
-      "archive_sha256": "cbfcb78ea0764556c89d343e4378a12b8a7a52f78b82ba87788b4b8fc4108be8"
+      "archive_sha256": "bd3831b0329a7df495af23886dc45143563eb32b64adb0c193023fbdb367b9e2"
     },
     {
       "id": "IN_Ex10",
@@ -9211,6 +9238,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 527,
+      "plate_fitted_ends": 0,
       "sheets": 318,
       "members": 520,
       "parts": 9915,
@@ -10324,7 +10354,7 @@
         "eave_weld_faces": {
           "project": "IN_Ex10",
           "handoff_sha256": "41c0cc6f30d63f6a7a3fc2a8f074e20d1a3a9ef4d8694caa9dc58e0ebac2ac51",
-          "ifc_sha256": "fc1d3b3ee298a00dc87f24bdfd701893554221da95de4c9f7cf4e1b5c925ca81",
+          "ifc_sha256": "23db7dd932e251adfdcb8b979e18a5a78f9f111f71b26bcab7c3d70b1b460c4a",
           "status": "pass",
           "brackets": 14,
           "fillet_parent_faces": 320,
@@ -10501,12 +10531,12 @@
       },
       "sha256": {
         "handoff.json": "41c0cc6f30d63f6a7a3fc2a8f074e20d1a3a9ef4d8694caa9dc58e0ebac2ac51",
-        "model.ifc": "fc1d3b3ee298a00dc87f24bdfd701893554221da95de4c9f7cf4e1b5c925ca81",
+        "model.ifc": "23db7dd932e251adfdcb8b979e18a5a78f9f111f71b26bcab7c3d70b1b460c4a",
         "drawings.pdf": "64825cc6c79aa71531a8372aca41b933531d9b738c38004e4e0ba3e4655ea8ac",
-        "drawing_register.json": "4d4c7ef177255c00c8d9dd89538b5b73229f88e77536c6836cfe4b4749a5127e"
+        "drawing_register.json": "da46428df7e32a393f33e8adb5bb03e3c3cdf1d95d4901ed35192194abddb1b6"
       },
       "archive": "deliveries/IN_Ex10.zip",
-      "archive_sha256": "f04d21eb4b9ffce784ba4541a9579f75a54b25562a2a7d3315203c3ed8f569ef"
+      "archive_sha256": "3bcdea7e73e281c1a1c70b4ad9049b986708153231bd2ab9ba2c9063e69fed76"
     },
     {
       "id": "IN_Ex11",
@@ -10531,6 +10561,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 1206,
+      "plate_fitted_ends": 120,
       "sheets": 531,
       "members": 582,
       "parts": 12960,
@@ -11128,12 +11161,12 @@
       },
       "sha256": {
         "handoff.json": "9f407dc813253445f7f30195e2e331c1eea8815ee1c08b628c06af5a504e88f4",
-        "model.ifc": "ebc9af96e44cbc3c802fc887e8eb9c2370a460fc1bacf580fd775d2e4f2a0c0c",
+        "model.ifc": "c6689d400b38f6a256992ce69068b8b64bd9493c77b7e3ae10de638c46e3e9ee",
         "drawings.pdf": "91b9d8304b1cdd15fb75b1a2d6622b045a0f97ee207e72e07fd285be87958648",
-        "drawing_register.json": "483e7152580be40c9d83c48a41132e625221a4009520305a595e15108853b115"
+        "drawing_register.json": "bf870fbcb72f8799238dc8189fddc4b850c6bde556e2fb6b571387548cc8a955"
       },
       "archive": "deliveries/IN_Ex11.zip",
-      "archive_sha256": "f5a8643225a8dd09babeb3f55c382cfdc07bd579535aa5059cc5c3ee0bcb2d4c"
+      "archive_sha256": "9d98da5df97311577a7679081d9195f4cde4b40a6a56f666dd80ce93d443e7b0"
     },
     {
       "id": "IN_Ex12",
@@ -11162,6 +11195,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 8183,
+      "plate_fitted_ends": 48,
       "sheets": 470,
       "members": 1343,
       "parts": 6020,
@@ -11987,12 +12023,12 @@
       },
       "sha256": {
         "handoff.json": "043a9a08b98aed81c6b217c48f896b8f73ba9123625d5547ae7f449b7643695b",
-        "model.ifc": "76f2d6ec790ca4877160886025011bae3d4900f90530a6342a12b27267e17f42",
+        "model.ifc": "03d00d4640c501a018d48dc41acfa9bec12a94badb3f450da3ac5280e4dcf9b3",
         "drawings.pdf": "57cd7ab7d41643e90f0ae12ff48fee1ba2afdf921430ef2e7d2bd210de248af0",
-        "drawing_register.json": "7135ec33d51b66763af94dce6db0d5f08b3baf63065d68c18ef60336e121f12a"
+        "drawing_register.json": "63302f4afb6bdaa665375d2d8cc163bcbbb8223ffeb8b6c221c239b77581d520"
       },
       "archive": "deliveries/IN_Ex12.zip",
-      "archive_sha256": "bd8e6e100193987def80f70d6c1ee4a12e404a05e00ec04914836fadc8f7d95a"
+      "archive_sha256": "9064b436c329f10ec65c18bbfdf442692a55bacf58f5a77913fc82306024e909"
     },
     {
       "id": "IN_Ex13",
@@ -12015,6 +12051,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 1336,
+      "plate_fitted_ends": 240,
       "sheets": 339,
       "members": 715,
       "parts": 12704,
@@ -12339,12 +12378,12 @@
       },
       "sha256": {
         "handoff.json": "7de8c2f5b5f42236fe41ea17783c4be2c237680a12c0bd53643e5805ca1cc661",
-        "model.ifc": "687b5ca1b2950867efbb121639c282ff19c2414d3df0ec38149df95abf547ee6",
+        "model.ifc": "0c6fd5d1585c3d7259cbe9056eae6a9f22f7a34134fb11ca0bc696cb011e6183",
         "drawings.pdf": "d3d4b5d0434ead59ced9b102da8a5094b2be8fbfc8db067e2459154dff31fc95",
-        "drawing_register.json": "c27e536dbf40ccfe0a7529870a59d26b5bc0dfcee9934086ff3953c98e5bfb08"
+        "drawing_register.json": "387e8802cee9f7c98f166b5d581397f5d19bd4030e9e4c15efd2b2bf7eb342ff"
       },
       "archive": "deliveries/IN_Ex13.zip",
-      "archive_sha256": "de8ba8e0a299f4761735574a399efd1c09cd2b5e9943036b5303c8af00a08e44"
+      "archive_sha256": "513a9498395bb2b0e1637cb62ed5e4726129843dea7ae16540903ee04d6cef4c"
     },
     {
       "id": "IN_Ex14",
@@ -12367,6 +12406,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 2782,
+      "plate_fitted_ends": 420,
       "sheets": 634,
       "members": 1368,
       "parts": 39740,
@@ -12691,12 +12733,12 @@
       },
       "sha256": {
         "handoff.json": "4aa1a4033cdb29ca0b2c0818adb7891fbff4e9f71ede189bfa77917cc999dd21",
-        "model.ifc": "47dd7c92291018cd821d92b041c3a6680dbe6280598d9791b3966fc30ea716cf",
+        "model.ifc": "0b20dc7cede1178df8dd14bff1cef1b0f073efef0750aab8c9feda26fe180a0a",
         "drawings.pdf": "076e1eb8b631f5a06b52dcaee12b8a5a19c17ace3e80fe3871be32b292124c2a",
-        "drawing_register.json": "15dc10983613b8f23917b4b32e706b17e7c5205a4596d19770dcbe6dd5dddc3b"
+        "drawing_register.json": "4404ad08a76eaea17d2f79a95a8650513a06e9f8bfac635683c167f8c6bf2be6"
       },
       "archive": "deliveries/IN_Ex14.zip",
-      "archive_sha256": "ce40f4afefa0468f44cf13ab9431de51fcdd996b0a04ed8c8f1bb6236be1ab99"
+      "archive_sha256": "a44ed3d20baddeb704343b2b16a0231daa8b454b5c83684f09d787465259d417"
     },
     {
       "id": "IN_Ex15",
@@ -12722,6 +12764,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 3108,
+      "plate_fitted_ends": 434,
       "sheets": 778,
       "members": 2950,
       "parts": 90884,
@@ -13124,12 +13169,12 @@
       },
       "sha256": {
         "handoff.json": "144923eef3d87fb9604907a93a6af0ee8f726248f5e57d52ae6e6c3dbd5a5d01",
-        "model.ifc": "a59cfebf0e0b1ce4db1e529ce6c6150a11a777af89caa185d8adff36615bd86a",
+        "model.ifc": "2fe41c33a4aaa735f9fb9ce53234808ab8d6048b3c496078b680706366a1b87f",
         "drawings.pdf": "065a09dfeb86325a5c69e8c34ecd938e7312d3ca9fa53f654796aef5c231094a",
-        "drawing_register.json": "3a2c1b8988da37f38c4871c57167889d89383d1d74afa7e0958789a385f6f0a7"
+        "drawing_register.json": "bb3fa6db6cf1d6d418ed5d04e857d9da816fbe542b0f88917fffee7b4cf0accf"
       },
       "archive": "deliveries/IN_Ex15.zip",
-      "archive_sha256": "3540b356c9d2f9c61e3b2542d856925d38edfe21a3b361629de316ecc216b357"
+      "archive_sha256": "5059bb5e3af0deae5fac3198aa03b5e829e32027d3cb88be285dc6fb3802a463"
     },
     {
       "id": "IN_Ex16",
@@ -13153,6 +13198,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 22856,
+      "plate_fitted_ends": 304,
       "sheets": 433,
       "members": 4617,
       "parts": 13457,
@@ -13594,12 +13642,12 @@
       },
       "sha256": {
         "handoff.json": "263c01c03410a896818baae93a55a759240c1735986d0cc98634ae7f37e10067",
-        "model.ifc": "f85538509c2764f4fc88bbaddf7e037edf45cfe500987cbdaddc2e72642a88ed",
+        "model.ifc": "86b4ba29317d9d03a0cb20dda685069a02695dd3f13b469f5a317a69379bfba0",
         "drawings.pdf": "5dcdae95cbefebde790c7223bd2396faa9412e1f3a7a0b572bc37e88cbb56f0f",
-        "drawing_register.json": "06cf14fbeee760e0d6861d7998ecf9b5d77a479af0ffe93a04b35313a8b8a06d"
+        "drawing_register.json": "a92d05bbf152df403a28c5f6a53b97de23dc6a78e7d5abec5856d272cf7d2dbe"
       },
       "archive": "deliveries/IN_Ex16.zip",
-      "archive_sha256": "e009dec970bcc1e69831bf240d2a8af9f7f6130deea00e35b891446a3974be3d"
+      "archive_sha256": "eca98115ec44067de4ce75409658ca015bcfaae2cca6424f50979c1a9ed4b10f"
     },
     {
       "id": "IN_Ex17",
@@ -13622,6 +13670,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 2296,
+      "plate_fitted_ends": 492,
       "sheets": 694,
       "members": 1870,
       "parts": 48429,
@@ -13955,12 +14006,12 @@
       },
       "sha256": {
         "handoff.json": "5c0bba87ec28736702ebc7b1e0cf7a9cd5a86c5d023a625f46cbb5dcdd918967",
-        "model.ifc": "490a4ff5035c0af5542dfec68ae95d0da09fbd2ffa66d45b08c5bb0debc6c196",
+        "model.ifc": "3144c27ed8499149f2362bb8a0715f104be4f091050f4944d42cce2db2b8c70c",
         "drawings.pdf": "e663f74df88179e000705f707969c4ac20cb3436f3aaae24d957cc1662658806",
-        "drawing_register.json": "fb2b7399c4786a28dc8ce246ee66ad07bd2f58646c40d66aad95f7a783822cbb"
+        "drawing_register.json": "99f64ed462c0e3332b831c468417aa6e8a4ad46c7e268a055f97155f13062981"
       },
       "archive": "deliveries/IN_Ex17.zip",
-      "archive_sha256": "e9ec4696cc949c2d6e15ba45e1e32caa191b9732b2c7cf9cbb5afe1b4ba6b4aa"
+      "archive_sha256": "1b388fbb4b3ce892b9732ac9d5d73e65d53d08e814e6272eccbde15459fae704"
     },
     {
       "id": "IN_Ex18",
@@ -13984,6 +14035,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 28964,
+      "plate_fitted_ends": 372,
       "sheets": 465,
       "members": 5291,
       "parts": 14874,
@@ -14407,12 +14461,12 @@
       },
       "sha256": {
         "handoff.json": "eff462029de7e37248e09e75def868fad236aa9aca70f3b24235ff679985d528",
-        "model.ifc": "7e2bde0e9e74fc0663df287ba177a382a559470d6a731d7f8b07f1ced559abeb",
+        "model.ifc": "7b26adaa04daf1458ac401074db9befd31004ab56e9cce3e37d20f0bbf0c0cad",
         "drawings.pdf": "0c8b0f92242628b1deac1fd184c668ea1e8f848a14db05fe1ff143cb80c34203",
-        "drawing_register.json": "2896984375a729eb3a61444eeb4a964b9800a32fe5805e5625d2c67f86d99470"
+        "drawing_register.json": "1c50ffc603acd64ab76dfbed660a7603009d8171128cefc5a27a33e09b1e3f73"
       },
       "archive": "deliveries/IN_Ex18.zip",
-      "archive_sha256": "9d1cecaa8c381d50f3b0696a45498a856a5022251fe2d9f742788a4c51c99e31"
+      "archive_sha256": "76a34914e71b6bba12d01c314607b75a3df3187e77a407a969acf1d5e484d587"
     },
     {
       "id": "IN_Ex19",
@@ -14440,6 +14494,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 3548,
+      "plate_fitted_ends": 96,
       "sheets": 1382,
       "members": 3864,
       "parts": 144898,
@@ -15088,12 +15145,12 @@
       },
       "sha256": {
         "handoff.json": "0d069e274ca59b7c3b3145eed7da3b454771ec6304ce1b225c33e52dc4f2e68a",
-        "model.ifc": "f9a098c7a5338a040245d0d8b607db9d1041ca6d41b6c773ab83fcc71a7401c0",
+        "model.ifc": "7b4f4b91ca31a0769b8a2fb8966d8cc9aa36e46f6fe3f0edfeaa548781d15f91",
         "drawings.pdf": "a2a398c2b30bc853937051b4095771c476c74beee63797d87a90ec43d24e90f5",
-        "drawing_register.json": "7b9d73e47b5e835da6b2baa32bf6845e544d0f2a0b8dc0545b7259a47ddccffa"
+        "drawing_register.json": "b369eef18e5af3cba59e0d5dab7cf41b3100799bc0d46e27a738d5230b3a2ed7"
       },
       "archive": "deliveries/IN_Ex19.zip",
-      "archive_sha256": "f630bb5278cb5c46131769356daa1d3b0813780c38efff44d1e8019a09524a49"
+      "archive_sha256": "14af84a6627e33bdb7e32f5bdf1fffdb407227a143eb9b43190dc35d9c55af51"
     },
     {
       "id": "IN_Ex20",
@@ -15116,6 +15173,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 5174,
+      "plate_fitted_ends": 192,
       "sheets": 472,
       "members": 1332,
       "parts": 94336,
@@ -15449,12 +15509,12 @@
       },
       "sha256": {
         "handoff.json": "4fcbc152a25c0a4621d7f230a4fd1ea74d56fbd21d1e1c4e847ff5c577160295",
-        "model.ifc": "06c1aadedd28ce9fce792a10dcac5e7650f00618d0b0ef3b5873f5b12446b6cc",
+        "model.ifc": "07c3ff57cf3f88994d353c5ce44abb618cf6dabb28333731b0d930855b7cfa65",
         "drawings.pdf": "5e5d262a6b88017ba89699acc9c78d8d11833f9ab8c535ff11b75c8824ed60df",
-        "drawing_register.json": "569f1a21ad964d00705cdcfaa8343bd8432bdb892bfcbcc8d4870abd91a5d67a"
+        "drawing_register.json": "ef0dac49a1a150e7821aa0a85feed610ac3faa3593b2508e540f8bf98699368a"
       },
       "archive": "deliveries/IN_Ex20.zip",
-      "archive_sha256": "ce9c0ab87590cc0cde27e086a4e832ec6e33098a33cf3f425f5bab0e967e094c"
+      "archive_sha256": "0d34f57905236d9d5046f323d365af701f09b55406a4dca5fb1bea2661293d6d"
     },
     {
       "id": "IN_Ex21",
@@ -15480,6 +15540,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 1469,
+      "plate_fitted_ends": 0,
       "sheets": 124,
       "members": 593,
       "parts": 2066,
@@ -16596,7 +16659,7 @@
         "eave_weld_faces": {
           "project": "IN_Ex21",
           "handoff_sha256": "c1c765c3729c76b023e3f7b6f4f910d48f43b323b6019ab8d38864da70cc4a70",
-          "ifc_sha256": "bef5a242fe90164b70d71dd7fcce4c2bbf261f315dc577928b4c1308d67ee4e8",
+          "ifc_sha256": "b440d4f6a5da14a1165e005fa3f2b9b7e3c05b4347ee220e6e6ee204fec177ba",
           "status": "pass",
           "brackets": 14,
           "fillet_parent_faces": 320,
@@ -16800,12 +16863,12 @@
       },
       "sha256": {
         "handoff.json": "c1c765c3729c76b023e3f7b6f4f910d48f43b323b6019ab8d38864da70cc4a70",
-        "model.ifc": "bef5a242fe90164b70d71dd7fcce4c2bbf261f315dc577928b4c1308d67ee4e8",
+        "model.ifc": "b440d4f6a5da14a1165e005fa3f2b9b7e3c05b4347ee220e6e6ee204fec177ba",
         "drawings.pdf": "d86985a760f6d3864db7f4eccb0ca335d24cb4541265c06d4851d566ed5c0387",
-        "drawing_register.json": "793ddb1248c830b32b4d53bce04bb53af4c06085a7c52c20fe057041bafd35e8"
+        "drawing_register.json": "f2789fc9e676a99716963d3c5a22f750b4aa36e11473f4f1a805dec2df83ba91"
       },
       "archive": "deliveries/IN_Ex21.zip",
-      "archive_sha256": "48077481e57e10ddf2eed11fc2af7a7fa81c9d1fee32ab835cc5e488526aaaa1"
+      "archive_sha256": "8c919f08bdaa8a5d3caf986f9c66e1c7267f7c837b7de2f50e11f1c234c14d8f"
     },
     {
       "id": "IN_CFS_Ex1",
@@ -16832,6 +16895,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 1127,
+      "plate_fitted_ends": 0,
       "sheets": 100,
       "members": 556,
       "parts": 6944,
@@ -17033,12 +17099,12 @@
       },
       "sha256": {
         "handoff.json": "357a284684ff0933e21bbfd52d1b9b074013cf150327eb52a6a0b1043e43895f",
-        "model.ifc": "6be6f477d7d2d880b210418d6a400f782645a44cf86fdfb75226a5081482acad",
+        "model.ifc": "06b6fb9ff47978e615806f92a3dbf372b52400c623803fb63aece41845afd9dc",
         "drawings.pdf": "82f4629737cb7dfc3aec9338d4944c14d1489c2e77ff989706bd2e1bf2d07d57",
-        "drawing_register.json": "87720023b6eacab896bdb7a1762ef62f662beeae47d6d74754c4ef852e03d063"
+        "drawing_register.json": "376e4f4a9ae6cb62a02055af8a7bae1e64c31c86ecd4eb09366ba5b720412812"
       },
       "archive": "deliveries/IN_CFS_Ex1.zip",
-      "archive_sha256": "11f7de64aa12d555ec7d61ec6a2a42f7f3fe87dec46c809ecde647e4f7f08ace"
+      "archive_sha256": "873f50779a30e7e49a04c2883c96c16b8f6f636ea0a8ae657d7468c9ea8372d3"
     },
     {
       "id": "IN_CFS_Ex2",
@@ -17067,6 +17133,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 2976,
+      "plate_fitted_ends": 0,
       "sheets": 229,
       "members": 1924,
       "parts": 17673,
@@ -17652,12 +17721,12 @@
       },
       "sha256": {
         "handoff.json": "69a1dde85134f43465a7b9a9b5b0004196460b9fcdadcb1ba1902c542df76af8",
-        "model.ifc": "844473fc6cb0a326cbb1e5b30ea11615d4eb5a16f191c9f6cc5f340d0bdb6414",
+        "model.ifc": "2a2a1761aa359d970163322b43ff42ec4b13f9ac30e143f99793a5034cf3c35a",
         "drawings.pdf": "fd08698e7a319f1d5932ef19fb4b795a750adfc2b0a6cc6d134e3aa392992060",
-        "drawing_register.json": "133b65bb2102ef29fdaf2b60a1a418bff16fec3ff295dc72d35311c19059adf7"
+        "drawing_register.json": "37281cde6e74c449dce6b43bc6ba6e8217e396fa28c8795924a186df578f9318"
       },
       "archive": "deliveries/IN_CFS_Ex2.zip",
-      "archive_sha256": "42bb38cc8f3287967f1a5b6701a534d5ab50b7551b6cc4953bf77b35ea2ded73"
+      "archive_sha256": "f6997d9fc0b127273e64f753c1b1a7af578ab548d300ea66fa4d942494a3605a"
     },
     {
       "id": "IN_CFS_Ex3",
@@ -17687,6 +17756,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 1582,
+      "plate_fitted_ends": 0,
       "sheets": 151,
       "members": 813,
       "parts": 16489,
@@ -17945,12 +18017,12 @@
       },
       "sha256": {
         "handoff.json": "35ef6390ac08ef995f132f2085d2893b9747c58849af3960a2f94197a3f77611",
-        "model.ifc": "fad804e6d4afdb64049361606443ec69a5878d381f1ca971759ab85ab0264e3f",
+        "model.ifc": "6b33222bf859e0ca6741a2ccbc90fec8fbdcdefd7326a9bbf353f2971bf1dcfa",
         "drawings.pdf": "d5c4484392921c10cf84b204da22ae5939de7e36b74a60a617477d39a2ec3179",
-        "drawing_register.json": "b36589d0416f16eafe6d7b85af4e46fabfe5bdda0dea94280eb6536281078deb"
+        "drawing_register.json": "bb5157c9c2859d7add5b49179c669af126f24938054d9d0b3fa7605359ddf949"
       },
       "archive": "deliveries/IN_CFS_Ex3.zip",
-      "archive_sha256": "c55034afc22d4a20f6ea7a0acd625b1ec864c3dc9b010a77a26aa959bc9f7a5d"
+      "archive_sha256": "74ccbc17be8b5be26302f44c2c2496fddec585c0d485d52c3a6bd511c5e6c2f0"
     },
     {
       "id": "IN_CFS_Ex4",
@@ -17979,6 +18051,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 3120,
+      "plate_fitted_ends": 0,
       "sheets": 212,
       "members": 1062,
       "parts": 15660,
@@ -18280,12 +18355,12 @@
       },
       "sha256": {
         "handoff.json": "16325fdfd1a1351ce613a13544015333a832a147825bb65e429434e75b745f5c",
-        "model.ifc": "3df2b66bbc6127f03f9275cd5cf25d084b1bc6fb9c8bfe8d0b162b360117f989",
+        "model.ifc": "4383cfa083d97c723b96db1941cfbaaf69823e722473985864a425f6ff8094fe",
         "drawings.pdf": "ca45c4d2676e5d01e52024a442eea43da9135b537c14caa1c97a18df21cdd77b",
-        "drawing_register.json": "a80bcd66f8f91d34cbfa16a0ba69998ab2a6b68a8008bb30be92b80eebb9de5f"
+        "drawing_register.json": "d38c082a08c5397f2bfc178b2b4cd5f0e5bc422320b99b23c52e91784699ba02"
       },
       "archive": "deliveries/IN_CFS_Ex4.zip",
-      "archive_sha256": "42438418fac505e69d33b942d3fc0bac3e6b42b4b692ae2fabe46a35a836f749"
+      "archive_sha256": "fce2e917b2da5b8fa3f838e2a860dd234a59b98e89da77c1b9eb752329b82052"
     },
     {
       "id": "IN_CFS_Ex5",
@@ -18312,6 +18387,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 15962,
+      "plate_fitted_ends": 0,
       "sheets": 207,
       "members": 3036,
       "parts": 15294,
@@ -18528,12 +18606,12 @@
       },
       "sha256": {
         "handoff.json": "643008ad33a1d7a52c23387cb7043d80d8b9aa0de9fa92978877f40ea05f9baa",
-        "model.ifc": "cb66285a3dde602b70f6ca7c0ede0649f61706d6d952c3414981a294da3e0e1a",
+        "model.ifc": "eb7b50c82703a1873873ef2d69f16b6d85ffd01843f44f20b7349eb26ae719db",
         "drawings.pdf": "6a0a5e8f12784149f31ebee946af35c7dbd318832b0d169e66fa22594f05b143",
-        "drawing_register.json": "4a23c6e4318decd35418e392bddae4ec86bed1af24b1e1c92af181f0b105aed5"
+        "drawing_register.json": "4604a048128d814273102102c97318271f12c0e14715644d6798a3e9efeb97e1"
       },
       "archive": "deliveries/IN_CFS_Ex5.zip",
-      "archive_sha256": "85bcac541f8c43fb7156a46584f05a13b68206bc23b97ce440f1c7a797cdc38f"
+      "archive_sha256": "2c812246ae69daf06747c33901af4df14a7ca8970fdbfb298bfb4e1255710f7f"
     },
     {
       "id": "IN_CFS_Ex6",
@@ -18560,6 +18638,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 6262,
+      "plate_fitted_ends": 0,
       "sheets": 129,
       "members": 2652,
       "parts": 15276,
@@ -18761,12 +18842,12 @@
       },
       "sha256": {
         "handoff.json": "92d71a4d9c41fb69c79fabd4833314e4c8a22dc32be7fdb19293628b6ff449b9",
-        "model.ifc": "4eb175cf59a5b3a3115050a776d81c34a640171c956ab51959efb3c16baf5348",
+        "model.ifc": "973d3b1bf39d5b822fe437ea1ca69c593affd8b23a65f0bc1b64d7cdc7fc85a6",
         "drawings.pdf": "2b479109803506cd12fdf2d7de72baa32357408f454b2e21ea97652a780bdb0c",
-        "drawing_register.json": "af1a09e61934e64e402b91879de008a52860d0f7f244b6c17461910a76a5ce25"
+        "drawing_register.json": "43b2c0ffaf2a165f9d5adb42604e74c36b95a0399bfdbef5aaecb214f07d416e"
       },
       "archive": "deliveries/IN_CFS_Ex6.zip",
-      "archive_sha256": "059318f821c7f910072d769efd56251a8ce0583f917ae366f8bc2a1775d3b576"
+      "archive_sha256": "093c7d4a6c2739b4470b49c7cba57e8f510afd1e0d05928e37c098ef035bfdbf"
     },
     {
       "id": "IN_CFS_Ex7",
@@ -18793,6 +18874,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 2820,
+      "plate_fitted_ends": 0,
       "sheets": 78,
       "members": 748,
       "parts": 7332,
@@ -18970,12 +19054,12 @@
       },
       "sha256": {
         "handoff.json": "a0a641235de6381c66ef8d389627d5f90880bb63a46d95af3d38eb099334b188",
-        "model.ifc": "45b94ca3bd25645eeb702fc228345d9e32a10ee8b509c7483275ee827508057e",
+        "model.ifc": "e8ca1afa65b69fc87a52568a84fcc2bb7335bdaf3b36f3b654082d9cbc67d59f",
         "drawings.pdf": "59beebef48e17623c14403e24e1694720b67517a56ec3f076a03c58c722a51b2",
-        "drawing_register.json": "735c731f0bd726e4ee7fb2eafe16f8579e62cc42a5e7cca076464e6e47aaed7c"
+        "drawing_register.json": "6f1cca14a282a7bed3f782436f9ed2c711a7a18523ff7382b77ad89aff334e0b"
       },
       "archive": "deliveries/IN_CFS_Ex7.zip",
-      "archive_sha256": "caca1bb88c76b2c499c8a67759ac5792146f3553b908b7dabf16e8b535cbb4a2"
+      "archive_sha256": "b829886b1cf9dddbe30d9e88f3751a2972c00d678892b2dab78e76fe82588a73"
     },
     {
       "id": "IN_CFS_Ex8",
@@ -19004,6 +19088,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 11649,
+      "plate_fitted_ends": 0,
       "sheets": 292,
       "members": 4719,
       "parts": 28880,
@@ -19349,12 +19436,12 @@
       },
       "sha256": {
         "handoff.json": "8e2c8c3059d86cd2728d26dd6b7492020bfb9db7233305f3e8bf5b8d80fe0fc9",
-        "model.ifc": "444c97052511fd3397fcd349a8e17dbd9d8a6e374202b8d9ef127bc1a0c366b9",
+        "model.ifc": "5cf996577e3666ce9baf6c0a3ebcc689e5b5daffe953ecaf7a7670bfeaabb66d",
         "drawings.pdf": "583a3f762f15ff7d033af15296d7f03d993b0616101f830b03cd9b71d05ee07d",
-        "drawing_register.json": "ae1bc15d38cebc23d4ccb1f6ad6ce7e91fdde24cb596354f93ad70778292a010"
+        "drawing_register.json": "927184bb05a68b312af9984b77827667246ca6d2468f7bb1acb0ed14247586fb"
       },
       "archive": "deliveries/IN_CFS_Ex8.zip",
-      "archive_sha256": "6838917acd776dc2985e875b9a1bfc677684cd5a5d5bf9253f9adb2629c3422e"
+      "archive_sha256": "da47e2934be920bba7e32e5f7d7af5af8e2ca8090f625367fdbdeebadc57e647"
     },
     {
       "id": "IN_CFS_Ex9",
@@ -19383,6 +19470,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 12151,
+      "plate_fitted_ends": 0,
       "sheets": 267,
       "members": 5411,
       "parts": 26314,
@@ -19697,12 +19787,12 @@
       },
       "sha256": {
         "handoff.json": "fd5fd43b7d754a1134604aa5e87b41b43bee2dcf1338827b4e18c9ddc4b82c05",
-        "model.ifc": "9cffc581eda4389db56db0f68fb02805ec11ac534030ae123f03ef6075b35061",
+        "model.ifc": "9b15b3de80205ee945cf5f7b46374375092759c5decf95545100a305a8db2f2e",
         "drawings.pdf": "09bdbcf37da0544b2e90e91806c971c41481ac1e4d2ae4b232cebf4a62b052f1",
-        "drawing_register.json": "b3eb59052aa195a7a2851b964b69e24104299e29bc77763289ec7d76ee01e180"
+        "drawing_register.json": "3c9d31a858896b94ab089ca7521598f10d0cfccdfe507bbe87446833a5d65cf2"
       },
       "archive": "deliveries/IN_CFS_Ex9.zip",
-      "archive_sha256": "0b044502cf9f9e083afa2ae7284277f4cbb0d0c8b8f977ff721a1fce9667092a"
+      "archive_sha256": "2515c69b7a319b6c33457f3f2cc009d176aa6c6308bf044f1d29ecedcfd838ab"
     },
     {
       "id": "IN_CFS_Ex10",
@@ -19729,6 +19819,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 6406,
+      "plate_fitted_ends": 0,
       "sheets": 101,
       "members": 2061,
       "parts": 15492,
@@ -19906,12 +19999,12 @@
       },
       "sha256": {
         "handoff.json": "b4cb606ba80e4d0828861cec67e36ce3b8cecb9b79297f287f57fad39c417e8e",
-        "model.ifc": "71d285fca12bdaf3046949323640fb32dd98e793d07c44dc11135a8a23ac4e05",
+        "model.ifc": "9a9bad40ba3265e5f6781632e52016bff5ce6ebe33b7b7e7b16291327842b69f",
         "drawings.pdf": "969acb3bfaa95fe27b5b508b05490276186a9e17c148fa2d0cd4704ebc2af2b9",
-        "drawing_register.json": "87d88b20db4a2480d140afed8598eaffdf870e8641baff6f3f44cf1105c6d0bf"
+        "drawing_register.json": "7a312937847cdd4f05411feefdbc6b614b75437ed4e7a3136979d701824ac7a3"
       },
       "archive": "deliveries/IN_CFS_Ex10.zip",
-      "archive_sha256": "408b683fc8da79ef04f922a0996f28e0271c2d980ef39710fdd8d4dcfce49d01"
+      "archive_sha256": "11fbc05578ad846da781eea4f5c5283d68a8a4fa0d502f17117c7a77e917ed73"
     },
     {
       "id": "IN_CFS_Ex11",
@@ -19940,6 +20033,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 15218,
+      "plate_fitted_ends": 0,
       "sheets": 300,
       "members": 7458,
       "parts": 33466,
@@ -20264,12 +20360,12 @@
       },
       "sha256": {
         "handoff.json": "96d46fca06117a84fa8ae28f9c628d80f57bfdce7714b9573799ff56a2005551",
-        "model.ifc": "a74e1d843c13dfbd486f46da6b4f7754b516eed9c062d6883057a5fb9ccc4695",
+        "model.ifc": "742a40289044e60571744038dd34988ad1b3b49aa950a4da33e9b73592529ac8",
         "drawings.pdf": "2e976b66d7a1be72f3ce424ada36906c10a52d1bd02d3fe712aa09dc13eeb0a0",
-        "drawing_register.json": "9f7c27b2d9aa1108b2a5afe33d8d816cd1ad7857c5becb28b844c3f472e3e23e"
+        "drawing_register.json": "6c328bf3110143e056afd132a32fd1d075892434b8771987480876fe068bb5ce"
       },
       "archive": "deliveries/IN_CFS_Ex11.zip",
-      "archive_sha256": "374fa81391602f25955770d5881df0c3799bed2e06e4e198a75ce1215d3f68c9"
+      "archive_sha256": "469c216c091ef520299c7203ddd7dd91570d9d05a6c13f6146f34d72e8ca1bbf"
     },
     {
       "id": "IN_CFS_Ex12",
@@ -20296,6 +20392,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 9412,
+      "plate_fitted_ends": 0,
       "sheets": 142,
       "members": 3465,
       "parts": 20668,
@@ -20473,12 +20572,12 @@
       },
       "sha256": {
         "handoff.json": "7d8157ca4451faf70b7e10272ac1baa3545adc349d9519c3bd6082900c507650",
-        "model.ifc": "06d260b013e0d0c53ece5447404fb7fd020c217547aadf5782766014d49f1740",
+        "model.ifc": "af2f652ac7751c7cf5b280e943ea3cae35e2f6db8ec1b6136b220c835484eae7",
         "drawings.pdf": "c4107861f944b6fb82420b4163100f9e79df9c601591fdf5f450ea158ab2538c",
-        "drawing_register.json": "72376b6f9d37704ec3c2016b83e57b4cfc6c48516b7cb78e0e28cafdc658c2f3"
+        "drawing_register.json": "e6ebc540c8252543d5f9eb13eab568cbb3a92dd4ad846bb4a68a960404663447"
       },
       "archive": "deliveries/IN_CFS_Ex12.zip",
-      "archive_sha256": "e5cc37a8812bfd15f649d3594d184ef0b68212312106bf2e1e30c291a84b7398"
+      "archive_sha256": "64d0646f0313a5f35b00b10b85d4f7627b99ebda15a3cba15cabf1a631f7e610"
     },
     {
       "id": "IN_CFS_Ex13",
@@ -20505,6 +20604,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 67517,
+      "plate_fitted_ends": 0,
       "sheets": 290,
       "members": 14138,
       "parts": 48808,
@@ -20703,12 +20805,12 @@
       },
       "sha256": {
         "handoff.json": "4127ef28da081978e896d2213e5525f1fad84a25db03daaf6e2fa811a896833e",
-        "model.ifc": "7add332d2d1484fd4690c193922c4b032027b98d8b4db476f8622fd2bfdd2bd9",
+        "model.ifc": "6419d4bf71c73da86b8de4e2e9e60158796f20b1d63e1e998fdef5f3879e69ae",
         "drawings.pdf": "167b8c068c2a2cf8ee5b4cf0bb742f5e3804d6b206c4ab447013d265641da716",
-        "drawing_register.json": "76ee163815699ba8bf9565bb06fcea3f68f3892fd084c7e2c1380b32cf203e76"
+        "drawing_register.json": "0c106c13f980c5af7bb1c26822eda218e694e0c1087d248941f3352df016f6d5"
       },
       "archive": "deliveries/IN_CFS_Ex13.zip",
-      "archive_sha256": "521c96c2c6ccd40ce359c836988fc34057ec5c97e80883e776246cf1319d1211"
+      "archive_sha256": "c672f9e42de20403f4dcb2885f061438e00c5df49492faa1bcabc43eef643ce7"
     },
     {
       "id": "IN_CFS_Ex14",
@@ -20735,6 +20837,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 40823,
+      "plate_fitted_ends": 0,
       "sheets": 309,
       "members": 9223,
       "parts": 208080,
@@ -21005,12 +21110,12 @@
       },
       "sha256": {
         "handoff.json": "c77716d6c7b5925b6180e215d2218445732ac871cf5c0b8ac2236bde1991aa84",
-        "model.ifc": "531cc91def229c04f7875f7cbb9fbb2b77e337d8001bc5a8ea02cfd1fc39dad8",
+        "model.ifc": "18d797bd5a14ca1493474ee083fc22a955c40756852b9e5690595de8a931e2dd",
         "drawings.pdf": "208d18640b6f875d1aed41ae32c8ebe06444bce1a9ad67f033cb21d035ab9a83",
-        "drawing_register.json": "422efe0e5c02e7aa2ac9446ee6e0ea60f6d48686c66f71ac05e0154e72912e6a"
+        "drawing_register.json": "821099fee1530c3ef1d0ba453f00d9c05f2827a65799c22c1b4cfcfe5934f136"
       },
       "archive": "deliveries/IN_CFS_Ex14.zip",
-      "archive_sha256": "37e6cc7b8b6c714476d6fbf4b20fee6096d2e90c9dfea70fd995fd3df4cf7354"
+      "archive_sha256": "4f0489d1e76d1a3e6de48fdaa4227e416598c0980b137303e86dfa1c386cb637"
     },
     {
       "id": "IN_CFS_Ex15",
@@ -21037,6 +21142,9 @@
       ],
       "coordination": "review",
       "artifact": "pass",
+      "member_coordination": "hold",
+      "member_pairs": 29784,
+      "plate_fitted_ends": 0,
       "sheets": 336,
       "members": 11097,
       "parts": 64586,
@@ -21238,12 +21346,12 @@
       },
       "sha256": {
         "handoff.json": "52e933049c13fc9a008002d6a26dd9471084dfac83fc1a702d1025f33314927a",
-        "model.ifc": "5bee8ad93ce1809528ed82fdc03c566442253b808ef5eae56c1323e88c4f4a00",
+        "model.ifc": "52aabd63657594abebc9b3f14f25c9ac3c327b56c02a12856473a7df1790abe1",
         "drawings.pdf": "093383ebd37808be518eccccb8a91b2073f39b49a82baa27b32950c8e1ed1be1",
-        "drawing_register.json": "871d418d6aaa2610734757386bf1568507b32773a02e118f93ff32f52f06703f"
+        "drawing_register.json": "ff4a52b2052718e4ca6c6bf2fd7c0a9138c4feebbf910bc329d14d973a9c2bd8"
       },
       "archive": "deliveries/IN_CFS_Ex15.zip",
-      "archive_sha256": "9aa4a5a48323e4046c75b6f588c6e70e483e53e573d220a7475d6e383529158c"
+      "archive_sha256": "adb088d12541dd77f79ed85b206a7e353cda1ae82f7cd26a8133804a60e7d72b"
     }
   ],
   "totals": {
@@ -21262,5 +21370,5 @@
       "pass": 36
     }
   },
-  "pipeline_sha256": "044ec69c63c60f09661b7079689d0cea028146974d632d87c10bf15ca9a38733"
+  "pipeline_sha256": "1a31bf0d4a87e3b13b79736c4771046d55a27e0aae72b2e75b76deff5856fc2e"
 }

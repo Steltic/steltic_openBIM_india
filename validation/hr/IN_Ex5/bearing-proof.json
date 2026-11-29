@@ -1,5 +1,7 @@
 {
   "project": "IN_Ex5",
+  "handoff_sha256": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad",
+  "ifc_sha256": "2ad43224aec06cfe2eeae35f570c9e16439f73b736bf806ec7bec14b20fdfa2b",
   "status": "pass",
   "counts": {
     "blocks": 366,
@@ -40,7 +42,5 @@
       "envelope_depth_mm": 1351.0,
       "intrusions": []
     }
-  ],
-  "handoff_sha256": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad",
-  "ifc_sha256": "01d08625ca7af2d1257383331134d172f9c030f6a27be2b5a21d932b98bd7be0"
+  ]
 }
