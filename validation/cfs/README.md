@@ -17,6 +17,9 @@ flange. Each case records its native support reaction, pin size, plate gauge,
 individual design ratios and held-end counts in `wall-guides.json` and
 `girt-clips.json`. The latter also identifies each held girt end.
 
+The all-case register gives fitted end counts and the next joint or envelope
+decision for each building. [Wall framing decisions](wall-reissue.md)
+
 The replay checks each fitted member end, attachment plane, original connected
 joint datum and pin path through the clip, packer and drilled member web.
 The design engineer still needs to confirm receiving-frame local actions,
