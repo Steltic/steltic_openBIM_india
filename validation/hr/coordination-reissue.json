@@ -333,7 +333,7 @@
       "title": "Rooftop solar on an existing PEB shed: check the IN_Ex1 factory as built for a C&I rooftop PV array, Bengaluru",
       "source_decision": "PV purlins and their attachment are revised under the companion HR5 engineering release. The independent portal and roof-brace clashes remain open.",
       "prior_handoff_sha256": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad",
-      "issued_handoff_sha256": "dcb5a21344b5e1b03b80a23b9fa3e9fe0d72ad416728f010ec7f64507ab26078",
+      "issued_handoff_sha256": "0ea79c47fedbf4f923926eb12a17241c3aecbc51c6cf8e6b4ccb019eeb1cd70a",
       "native_fingerprints_verified": 6,
       "native_status": {
         "Main": "complete"
@@ -1777,7 +1777,8 @@
           "Lowering the fin would introduce an axial or transverse force eccentricity": 12,
           "Full-span minimum section strength/stability or deflection does not pass": 4
         },
-        "detail_register": "validation/hr/IN_Ex20/fin-end-review.json"
+        "detail_register": "validation/hr/IN_Ex20/fin-end-review.json",
+        "receiver_detail_options": "validation/hr/IN_Ex20/fin-receiver-options.json"
       }
     },
     {
