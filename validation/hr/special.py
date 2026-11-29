@@ -33,7 +33,7 @@ def specialized(case,u,cfg):
             from crane_runway import design
             design(cfg)
         # Gantry self-weight is added as a nodal allowance at every bracket (unmodelled runway beam).
-        cfg['nodal_dead_loads']=[dict(node=8000000+100*i+j,level=1,Fz_N=-(25.4 if heavy else 14.5)*1000*(.5 if j in (0,u.ny) else 1),
+        cfg['nodal_dead_loads']=[dict(node=8000000+100*i+j,level=1,Fz_N=-cr.get('bracket_dead_N',14500)*(.5 if j in (0,u.ny) else 1),
                                       note='Gantry, rail and fixtures, delivered at bracket node.')
                                  for i in (0,u.nx) for j in range(u.ny+1)]
     if n==21:

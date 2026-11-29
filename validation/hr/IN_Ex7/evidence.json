@@ -41,17 +41,17 @@
         "soil": "II",
         "R_x": 3.0,
         "R_y": 4.0,
-        "W_kN": 5073.545,
+        "W_kN": 5082.701,
         "Ta_x_s": 0.5308,
         "Ta_y_s": 0.122,
         "Sa_g_x": 2.5,
         "Sa_g_y": 2.5,
         "Ah_x": 0.041667,
         "Ah_y": 0.03125,
-        "VB_x_kN": 211.398,
-        "VB_y_kN": 158.548,
+        "VB_x_kN": 211.779,
+        "VB_y_kN": 158.834,
         "W_by_floor_kN": [
-          5073.545
+          5082.701
         ]
       },
       "wind": {
@@ -73,17 +73,17 @@
         "rsa_used_in_demands": true,
         "scale_by_axis": {
           "X": {
-            "VB_rsa_kN": 211.4,
-            "VBbar_kN": 211.4,
+            "VB_rsa_kN": 211.78,
+            "VBbar_kN": 211.78,
             "scale": 1.0,
-            "VB_scaled_kN": 211.4,
+            "VB_scaled_kN": 211.78,
             "mass_participation": 1.0
           },
           "Y": {
-            "VB_rsa_kN": 158.55,
-            "VBbar_kN": 158.55,
+            "VB_rsa_kN": 158.83,
+            "VBbar_kN": 158.83,
             "scale": 1.0,
-            "VB_scaled_kN": 158.55,
+            "VB_scaled_kN": 158.83,
             "mass_participation": 1.0
           }
         }
@@ -349,14 +349,14 @@
           "section": "NPB550X210X92.08",
           "limit_state": "IS 800 Table 3 slenderness",
           "governing_element": 19,
-          "governing_combination": "1.5DL+1.5LL"
+          "governing_combination": "1.5DL+1.5LL+N_Y"
         },
         "connections": {
           "groups": 7,
           "groups_with_numeric_dc": 7,
           "groups_above_unity": 0,
           "governing_group": "conn-crane-bracket",
-          "governing_dc": 0.9680969617806849,
+          "governing_dc": 0.9696708464899825,
           "section": "WPB400X400X191.11",
           "limit_state": "fillet weld group at the column face, combined fe (MPa)",
           "governing_element": null,
@@ -365,9 +365,9 @@
         "governing_drift": {
           "storey": 1,
           "dir": "X",
-          "value": 0.00024647341218088934,
+          "value": 0.00024692038188101544,
           "limit": 0.004,
-          "dc": 0.061618353045222334,
+          "dc": 0.06173009547025386,
           "ok": true
         },
         "post_report_status_sha256": "dae0326db3c42fb6f65bc5298c8c08ee5f7bf91c88bb68ed3ecf98b4e224d29f"
@@ -394,7 +394,7 @@
       },
       "gantry_check": {
         "section": "NPB750X270X202.49",
-        "DC": 0.7858142611229266
+        "DC": 0.7739349822743333
       },
       "installed_bearing": {
         "installed_surfaces": [
@@ -543,27 +543,27 @@
       },
       "auxiliary_dead_load": {
         "1": {
-          "physical_kg": 155809.1,
+          "physical_kg": 157165.6,
           "plan_m2": 1512,
-          "actual_kNm2": 1.0109,
+          "actual_kNm2": 1.01971,
           "applied_kNm2": 1.05
         }
       }
     }
   ],
-  "handoff_sha256": "180cad02d26148e578f54fd96004f363e34fce5313d48edd9e3fcbddd6dd64e1",
+  "handoff_sha256": "e6a286ce5c4b902bea077b5adea58f025d9fae18fd3cc4dee55f507bbd0a430b",
   "members": 642,
   "panels": 20,
   "connections": 577,
-  "physical_profiles": 17,
+  "physical_profiles": 18,
   "source_evidence": {
     "producer": "steltic_india.openbim_handoff",
     "files": {
-      "design/calc_package.json": "5053c7bce43087100c95638f31cc6b55f9ec8610c376752b46e4c34c5bcd9997",
-      "design/cfg_snapshot.json": "13cc069cd912badd788ba96981c84ac619d3323b554b0cec8e41930e3283672f",
-      "design/member_schedule.csv": "129297298ec5fc85ef641f129451f79d45dbb306a55d3dbb937868b599f06915",
-      "report.html": "ccbad303a3d41f665f3a17e97f20705cf930f0186fe5b1d16b9e8d5922d753af",
-      "viewer_3d.html": "e09548b9a3c1b6d23d7de1ddb7179ccb90c44779e943e45819cc12d216a07f19",
+      "design/calc_package.json": "94004a830d37c6921382c62a05765740bcc21d0cfd682f9144ffeada1e228123",
+      "design/cfg_snapshot.json": "6a1f7f18c3abba3602e37383160d1c4c2bb937ba1faace3483bbac3f3751fdf7",
+      "design/member_schedule.csv": "6627adea63deab1a147ba88128b17bb990df4fa90ff862092aa30b7841ffbb30",
+      "report.html": "10c26eefd137f473c7dd3d8b830b7e683ac4ea3834e1082f0e5230d48bc5ea4b",
+      "viewer_3d.html": "64c1ad71e58468476c1567292b570d2f2fa676ded3307f743b04a4eaa810fd5f",
       "STATUS.engine.md": "dae0326db3c42fb6f65bc5298c8c08ee5f7bf91c88bb68ed3ecf98b4e224d29f"
     },
     "native_status": {
