@@ -1,0 +1,509 @@
+{
+  "stud_ends": 7584,
+  "fitted": 3828,
+  "ends": {
+    "head": 2624,
+    "foot": 1204
+  },
+  "holds": {
+    "full single receiving flange unavailable": 984,
+    "another member, part or panel in clip envelope": 2772
+  },
+  "types": {
+    "wall-guide:cfs:stud-S1-CLR90X50X15X2:H": {
+      "x1": -52.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        47.0,
+        125.0
+      ],
+      "height": 166.0,
+      "travel": 25.0,
+      "t": 20.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2446163749132176,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.061315993788819884,
+        "plate_flexure": 0.18294545454545458,
+        "plate_bearing": 0.024131250000000003,
+        "plate_net_shear": 0.028457226246908236,
+        "pin_bending": 0.5400854606933859,
+        "root_weld_group": 0.6385221037568676
+      },
+      "service_shear_N": 1170.0,
+      "service_axial_N": 420.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S2-CLR90X50X15X2:F": {
+      "x1": -40.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        22.0,
+        50.0
+      ],
+      "height": 66.0,
+      "travel": 0.0,
+      "t": 8.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2364624957494437,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.05927212732919255,
+        "plate_flexure": 0.18507272727272728,
+        "plate_bearing": 0.058317187500000006,
+        "plate_net_shear": 0.0687716300966949,
+        "pin_bending": 0.34805507466907093,
+        "root_weld_group": 0.9869201354755514
+      },
+      "service_shear_N": 1131.0,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S2-CLR90X50X15X2:H": {
+      "x1": -48.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        47.0,
+        125.0
+      ],
+      "height": 166.0,
+      "travel": 25.0,
+      "t": 16.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2364624957494437,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.05927212732919255,
+        "plate_flexure": 0.2210590909090909,
+        "plate_bearing": 0.029158593750000003,
+        "plate_net_shear": 0.03438581504834745,
+        "pin_bending": 0.4640734328920946,
+        "root_weld_group": 0.977312791532991
+      },
+      "service_shear_N": 1131.0,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S3-CLR90X50X15X2:F": {
+      "x1": -40.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        22.0,
+        50.0
+      ],
+      "height": 66.0,
+      "travel": 0.0,
+      "t": 8.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2364624957494437,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.05927212732919255,
+        "plate_flexure": 0.18507272727272728,
+        "plate_bearing": 0.058317187500000006,
+        "plate_net_shear": 0.0687716300966949,
+        "pin_bending": 0.34805507466907093,
+        "root_weld_group": 0.9869201354755514
+      },
+      "service_shear_N": 1131.0,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S3-CLR90X50X15X2:H": {
+      "x1": -48.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        47.0,
+        125.0
+      ],
+      "height": 166.0,
+      "travel": 25.0,
+      "t": 16.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2364624957494437,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.05927212732919255,
+        "plate_flexure": 0.2210590909090909,
+        "plate_bearing": 0.029158593750000003,
+        "plate_net_shear": 0.03438581504834745,
+        "pin_bending": 0.4640734328920946,
+        "root_weld_group": 0.977312791532991
+      },
+      "service_shear_N": 1131.0,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S4-CLR90X50X15X2:F": {
+      "x1": -48.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        22.0,
+        50.0
+      ],
+      "height": 66.0,
+      "travel": 0.0,
+      "t": 16.0,
+      "dcs": {
+        "native_track_web_crippling": 0.24242880590328056,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.061304509303183236,
+        "plate_flexure": 0.09571090909090908,
+        "plate_bearing": 0.03015890625,
+        "plate_net_shear": 0.03556545220473638,
+        "pin_bending": 0.47999390079325566,
+        "root_weld_group": 0.42586597676410026
+      },
+      "service_shear_N": 1169.8,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S4-CLR90X50X15X2:H": {
+      "x1": -52.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        47.0,
+        125.0
+      ],
+      "height": 166.0,
+      "travel": 25.0,
+      "t": 20.0,
+      "dcs": {
+        "native_track_web_crippling": 0.24242880590328056,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.061304509303183236,
+        "plate_flexure": 0.1829141818181818,
+        "plate_bearing": 0.024127125,
+        "plate_net_shear": 0.028452361763789104,
+        "pin_bending": 0.5399931383924127,
+        "root_weld_group": 0.6384129546793024
+      },
+      "service_shear_N": 1169.8,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S5-CLR90X50X15X2:F": {
+      "x1": -48.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        22.0,
+        50.0
+      ],
+      "height": 66.0,
+      "travel": 0.0,
+      "t": 16.0,
+      "dcs": {
+        "native_track_web_crippling": 0.25283874604658013,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.06485058286490686,
+        "plate_flexure": 0.1012418181818182,
+        "plate_bearing": 0.03190171875,
+        "plate_net_shear": 0.03762069632256865,
+        "pin_bending": 0.5077316232189901,
+        "root_weld_group": 0.4504757733355256
+      },
+      "service_shear_N": 1237.4,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S5-CLR90X50X15X2:H": {
+      "x1": -52.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        47.0,
+        125.0
+      ],
+      "height": 166.0,
+      "travel": 25.0,
+      "t": 20.0,
+      "dcs": {
+        "native_track_web_crippling": 0.25283874604658013,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.06485058286490686,
+        "plate_flexure": 0.19348436363636368,
+        "plate_bearing": 0.025521375000000006,
+        "plate_net_shear": 0.030096557058054918,
+        "pin_bending": 0.5711980761213639,
+        "root_weld_group": 0.6753053428963658
+      },
+      "service_shear_N": 1237.4,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S6-CLR90X50X15X2:F": {
+      "x1": -48.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        22.0,
+        50.0
+      ],
+      "height": 66.0,
+      "travel": 0.0,
+      "t": 16.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2579689828156818,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.06659816226708075,
+        "plate_flexure": 0.10397454545454544,
+        "plate_bearing": 0.0327628125,
+        "plate_net_shear": 0.03863615717368695,
+        "pin_bending": 0.5214363558967937,
+        "root_weld_group": 0.4626350515231823
+      },
+      "service_shear_N": 1270.8,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S6-CLR90X50X15X2:H": {
+      "x1": -52.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        47.0,
+        125.0
+      ],
+      "height": 166.0,
+      "travel": 25.0,
+      "t": 20.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2579689828156818,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.06659816226708075,
+        "plate_flexure": 0.1987069090909091,
+        "plate_bearing": 0.02621025,
+        "plate_net_shear": 0.030908925738949558,
+        "pin_bending": 0.586615900383893,
+        "root_weld_group": 0.6935332388497669
+      },
+      "service_shear_N": 1270.8,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S7-CLR90X50X15X2:F": {
+      "x1": -48.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        22.0,
+        50.0
+      ],
+      "height": 66.0,
+      "travel": 0.0,
+      "t": 16.0,
+      "dcs": {
+        "native_track_web_crippling": 0.26242061683754775,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.06811458037267083,
+        "plate_flexure": 0.10633909090909091,
+        "plate_bearing": 0.03350789062500001,
+        "plate_net_shear": 0.03951480443707974,
+        "pin_bending": 0.5332946425551329,
+        "root_weld_group": 0.47315610360771165
+      },
+      "service_shear_N": 1299.7,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S7-CLR90X50X15X2:H": {
+      "x1": -52.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        47.0,
+        125.0
+      ],
+      "height": 166.0,
+      "travel": 25.0,
+      "t": 20.0,
+      "dcs": {
+        "native_track_web_crippling": 0.26242061683754775,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.06811458037267083,
+        "plate_flexure": 0.20322581818181823,
+        "plate_bearing": 0.026806312500000005,
+        "plate_net_shear": 0.031611843549663794,
+        "pin_bending": 0.5999564728745245,
+        "root_weld_group": 0.7093052805579495
+      },
+      "service_shear_N": 1299.7,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S8-CLR90X50X15X2:F": {
+      "x1": -48.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        22.0,
+        50.0
+      ],
+      "height": 66.0,
+      "travel": 0.0,
+      "t": 16.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2678665343846423,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.06996969423185172,
+        "plate_flexure": 0.10923545454545454,
+        "plate_bearing": 0.034420546875,
+        "plate_net_shear": 0.040591071327187166,
+        "pin_bending": 0.5478200179082541,
+        "root_weld_group": 0.4860434822856473
+      },
+      "service_shear_N": 1335.1,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    },
+    "wall-guide:cfs:stud-S8-CLR90X50X15X2:H": {
+      "x1": -52.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 41.0,
+      "web_u": [
+        -25.0,
+        -23.0
+      ],
+      "v": 24.5,
+      "d": 8.0,
+      "hole": 9.5,
+      "stations": [
+        47.0,
+        125.0
+      ],
+      "height": 166.0,
+      "travel": 25.0,
+      "t": 20.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2678665343846423,
+        "stud_sheet_fastener": 0.7272727272727274,
+        "stud_net_web_shear": 0.06996969423185172,
+        "plate_flexure": 0.20876109090909092,
+        "plate_bearing": 0.0275364375,
+        "plate_net_shear": 0.03247285706174973,
+        "pin_bending": 0.6162975201467858,
+        "root_weld_group": 0.7286246672870034
+      },
+      "service_shear_N": 1335.1,
+      "service_axial_N": 406.0,
+      "fy_MPa": 250.0
+    }
+  }
+}
