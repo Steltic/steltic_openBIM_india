@@ -1,6 +1,7 @@
 """Build a cPanel upload from verified India publication files and the existing landing page."""
 
 import argparse
+from datetime import datetime, timezone
 import gzip
 import hashlib
 from html.parser import HTMLParser
@@ -50,8 +51,8 @@ def download_paths(case):
     return folder / "drawings-and-ifc.zip", folder / "design.zip"
 
 
-def add_file(archive, name, source):
-    item = ZipInfo(str(name), (2026, 1, 1, 0, 0, 0))
+def add_file(archive, name, source, stamp=(2000, 1, 1, 0, 0, 0)):
+    item = ZipInfo(str(name), stamp)
     item.create_system = 3
     item.external_attr = 0o100644 << 16
     item.compress_type = ZIP_STORED if source.suffix in {".zip",".gz"} else ZIP_DEFLATED
@@ -120,6 +121,7 @@ def pack(stage, landing, target):
                     cert["readback"]["ifc"]["member_intersections"]["pair_count"] != case["member_pairs"]):
                 raise ValueError(f"{case['id']}: certificate or source differs from reissue register")
     target.parent.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.fromtimestamp((stage/"publication.json").stat().st_mtime,timezone.utc).timetuple()[:6]
     with TemporaryDirectory(dir=target.parent) as temporary:
         scratch = Path(temporary)
         html = landing.read_text("utf-8")
@@ -134,7 +136,7 @@ def pack(stage, landing, target):
         verify_links(stage,home,files)
         out = scratch / "upload.zip"
         with ZipFile(out, "w") as archive:
-            add_file(archive, "india.html", home)
+            add_file(archive, "india.html", home, stamp)
             for name, expected_hash in sorted(files.items()):
                 parts = PurePosixPath(name).parts
                 if not parts or parts[0] != "solutions_india" or ".." in parts or "\\" in name:
@@ -142,7 +144,7 @@ def pack(stage, landing, target):
                 source = stage / name
                 if digest(source) != expected_hash:
                     raise ValueError(f"Changed publication asset {name}")
-                add_file(archive, name, source)
+                add_file(archive, name, source, stamp)
         with ZipFile(out) as archive:
             if archive.testzip() or len(archive.namelist()) != len(files)+1:
                 raise ValueError("Upload ZIP failed readback")
