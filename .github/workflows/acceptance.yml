@@ -87,7 +87,7 @@ jobs:
           fi
           python tools/validate_examples.py --output "$RUNNER_TEMP/deliveries" "${cases[@]}"
           if [[ "$PREPARE_REVIEW" != "true" && "$COORDINATED" != "true" ]]; then
-            python tools/verify_release.py --rebuild "$RUNNER_TEMP/deliveries"/validation*.json
+            python tools/verify_release.py --rebuild "$RUNNER_TEMP/deliveries"/validation*.json --require-ifc-bytes
           fi
       - uses: actions/upload-artifact@v4
         if: always()

@@ -32,7 +32,7 @@ def member_pairs(cert):
     return pairs
 
 
-def verify_rebuild(directory, manifest):
+def verify_rebuild(directory, manifest, require_ifc_bytes=False):
     """Compare independent rebuilds with the source and counts in the published issue."""
     accepted = release_index(directory)
     cases = {case["id"]:case for case in accepted["cases"]}
@@ -44,6 +44,10 @@ def verify_rebuild(directory, manifest):
     for row in rows:
         case = cases[row["id"]]
         cert = record(manifest.parent/row["delivery"]/"certificate.json")
+        if require_ifc_bytes:
+            actual = file_sha(manifest.parent/row["delivery"]/"model.ifc")
+            if actual != cert["sha256"]["model.ifc"] or actual != case["sha256"]["model.ifc"]:
+                raise ValueError(f"{row['id']}: rebuilt IFC bytes differ from the checked issue")
         with ZipFile(directory/case["archive"]) as archive:
             issued = json.loads(archive.read("certificate.json"))
             prior = member_pairs(issued)
@@ -160,7 +164,11 @@ def verify(directory):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rebuild", type=Path, help="Verified all-building or partial rebuild manifest to match against the issue")
+    parser.add_argument("--require-ifc-bytes", action="store_true",
+                        help="On the issue platform, compare each regenerated IFC file's SHA-256 with the published model")
     args = parser.parse_args()
+    if args.require_ifc_bytes and not args.rebuild:
+        parser.error("--require-ifc-bytes needs the manifest from a rebuild")
     directory = ROOT/"validation"
-    result = verify_rebuild(directory, args.rebuild) if args.rebuild else verify(directory)
+    result = verify_rebuild(directory, args.rebuild, args.require_ifc_bytes) if args.rebuild else verify(directory)
     print(json.dumps(result))

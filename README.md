@@ -59,7 +59,7 @@ The IFC exporter fits physical ends to the recorded faces of portal end plates, 
 
 The independent reader intersects the placed material of every beam, column and structural member, including machined openings. Face contact has zero volume. Each pair above 1 mm³ is listed by occurrence ID and volume in `certificate.json` under `readback.ifc.member_intersections`. A coordination hold produces a nonzero exit code from `deliver`, `deliver-job` and the detached audit. Use `--for-review` on a delivery command to obtain a checked review copy. The saved certificate and the Hub display the hold.
 
-The release check compares the pair identities and volumes in independently rebuilt files with the published review registers. Changes to a frozen detail require a new reviewed issue. See the [member coordination review](validation/member-coordination.md) for the release scope and outstanding set-out decisions.
+The release check compares the pair identities and volumes in independently rebuilt files with the published review registers. The Linux pull-request and main-branch jobs also hash every regenerated IFC and require it to match the issued file byte for byte. Changes to a frozen detail require a new reviewed issue. [Member coordination review](validation/member-coordination.md) · [Building-by-building reissue changes](validation/coordination-reissue.md)
 
 ## Reproduce the acceptance runs
 
