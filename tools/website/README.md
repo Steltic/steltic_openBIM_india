@@ -15,7 +15,7 @@ Prepare the calculation reports from verified native jobs in a separate publicat
 python tools/website/stage_pages.py --validation validation --routes catalogs/path-map.json --catalogs catalogs --hr-jobs hr-jobs --cfs-jobs cfs-jobs --hr-views hr-views --cfs-views cfs-views --stage stage --mathjax mathjax-3.2.2.tgz --revision 'India openBIM design examples'
 ```
 
-The physical model remains at `viewer_3d.html`. `analysis.html` presents the native force and design results. Each `report.html` gives the scope of the native checks and the whole-building coordination decision. The 14 hybrid CFS buildings retain their lateral-frame companion routes. The Bengaluru PV report includes the failed local purlin assessment and the installer’s note.
+The physical model remains at `viewer_3d.html`. `analysis.html` presents the native force and design results. Each `report.html` gives the native checks, whole-building decision and IFC member coordination status. Downloads and supporting evidence use the Git revision of the staged acceptance index. For an exported validation directory, pass its published commit with `--validation-revision`. The 14 hybrid CFS buildings retain their lateral-frame companion routes. The Bengaluru PV report includes the failed local purlin assessment and the installer’s note.
 
 Use `site/build_site.py capture-design-baseline` and `publish-designs` in the India Hub to produce the upload and rollback ZIPs from `stage/publication.json`. To test the extracted site, run the optional browser check with Playwright, Pillow and a local Chromium-family browser. It checks all current report/viewer pairs and the historical CFS companion routes with external requests blocked.
 

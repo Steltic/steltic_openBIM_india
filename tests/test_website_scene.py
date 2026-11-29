@@ -12,8 +12,18 @@ from steltic_openbim_india.ifc import write_ifc
 WEBSITE = Path(__file__).resolve().parents[1] / "tools/website"
 sys.path.insert(0, str(WEBSITE))
 from scene import digest, export
-from stage_pages import validate_route
+from stage_pages import archive_url, release_revision, report_header, validate_route
 from verify_scenes import verify
+
+
+def test_staged_report_links_reviewed_revision_and_exposes_member_hold():
+    validation = WEBSITE.parents[1] / "validation"
+    case = dict(json.loads((validation / "acceptance.json").read_bytes())["cases"][0],
+                member_coordination="hold", member_pairs=321)
+    sha = release_revision(validation, "a" * 40)
+    section = report_header(case, {"unit": "Main"}, Path("unit"), Path("unit"), validation, False, sha)
+    assert archive_url(case, sha) in section and f"/blob/{sha}/validation/" in section
+    assert "coordination hold with 321 intersecting member pairs" in section
 
 
 def test_issued_solid_instances_keep_panel_voids_and_source_identity(tmp_path):
