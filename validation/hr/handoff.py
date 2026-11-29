@@ -175,8 +175,10 @@ class UnitModel:
         for row in self.native.get('secondary_members',[]):
             dc=row.get('DC')
             status='review' if dc is None else 'pass' if dc<=1 else 'fail'
+            reference=('Native IS 801 replacement purlin and L/150 serviceability checks' if n==5 and row.get('kind')=='roof purlin'
+                       else 'Native IS 800 secondary member and Table 6 service check')
             self.secondary_checks[row['id']]=check(self.data['checks'],self.pre+'S-'+row['id'].replace(' ','-'),
-                    row['id']+' / '+row['section'],status,dc,'Native IS 800 secondary member and Table 6 service check')
+                    row['id']+' / '+row['section'],status,dc,reference)
         sx=u.sx*1000; sy=u.sy*1000; w=u.nx*sx; length=u.ny*sy; h=self.datums[-1]
         if case.rise:
             purlin_z=n in (1,2,3,4,5,21)
@@ -345,6 +347,8 @@ def export(case,configs,hr,jobdir,dest,summary,cfs=None,specs=None):
             if case.number==5:
                 from solar_retrofit import require_native_retrofit
                 require_native_retrofit(cfg,snapshot)
+                cfg['peb_secondary']=snapshot['peb_secondary']
+                cfg['name']=snapshot['name']
             if case.number<=5:
                 # Fabrication coordinates are supplemental to the native plate
                 # and bolt capacity spec. Retain them only for that exact spec.

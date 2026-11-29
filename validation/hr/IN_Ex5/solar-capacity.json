@@ -116,7 +116,9 @@
         "viewer_3d.html": "2727dfe6f78a52105905e0ce7117b9dfbf888de0ba852985382bf9efaf7f2113",
         "design/calc_package.json": "4a3bddb704d2bb76c75bb34fc4bb34ec8dd51ff9ddcd744e1c813bb8f3fbdb52",
         "design/cfg_snapshot.json": "169e6e391ffc9c089f3af77555417867b67405f41ef35f0451ebf67a22c6fc01",
-        "design/openbim_handoff.json": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad"
+        "design/openbim_handoff.json": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad",
+        "design/bom.csv": "ced0817a490b851be6af6082e2c752026693a154521d6e443b6779b1816fa68b",
+        "design/member_schedule.csv": "11a59c6f5d36d913f71abda8e90c0a887e14be1fa1756627f61160b133b715af"
       }
     },
     "baseline_native": {
@@ -141,7 +143,9 @@
         "viewer_3d.html": "9f527a6cf73f1743b320533828328e580589a5b9139c50beeecafa35bbe65a9c",
         "design/calc_package.json": "360280cfcd559fad04ba83134d45232279975452df794483696a540249becbc4",
         "design/cfg_snapshot.json": "082c2c5c9f7c40436bd80a87d14ee3366c19ae25b0bbe4e02d87f2aa3c10a974",
-        "design/openbim_handoff.json": "2efd4365024e218c98a7431a41d0e620f3d68075a83aecc5f9147cf3e553cf41"
+        "design/openbim_handoff.json": "2efd4365024e218c98a7431a41d0e620f3d68075a83aecc5f9147cf3e553cf41",
+        "design/bom.csv": "ced0817a490b851be6af6082e2c752026693a154521d6e443b6779b1816fa68b",
+        "design/member_schedule.csv": "32bf7ffc8046e9dda43dd4477967514d3c9a24b02ab82d55187949db69c7c1aa"
       }
     },
     "as_modelled_70mm_no_pv_dc": 0.9896708070353936,
@@ -311,12 +315,48 @@
     "native_member_max_dc": 0.8763907940862672,
     "native_connection_max_dc": 0.9762185601665416,
     "sha256": {
-      "model.std": "2bff389cf92241445878e932ef1964702c769d55377af9d8e2db9f9500f6dbe9",
-      "report.html": "20cb90b849bcab4dcdd2cf1206dac4223af56ca192d7076d29a07c7097b1a4e2",
-      "viewer_3d.html": "6c30591ef89c777330614e7b47c0ae208ed64af2c87646781dcb8d0b0dd82b3e",
-      "design/calc_package.json": "7d44823e72f6ee1fcad4f4f94036c983370198996d23ca4bebc7995e2999d598",
-      "design/cfg_snapshot.json": "0ce93a78f1cb0b5da9fac36f2f17f39d501b851b412ee4aea530f2061f8b8d10",
-      "design/openbim_handoff.json": "dcb5a21344b5e1b03b80a23b9fa3e9fe0d72ad416728f010ec7f64507ab26078"
+      "model.std": "6fae42eefc5875076b24c294ca23e5fcc01e4effabef02238eeeb37a6d279cb9",
+      "report.html": "5a1eefdfe6cbef597bcffed25b214f743e473194314690d310a5f0956b281533",
+      "viewer_3d.html": "e0a7d93b0e0d093ae534922b8c12c8800e446736eafcbaa9306fdc61b2538732",
+      "design/calc_package.json": "cb94622cd68a003de41f68f5035aa536ba7b069ae2465b7293702085a2f4511a",
+      "design/cfg_snapshot.json": "4605f33279528d7b75cc848403f83354667faf1f61faac47c5f5dbb65ca898b8",
+      "design/openbim_handoff.json": "0ea79c47fedbf4f923926eb12a17241c3aecbc51c6cf8e6b4ccb019eeb1cd70a",
+      "design/bom.csv": "981c4a617921d3c8440c68d49b6de2e3f09a27d8845c92c8fb28d42e49059a7a",
+      "design/member_schedule.csv": "2fa19775809b420519f585a6057ffef1e4690c707b19797a8f83e0292fd0c300",
+      "inputs/solar-secondary.json": "f8da1136e134e1c48f069f22b9b747507cd455302e7c85cf94bd92c3a8d689ea"
+    },
+    "native_schedule_verification": {
+      "status": "pass",
+      "actual_cut_length_mass_kg": 14549.475,
+      "native_secondary_tonnage_kg": 14549.5,
+      "native_itemized_bill_total_kg": 224586.9,
+      "native_category_takeoff_total_kg": 176168.8,
+      "covered_bill_quantity": 160,
+      "clear_bill_quantity": 20,
+      "primary_finite_element_schedule_rows": 390,
+      "analytic_viewer_primary_elements": 390,
+      "as_built_seismic_weight_kN": 2569.026,
+      "as_built_with_pv_seismic_weight_kN": 2822.151,
+      "replacement_seismic_weight_kN": 2900.901,
+      "incremental_load_checks": {
+        "replacement": {
+          "unrounded_resultant_kN": 78.75,
+          "summed_printed_statement_kN": 78.7026,
+          "seismic_weight_delta_kN": 78.75,
+          "design_kN": 78.75000000000001,
+          "analysis_engine_weight_delta_kN": 78.7
+        },
+        "pv": {
+          "unrounded_resultant_kN": 253.125,
+          "summed_printed_statement_kN": 253.1918,
+          "seismic_weight_delta_kN": 253.125,
+          "design_kN": 253.125,
+          "analysis_engine_weight_delta_kN": 253.2
+        }
+      },
+      "primary_model": "Purlins are separately checked simply supported pieces. Loads and restraints act on the primary frame. The bill contains the full installed cut-length mass. The frame and seismic models receive the incremental replacement allowance once.",
+      "added_detail_takeoff_kN": 53.02120325549668,
+      "increment_applied_to_frame_kN": 78.75000000000001
     },
     "missing_field_inputs": [
       "Survey existing frame and packing, corrosion, rafter flange/web thickness and weldability.",

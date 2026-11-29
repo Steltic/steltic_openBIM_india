@@ -35,6 +35,8 @@ The local design starts from the project geometry, occupancy and site in the act
 
 Generate the HR5 three-stage comparison after the replacement run. Supply the archived no-PV HR1 job and the original HR5 job with PV on the as-built steel. Both must contain their native inputs and handoffs. The comparison recalculates the original uniform-load limits, records the new section and attachment calculations and writes the contractor note.
 
+The HR5 native PEB report and bill list the actual covered and clear replacement purlins by section and cut length. The primary-frame element schedule contains the finite elements used in the solver. The STAAD exchange and analytical viewer record the secondary system, roof load and PV tributary basis. The comparison checks the increase in seismic weight, sums the printed STAAD permanent-load statements and checks their full-precision resultants against the original frame. The native itemized bill and analysis-category take-off have separate totals. The solar assessment also gives the net weight of replacing existing steel and the full permanent allowance applied to the frame.
+
 ```powershell
 python validation/hr/solar_capacity.py --hr ../hr --cfs ../cfs --corpus C:/licensed/corpus_fixed --jobs ../hr-jobs --baseline ../archived-hr/IN_Ex1 --existing-pv ../archived-hr/IN_Ex5 --proposed ../hr-jobs/IN_Ex5 --out ../case-handoffs/IN_Ex5
 ```

@@ -15,11 +15,13 @@ def digest(path):
 def native(job):
     cp=job/'design/calc_package.json'
     pkg=read(cp)
+    source=['model.std','report.html','viewer_3d.html','design/calc_package.json','design/cfg_snapshot.json',
+            'design/openbim_handoff.json','design/bom.csv','design/member_schedule.csv']
+    if (job/'inputs/solar-secondary.json').is_file():source.append('inputs/solar-secondary.json')
     return dict(native_status=pkg['design_status']['status'],native_gates=pkg['gates'],
                 native_member_max_dc=max(m['DC'] for m in pkg['members'] if m.get('DC') is not None),
                 native_connection_max_dc=max(m['DC'] for m in pkg['connections'] if m.get('DC') is not None),
-                sha256={name:digest(job/name) for name in ('model.std','report.html','viewer_3d.html','design/calc_package.json',
-                                                           'design/cfg_snapshot.json','design/openbim_handoff.json')})
+                sha256={name:digest(job/name) for name in source})
 
 
 def occurrences(args,cfg,retrofit):
@@ -106,6 +108,9 @@ def publish(args,cfg,bracket):
     if failures!=160 or len(series)!=180 or new_failed or calc['added_weight_dc']>1 or calc['support_check_max_dc']>1:
         raise ValueError(f'HR5 issue gate failed: {failures=}, {new_failed=}, pieces={len(series)}')
     calc.update(native(args.proposed))
+    from solar_native import verify_outputs
+    calc['native_schedule_verification']=verify_outputs(args.proposed,args.existing_pv,args.baseline)
+    calc['native_schedule_verification'].update(added_detail_takeoff_kN=calc['added_weight_kN'],increment_applied_to_frame_kN=calc['applied_weight_kN'])
     if calc['native_status']!='complete' or not all(calc['native_gates'].values()):
         raise ValueError('The replacement primary-frame analysis has an open gate')
     calc['missing_field_inputs']=['Survey existing frame and packing, corrosion, rafter flange/web thickness and weldability.',

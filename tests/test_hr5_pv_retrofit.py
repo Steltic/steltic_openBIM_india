@@ -74,6 +74,11 @@ def test_hr5_applied_loads_and_independent_simple_span_solution():
     assert deflection==pytest.approx(checked['gravity_deflection_mm'],rel=1e-6)
     assert checked['gravity_deflection_mm']<span/150 and checked['uplift_deflection_mm']<span/150
     assert math.isclose(max(checked['checks'].values()),new['max_purlin_dc'])
+    assets=new['native_schedule_verification']
+    assert assets['status']=='pass' and assets['covered_bill_quantity']+assets['clear_bill_quantity']==180
+    assert assets['actual_cut_length_mass_kg']==pytest.approx(180*7.5*p['mass_kg_m'],abs=.001)
+    assert assets['incremental_load_checks']['replacement']['seismic_weight_delta_kN']==pytest.approx(78.75)
+    assert assets['incremental_load_checks']['pv']['unrounded_resultant_kN']==pytest.approx(253.125)
 
 
 def test_hr5_rejects_a_frozen_native_run_for_the_replacement(monkeypatch):
@@ -81,6 +86,7 @@ def test_hr5_rejects_a_frozen_native_run_for_the_replacement(monkeypatch):
     from solar_retrofit import ADDED_PERMANENT_KPA,SECTION,require_native_retrofit
     applied={'D_roof':.195,'D_roof_pv':.1125,'D_roof_collateral':.15,'Lr':.75}
     selected={'section':SECTION,'added_permanent_kNm2':ADDED_PERMANENT_KPA}
-    require_native_retrofit(applied,dict(applied,pv_purlin_retrofit=selected))
+    schedule=[dict(kind='roof purlin',section=SECTION,quantity=n,span_mm=7500.) for n in (20,160)]
+    require_native_retrofit(applied,dict(applied,pv_purlin_retrofit=selected,peb_secondary=schedule))
     with pytest.raises(ValueError,match='additional permanent'):
         require_native_retrofit(applied,dict(applied,D_roof=.16))

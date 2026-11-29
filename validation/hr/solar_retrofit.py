@@ -23,7 +23,9 @@ def slope_normal_force(cfg):
 
 def require_native_retrofit(cfg,snapshot):
     selected=snapshot.get('pv_purlin_retrofit',{})
+    quantities=sorted((r.get('section'),r.get('quantity'),r.get('span_mm')) for r in snapshot.get('peb_secondary',[]) if r.get('kind')=='roof purlin')
     if (selected.get('section')!=SECTION or selected.get('added_permanent_kNm2')!=ADDED_PERMANENT_KPA or
+        quantities!=[(SECTION,20,SPAN),(SECTION,160,SPAN)] or
         any(k not in snapshot or not math.isclose(snapshot[k],cfg[k],abs_tol=1e-10) for k in ('D_roof','D_roof_pv','D_roof_collateral','Lr'))):
         raise ValueError('HR5 replacement handoff requires the completed native run with matching purlin and additional permanent/seismic loading')
 

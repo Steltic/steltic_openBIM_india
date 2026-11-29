@@ -391,7 +391,7 @@
       ]
     }
   ],
-  "handoff_sha256": "dcb5a21344b5e1b03b80a23b9fa3e9fe0d72ad416728f010ec7f64507ab26078",
+  "handoff_sha256": "0ea79c47fedbf4f923926eb12a17241c3aecbc51c6cf8e6b4ccb019eeb1cd70a",
   "members": 658,
   "panels": 56,
   "connections": 449,
@@ -399,11 +399,11 @@
   "source_evidence": {
     "producer": "steltic_india.openbim_handoff",
     "files": {
-      "design/calc_package.json": "7d44823e72f6ee1fcad4f4f94036c983370198996d23ca4bebc7995e2999d598",
-      "design/cfg_snapshot.json": "0ce93a78f1cb0b5da9fac36f2f17f39d501b851b412ee4aea530f2061f8b8d10",
+      "design/calc_package.json": "cb94622cd68a003de41f68f5035aa536ba7b069ae2465b7293702085a2f4511a",
+      "design/cfg_snapshot.json": "4605f33279528d7b75cc848403f83354667faf1f61faac47c5f5dbb65ca898b8",
       "design/member_schedule.csv": "2fa19775809b420519f585a6057ffef1e4690c707b19797a8f83e0292fd0c300",
-      "report.html": "20cb90b849bcab4dcdd2cf1206dac4223af56ca192d7076d29a07c7097b1a4e2",
-      "viewer_3d.html": "6c30591ef89c777330614e7b47c0ae208ed64af2c87646781dcb8d0b0dd82b3e",
+      "report.html": "5a1eefdfe6cbef597bcffed25b214f743e473194314690d310a5f0956b281533",
+      "viewer_3d.html": "e0a7d93b0e0d093ae534922b8c12c8800e446736eafcbaa9306fdc61b2538732",
       "STATUS.engine.md": "4335599db8bac1634be648aee9274edd2d4280d899f06f0e5d965012f80bca91"
     },
     "native_status": {
