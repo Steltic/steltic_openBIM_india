@@ -1,6 +1,39 @@
 from pathlib import Path
+import json
+import math
 
 import pytest
+
+
+def test_roof_fin_holes_follow_lowered_bolts_and_only_cut_the_bottom_flange():
+    directory=Path(__file__).resolve().parents[1]/'validation/hr/IN_Ex11'
+    source=json.loads((directory/'handoff.json').read_bytes())
+    evidence=json.loads((directory/'evidence.json').read_bytes())['fin_end_details']
+    members={m['id']:m for m in source['members']}
+    joints={j['id']:j for j in source['connections']}
+    assert len(evidence['installed'])==18
+    for change in evidence['installed']:
+        member=members[change['beam']]
+        joint=joints[change['joint']]
+        receiver=members[change['receivers'][0]]
+        assert change['fin_vertical_offset_mm']<0
+        assert all(change[k]<=1 for k in ('strength','deflection','net_section','block_shear','cjp_DC'))
+        assert change['fin_root_coverage'][0]['supported_mm']==change['fin_root_coverage'][0]['root_height_mm']
+        bores=[v for v in member['member_voids'] if v['connection']==joint['id'] and v['kind']=='bore']
+        bolts=[p for p in joint['parts'] if p['kind']=='bolt']
+        assert len(bores)==len(bolts)==joint['parameters']['bolt_count']
+        for hole,bolt in zip(bores,bolts):
+            direction=[b-a for a,b in zip(bolt['start'],bolt['end'])]
+            length=math.hypot(*direction)
+            unit=[v/length for v in direction]
+            delta=[v-a for v,a in zip(hole['start'],bolt['start'])]
+            along=sum(a*b for a,b in zip(unit,delta))
+            assert math.hypot(*(q-along*n for q,n in zip(delta,unit)))<.02
+        plate=next(p for p in joint['parts'] if p['kind']=='plate')
+        assert max(p[2] for p in plate['outline'])<=max(receiver['start'][2],receiver['end'][2])-9.99
+        slots=[v for v in member['member_voids'] if v['connection']==joint['id'] and v['kind']=='slot']
+        assert len(slots)==2 and change['relief']
+        assert all(max(p[2] for p in slot['outline'])+slot['thickness_mm']<joint['at'][2] for slot in slots)
 
 
 def test_hr_audit_requires_each_units_finished_native_report(tmp_path, monkeypatch):

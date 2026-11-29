@@ -431,7 +431,19 @@ def export(case,configs,hr,jobdir,dest,summary,cfs=None,specs=None):
     if not (jobdir/'viewer_3d.html').exists() and len(configs)==1:
         for r in data['members']:
             r.pop('source_element',None);r.pop('source_elements',None)
+    from fin_end_relief import prepare as check_fin_ends, bind as bind_fin_ends
+    rejected_fin_options=[]
+    fin_ends=check_fin_ends(data,jobdir,rejected_fin_options)
+    if fin_ends['installed']:
+        data['assumptions'].append('Supported shear-fin roof details use the recorded native combination forces. Check the receiving column web and panel, the CJP weld preparation, erection sequence and inspection with the engineer before fabrication.')
     result=export_handoff(jobdir,data)
+    bind_fin_ends(result,jobdir,fin_ends)
+    if fin_ends['installed'] or fin_ends['held']:
+        options=dict(fin_ends,rejected_alternatives=rejected_fin_options)
+        (dest/'fin-end-review.json').write_text(json.dumps(options,indent=2,ensure_ascii=False,allow_nan=False)+'\n',
+                                               encoding='utf-8',newline='\n')
+    if fin_ends['installed']:
+        summary['fin_end_details']=fin_ends
     shutil.copyfile(result,dest/'handoff.json')
     obj=json.loads(result.read_text(encoding='utf-8'))
     if case.number<=5:
