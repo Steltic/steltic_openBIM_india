@@ -1,0 +1,103 @@
+{
+  "case": "IN_CFS_Ex5",
+  "ifc_sha256": "9412e6446ddb1f8d6e438d0f4ffc189089111f881735eac2becdf3d9b5bf1eae",
+  "handoff_sha256": "fd1d0673d7a0638956882ee4826b6318054c824a4457f5b2a76aed200236f575",
+  "hardware_fit_status": "pass",
+  "length_unit": "mm",
+  "member_coordination": {
+    "status": "hold",
+    "members": 3036,
+    "positive_volume_pairs": 14816,
+    "volume_tolerance_mm3": 1.0
+  },
+  "exhaustive_checks": {
+    "fitted_joints": 732,
+    "joints_by_type": {
+      "Stud slip head clip": 165,
+      "Stud bearing foot clip": 206,
+      "Girt packed shear cleat": 361
+    },
+    "joint_receiver_relationship_sets_checked": 732,
+    "pin_axes": 1464,
+    "unique_through_web_bores": 1464,
+    "plate_apertures_traversed_and_both_faces_reached": 2186,
+    "maximum_joint_position_difference_mm": 0.0,
+    "maximum_frozen_pin_bore_endpoint_or_diameter_difference_mm": 1.1368683772161603e-13,
+    "maximum_pin_to_bore_axis_distance_mm": 0.0,
+    "minimum_radial_web_clearance_mm": 0.75,
+    "minimum_radial_plate_aperture_clearance_mm": 0.7398283620693711,
+    "minimum_pin_reach_beyond_nominal_web_bore_mm": 2.0
+  },
+  "sampled_solid_checks": {
+    "selection": "One installed joint per registered detail ID in this building.",
+    "installed_joints": 6,
+    "weld_root_lines": 24,
+    "pin_and_bore_lines": 12,
+    "maximum_root_to_receiver_distance_mm": 0.0,
+    "maximum_member_end_gap_difference_mm": 9.094947017729282e-13,
+    "minimum_web_stock_length_before_drilling_mm": 2.0,
+    "maximum_residual_steel_path_through_apertures_mm": 0.0,
+    "minimum_radial_plate_aperture_clearance_mm": 0.7398283620693711,
+    "specimens": [
+      {
+        "detail_id": "wall-guide:cfs:stud-S1-CLR80X50X15X2:H",
+        "joint_mark": "WG-M00770-H",
+        "supported_member_mark": "M00770",
+        "receiver_mark": "M00162",
+        "measured_member_end_gap_mm": 25.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S2-CLR80X50X15X2:F",
+        "joint_mark": "WG-M01734-F",
+        "supported_member_mark": "M01734",
+        "receiver_mark": "M00145",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S2-CLR80X50X15X2:H",
+        "joint_mark": "WG-M01734-H",
+        "supported_member_mark": "M01734",
+        "receiver_mark": "M00240",
+        "measured_member_end_gap_mm": 25.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S3-CLR80X50X15X2:F",
+        "joint_mark": "WG-M02473-F",
+        "supported_member_mark": "M02473",
+        "receiver_mark": "M00240",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "wall-guide:cfs:stud-S3-CLR80X50X15X2:H",
+        "joint_mark": "WG-M02473-H",
+        "supported_member_mark": "M02473",
+        "receiver_mark": "M00335",
+        "measured_member_end_gap_mm": 25.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "girt-clip:cfs:girt-CLR150X50X20X3.15:u1",
+        "joint_mark": "GC-M00807-2",
+        "supported_member_mark": "M00807",
+        "receiver_mark": "M00004",
+        "measured_member_end_gap_mm": -9.094947017729282e-13,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      }
+    ]
+  },
+  "measurement_limits": {
+    "maximum_joint_position_or_frozen_pin_bore_endpoint_or_diameter_difference_mm": 0.021,
+    "maximum_pin_to_bore_axis_distance_mm": 0.021,
+    "minimum_radial_web_clearance_exclusive_mm": 0.0,
+    "minimum_radial_plate_aperture_clearance_exclusive_mm": 0.045,
+    "allowable_pin_reach_shortfall_at_discrete_face_mm": 0.021,
+    "minimum_absolute_pin_plate_normal_cosine": 0.999,
+    "maximum_sampled_end_plane_or_weld_receiver_distance_mm": 0.031,
+    "minimum_sampled_initial_web_stock_length_exclusive_mm": 0.1,
+    "maximum_sampled_residual_steel_path_exclusive_mm": 0.05
+  }
+}

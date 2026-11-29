@@ -106,11 +106,13 @@
   "assumptions": [
     "Two 46 by 18 m guest wings are joined by an 18 m long, 8 m wide corridor. Its opposite edges align with the end grids of the wings, producing two re-entrant corners. Mechanical roof allowance included.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
-    "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs."
+    "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs.",
+    "Fitted nonbearing studs use drilled web clips. Feet bear on horizontal flanges and heads slide vertically at the scheduled pins. Full-height native stud demand and analytical grid are retained. Other ends await project details.",
+    "Fitted girts retain the original frame axes and native full-span actions. The packed cleat bears on the actual column web or flange. Eave struts and unresolved attachments retain their source disposition."
   ],
   "combined_load_sets": 26,
   "cfs_check_groups": [
@@ -1749,6 +1751,42 @@
         "demand_evaluated": true
       }
     ],
+    "diaphragm_classification": {
+      "computed_by_level": {
+        "1": {
+          "ratio": 0.7027598342483914,
+          "dir": "Y",
+          "classification": "rigid"
+        },
+        "2": {
+          "ratio": 0.832412678362852,
+          "dir": "Y",
+          "classification": "rigid"
+        },
+        "3": {
+          "ratio": 0.8788752344961067,
+          "dir": "Y",
+          "classification": "rigid"
+        },
+        "4": {
+          "ratio": 0.8874586984250468,
+          "dir": "Y",
+          "classification": "rigid"
+        },
+        "5": {
+          "ratio": 0.8770901965722671,
+          "dir": "Y",
+          "classification": "rigid"
+        },
+        "6": {
+          "ratio": 0.8562510965442334,
+          "dir": "Y",
+          "classification": "rigid"
+        }
+      },
+      "computed_classification": "rigid",
+      "computed_ratio": 0.8874586984250468
+    },
     "collector_envelopes": {
       "applied_to_member_checks": true,
       "force_basis": "Largest absolute axial force per collector line and direction for unit wind or earthquake. Chords are enveloped per level and direction. Positive is compression. Native IS 800 beam checks combine axial force with flexure.",
@@ -4823,42 +4861,6 @@
           "native_element": 1845
         }
       ]
-    },
-    "diaphragm_classification": {
-      "computed_by_level": {
-        "1": {
-          "ratio": 0.7027598342483914,
-          "dir": "Y",
-          "classification": "rigid"
-        },
-        "2": {
-          "ratio": 0.832412678362852,
-          "dir": "Y",
-          "classification": "rigid"
-        },
-        "3": {
-          "ratio": 0.8788752344961067,
-          "dir": "Y",
-          "classification": "rigid"
-        },
-        "4": {
-          "ratio": 0.8874586984250468,
-          "dir": "Y",
-          "classification": "rigid"
-        },
-        "5": {
-          "ratio": 0.8770901965722671,
-          "dir": "Y",
-          "classification": "rigid"
-        },
-        "6": {
-          "ratio": 0.8562510965442334,
-          "dir": "Y",
-          "classification": "rigid"
-        }
-      },
-      "computed_classification": "rigid",
-      "computed_ratio": 0.8874586984250468
     }
   },
   "physical_layout": {
@@ -4877,15 +4879,17 @@
       "Roof": 80
     },
     "part_counts": {
-      "plate": 8432,
-      "bolt": 38328,
-      "weld": 2048
+      "plate": 15928,
+      "bolt": 47664,
+      "weld": 20720
     },
     "joint_types": {
       "Column base": 109,
       "Beam shear connection": 2256,
       "Brace end": 384,
-      "Purlin cleat": 512
+      "Purlin cleat": 512,
+      "Stud bearing foot clip": 1840,
+      "Girt packed shear cleat": 2828
     },
     "panel_openings": 0,
     "member_workpoint_top_mm": 18145.0,
@@ -5404,9 +5408,9 @@
   ],
   "physical_member_count": 14138,
   "physical_panel_count": 816,
-  "connection_occurrences": 3261,
+  "connection_occurrences": 7929,
   "profile_count": 7,
-  "handoff_sha256": "4127ef28da081978e896d2213e5525f1fad84a25db03daaf6e2fa811a896833e",
+  "handoff_sha256": "21a3011eaf4e69861314d856ca666e1a8f9ae51a9a17346f6e54b6cbee623e9f",
   "native_files": {
     "design/calc_package_cfs.json": "d9e8420c6ae458a5bbf46eb3bf38d9e8515e3dc3f9c8e5660879d1028b23fb29",
     "cfg_snapshot.json": "4ac4b6bb6e9a51e234cb68d14a064ee2aa34e325279645143dc9cf48586b9e11",
@@ -5453,6 +5457,7 @@
     "VB_x_kN": 812.9311068345107,
     "VB_y_kN": 1469.9618652986053
   },
+  "native_warnings": [],
   "installed_bearings": {
     "Floor / WPB400X300X155.26 / CLR180X50X20X3.15": {
       "samples": 10350,
@@ -5465,5 +5470,22 @@
       "max_panel_underside_offset_mm": 470.0
     }
   },
-  "native_warnings": []
+  "wall_guides": {
+    "stud_ends": 8640,
+    "fitted": 1840,
+    "ends": {
+      "foot": 1840
+    },
+    "holds": {
+      "full single receiving flange unavailable": 1336,
+      "another member, part or panel in clip envelope": 5464
+    }
+  },
+  "girt_clips": {
+    "girt_ends": 4816,
+    "fitted": 2828,
+    "holds": {
+      "another member, hardware or envelope at the cleat": 1988
+    }
+  }
 }

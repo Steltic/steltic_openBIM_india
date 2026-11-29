@@ -32,7 +32,7 @@ def member_pairs(cert):
     return pairs
 
 
-def verify_rebuild(directory, manifest):
+def verify_rebuild(directory, manifest, require_ifc_bytes=False):
     """Compare independent rebuilds with the source and counts in the published issue."""
     accepted = release_index(directory)
     cases = {case["id"]:case for case in accepted["cases"]}
@@ -44,6 +44,10 @@ def verify_rebuild(directory, manifest):
     for row in rows:
         case = cases[row["id"]]
         cert = record(manifest.parent/row["delivery"]/"certificate.json")
+        if require_ifc_bytes:
+            actual = file_sha(manifest.parent/row["delivery"]/"model.ifc")
+            if actual != cert["sha256"]["model.ifc"] or actual != case["sha256"]["model.ifc"]:
+                raise ValueError(f"{row['id']}: rebuilt IFC bytes differ from the checked issue")
         with ZipFile(directory/case["archive"]) as archive:
             issued = json.loads(archive.read("certificate.json"))
             prior = member_pairs(issued)
@@ -70,6 +74,19 @@ def verify(directory):
     expected={f"IN_{prefix}Ex{n}" for prefix,count in (("",21),("CFS_",15)) for n in range(1,count+1)}
     if {r["id"] for r in accepted["cases"]}!=expected or len(accepted["cases"])!=36 or reviews.keys()!=expected:
         raise ValueError("Incomplete issued building or visual review inventory")
+    paper = directory/"drawing-inspection.json"
+    if paper.is_file():
+        inspected = record(paper)
+        reviewed = {row["id"]:row for row in inspected["cases"]}
+        if (inspected["visual_review_sha256"] != file_sha(directory/"visual-review.json") or
+                inspected["pipeline_sha256"] != accepted["pipeline_sha256"] or
+                len(inspected["cases"]) != len(expected) or reviewed.keys() != expected):
+            raise ValueError("Paper inspection refers to another drawing issue")
+        for case in accepted["cases"]:
+            row = reviewed[case["id"]]
+            if (row["drawing_pdf_sha256"] != case["sha256"]["drawings.pdf"] or
+                    row["handoff_sha256"] != case["sha256"]["handoff.json"] or row["total_sheets"] != case["sheets"]):
+                raise ValueError(f"{case['id']}: stale paper inspection")
     if len(references)!=40 or len({(r["id"],r["unit"]) for r in references})!=40:
         raise ValueError("Incomplete or repeated independent unit comparison")
     if set(cfs_replays)!={f"IN_CFS_Ex{n}" for n in range(1,16)}:
@@ -94,6 +111,13 @@ def verify(directory):
             repeated=cfs_replays[key]
             if not repeated["passed"] or repeated["issued_handoff_sha256"]!=source or repeated["native_source_files_rehashed"]<1:
                 raise ValueError(f"{key}: independent native replay no longer identifies the issued job")
+            hardware = handoff.parent/"wall-ifc-readback.json"
+            if hardware.is_file():
+                measured = record(hardware)
+                if (measured["case"] != key or measured["ifc_sha256"] != case["sha256"]["model.ifc"] or
+                        measured["handoff_sha256"] != source or measured["hardware_fit_status"] != "pass" or
+                        measured["member_coordination"]["positive_volume_pairs"] != case["member_pairs"]):
+                    raise ValueError(f"{key}: the saved wall hardware inspection differs from the issued IFC")
         if (source!=case["sha256"]["handoff.json"] or source!=evidence["handoff_sha256"] or
             case["native"]!={r["unit"]:r["fresh"]["native_status"] for r in comparison} or
             any(source!=r["handoff_sha256"] for r in comparison)):
@@ -160,7 +184,11 @@ def verify(directory):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rebuild", type=Path, help="Verified all-building or partial rebuild manifest to match against the issue")
+    parser.add_argument("--require-ifc-bytes", action="store_true",
+                        help="On the issue platform, compare each regenerated IFC file's SHA-256 with the published model")
     args = parser.parse_args()
+    if args.require_ifc_bytes and not args.rebuild:
+        parser.error("--require-ifc-bytes needs the manifest from a rebuild")
     directory = ROOT/"validation"
-    result = verify_rebuild(directory, args.rebuild) if args.rebuild else verify(directory)
+    result = verify_rebuild(directory, args.rebuild, args.require_ifc_bytes) if args.rebuild else verify(directory)
     print(json.dumps(result))

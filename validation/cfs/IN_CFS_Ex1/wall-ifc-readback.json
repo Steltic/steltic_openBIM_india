@@ -1,0 +1,69 @@
+{
+  "case": "IN_CFS_Ex1",
+  "ifc_sha256": "7bb1b8b73175ee111be200d18ceadd0cbc898d045de2227e19881823717d6074",
+  "handoff_sha256": "ab51fe199f7cb08bb46759916240e536bec1b157f62c580f16cbbac75b454a14",
+  "hardware_fit_status": "pass",
+  "length_unit": "mm",
+  "member_coordination": {
+    "status": "hold",
+    "members": 556,
+    "positive_volume_pairs": 1031,
+    "volume_tolerance_mm3": 1.0
+  },
+  "exhaustive_checks": {
+    "fitted_joints": 96,
+    "joints_by_type": {
+      "Girt packed shear cleat": 96
+    },
+    "joint_receiver_relationship_sets_checked": 96,
+    "pin_axes": 192,
+    "unique_through_web_bores": 192,
+    "plate_apertures_traversed_and_both_faces_reached": 384,
+    "maximum_joint_position_difference_mm": 0.0,
+    "maximum_frozen_pin_bore_endpoint_or_diameter_difference_mm": 0.0,
+    "maximum_pin_to_bore_axis_distance_mm": 0.0,
+    "minimum_radial_web_clearance_mm": 0.75,
+    "minimum_radial_plate_aperture_clearance_mm": 0.7312610444245458,
+    "minimum_pin_reach_beyond_nominal_web_bore_mm": 2.0
+  },
+  "sampled_solid_checks": {
+    "selection": "One installed joint per registered detail ID in this building.",
+    "installed_joints": 2,
+    "weld_root_lines": 8,
+    "pin_and_bore_lines": 4,
+    "maximum_root_to_receiver_distance_mm": 0.0,
+    "maximum_member_end_gap_difference_mm": 0.0,
+    "minimum_web_stock_length_before_drilling_mm": 4.0,
+    "maximum_residual_steel_path_through_apertures_mm": 0.0,
+    "minimum_radial_plate_aperture_clearance_mm": 0.7312610444245458,
+    "specimens": [
+      {
+        "detail_id": "girt-clip:cfs:girt-CLR250X80X25X4:u1",
+        "joint_mark": "GC-M00494-1",
+        "supported_member_mark": "M00494",
+        "receiver_mark": "M00001",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      },
+      {
+        "detail_id": "girt-clip:cfs:girt-CLR250X80X25X4:u-1",
+        "joint_mark": "GC-M00498-1",
+        "supported_member_mark": "M00498",
+        "receiver_mark": "M00002",
+        "measured_member_end_gap_mm": 0.0,
+        "maximum_root_to_receiver_distance_mm": 0.0
+      }
+    ]
+  },
+  "measurement_limits": {
+    "maximum_joint_position_or_frozen_pin_bore_endpoint_or_diameter_difference_mm": 0.021,
+    "maximum_pin_to_bore_axis_distance_mm": 0.021,
+    "minimum_radial_web_clearance_exclusive_mm": 0.0,
+    "minimum_radial_plate_aperture_clearance_exclusive_mm": 0.045,
+    "allowable_pin_reach_shortfall_at_discrete_face_mm": 0.021,
+    "minimum_absolute_pin_plate_normal_cosine": 0.999,
+    "maximum_sampled_end_plane_or_weld_receiver_distance_mm": 0.031,
+    "minimum_sampled_initial_web_stock_length_exclusive_mm": 0.1,
+    "maximum_sampled_residual_steel_path_exclusive_mm": 0.05
+  }
+}

@@ -1,0 +1,1863 @@
+{
+  "scope": "India hot-rolled examples. Counts refer to the independently reopened pre-reissue IFCs. Final pair-by-pair results are in each new saved-IFC certificate.",
+  "baseline_commit": "f18e3566b7f5395fcf059b30e3cd9be2dfd6fda3",
+  "cross_frame_offset_basis": "The example is for separating one tube normally to both centre lines by enough to clear both outside diameters. N e is the associated first-order offset moment. A split offset, a designed crossover or a replacement truss has a different load path requiring its own checks.",
+  "action_families": {
+    "portal_fly": "Keep the PEB compression flange restraint and secondary workpoints. Design a gusset or cleat from the measured flange surfaces, the two M20 holes, the cold-formed wall thickness and the full reversed brace force. Check secondary bearing/tear-out, local bending and bolt eccentricity.",
+    "cross_frames": "Replace or detail the intersecting three-member CHS cross-frames as a complete system. Check both restraint directions, nodal stiffness, both flange shoes, receiving web, continuous diaphragm transfer and added steel weight. A longitudinal offset introduces end eccentricity.",
+    "primary_joint": "Set out column, beam, brace and plate solids at each common workpoint. Check shear and moment continuity, bolt grip and clearance, end preparation, column web/flange forces and any storey splice before trimming primary steel.",
+    "roof_steel": "Issue gusseted or mechanically separated roof-plan braces and purlin bridging. Check the real termination, crossover clearance and transfer into the purlin web or diaphragm for each load reversal.",
+    "openings": "Set out jamb/lintel and girts against the clear opening and supporting steel. Verify cladding end reactions, jamb/lintel capacity, new cleats and fasteners before changing a girt span.",
+    "truss": "Detail the heel, knee, gussets, chord intersections and roof restraint as a single assembly from the native Section 12 forces. Confirm drilled angle fit, through-grip, weld preparation, eccentricity and rotation clearance.",
+    "runway": "Use the checked MC350 cap on the NPB750 gantry. Retain supplier review for the running rail, lateral restraint attachment and crane operating conditions."
+  },
+  "cases": [
+    {
+      "case": "IN_Ex1",
+      "title": "PEB factory shed: 30 m clear-span tapered welded portal frames, pinned bases, brick dado, Bengaluru",
+      "source_decision": "Portal fly-brace toes and gable/wall braces require dimensioned attachment geometry.",
+      "prior_handoff_sha256": "2efd4365024e218c98a7431a41d0e620f3d68075a83aecc5f9147cf3e553cf41",
+      "issued_handoff_sha256": "2efd4365024e218c98a7431a41d0e620f3d68075a83aecc5f9147cf3e553cf41",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "5d5e9f80ad4ee6fbe1ae4e83b84ca4c86f085fa6b3185c6c8351445f763b1e21",
+      "prior_positive_pairs": 554,
+      "member_count": 658,
+      "joint_count": 449,
+      "action_families": [
+        "primary_joint",
+        "portal_fly",
+        "roof_steel",
+        "openings"
+      ],
+      "major_interferences": [
+        {
+          "roles": "rafter / rafter flange brace",
+          "pair_count": 108,
+          "example_member_ids": [
+            "Main-FLY-R-1-0-1",
+            "Main-R0-1-lo-m1"
+          ],
+          "example_common_volume_mm3": 59653.641,
+          "example_location_mm": [
+            1560.09,
+            7569.52,
+            9668.62
+          ]
+        },
+        {
+          "roles": "column / column flange brace",
+          "pair_count": 88,
+          "example_member_ids": [
+            "Main-C1-10-m1",
+            "Main-FLY-C-10-1-2"
+          ],
+          "example_common_volume_mm3": 58549.889,
+          "example_location_mm": [
+            29576.86,
+            74932.91,
+            4732.15
+          ]
+        },
+        {
+          "roles": "purlin / rafter flange brace",
+          "pair_count": 66,
+          "example_member_ids": [
+            "Main-FLY-R-0-1-1",
+            "Main-PU-19-1"
+          ],
+          "example_common_volume_mm3": 2355.123,
+          "example_location_mm": [
+            28630.76,
+            828.29,
+            10716.69
+          ]
+        },
+        {
+          "roles": "column flange brace / girt",
+          "pair_count": 44,
+          "example_member_ids": [
+            "Main-FLY-C-0-1-1",
+            "Main-GI-1-1-0-0"
+          ],
+          "example_common_volume_mm3": 2770.374,
+          "example_location_mm": [
+            30566.0,
+            885.4,
+            2952.12
+          ]
+        }
+      ]
+    },
+    {
+      "case": "IN_Ex2",
+      "title": "Grade A logistics warehouse: modular multi-span PEB frames, 12 m clear height, dock canopy, Bhiwandi (Zone III)",
+      "source_decision": "Multi-span portal fly-bracing, roof bracing and canopy load-transfer interfaces remain for detailing.",
+      "prior_handoff_sha256": "393de1fa97b0fa8794c45a0d13a23dd6c5281a6f92e1f98c9547d1d0062d9a92",
+      "issued_handoff_sha256": "393de1fa97b0fa8794c45a0d13a23dd6c5281a6f92e1f98c9547d1d0062d9a92",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "a5df4e9ad1cb3ca52ede3b0647998a38bb07feb95664755e65734be87f4091f1",
+      "prior_positive_pairs": 2733,
+      "member_count": 3680,
+      "joint_count": 2616,
+      "action_families": [
+        "primary_joint",
+        "portal_fly",
+        "roof_steel",
+        "openings"
+      ],
+      "major_interferences": [
+        {
+          "roles": "rafter / rafter flange brace",
+          "pair_count": 924,
+          "example_member_ids": [
+            "Main-FLY-R-1-0-5",
+            "Main-R0-1-lo-m1"
+          ],
+          "example_common_volume_mm3": 80092.279,
+          "example_location_mm": [
+            4209.78,
+            9074.65,
+            12887.47
+          ]
+        },
+        {
+          "roles": "purlin / rafter flange brace",
+          "pair_count": 504,
+          "example_member_ids": [
+            "Main-FLY-R-0-1-13",
+            "Main-PU-96-1"
+          ],
+          "example_common_volume_mm3": 1344.77,
+          "example_location_mm": [
+            80940.8,
+            750.2,
+            14255.48
+          ]
+        },
+        {
+          "roles": "column / column flange brace",
+          "pair_count": 260,
+          "example_member_ids": [
+            "Main-C4-12-m1",
+            "Main-FLY-C-12-1-5"
+          ],
+          "example_common_volume_mm3": 105909.315,
+          "example_location_mm": [
+            95624.44,
+            107921.31,
+            6981.53
+          ]
+        },
+        {
+          "roles": "gable rafter / rafter flange brace",
+          "pair_count": 172,
+          "example_member_ids": [
+            "Main-E742",
+            "Main-FLY-R-0-0-25"
+          ],
+          "example_common_volume_mm3": 79486.381,
+          "example_location_mm": [
+            26945.82,
+            64.44,
+            14032.57
+          ]
+        }
+      ]
+    },
+    {
+      "case": "IN_Ex3",
+      "title": "PEB crane shed: 24 m span, 10 t EOT crane on column brackets, fixed bases, Nagpur (Zone II)",
+      "source_decision": "The portal and crane-shed flange restraints require two-end plate and Z-section attachment checks.",
+      "prior_handoff_sha256": "e58d3706af4d6810a5c8464485f42065022c9b78245362af19cbdd0ba3ed7c18",
+      "issued_handoff_sha256": "e58d3706af4d6810a5c8464485f42065022c9b78245362af19cbdd0ba3ed7c18",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "a7df2a259d4e88a5fb7bb80f39a023469ce4f92b795163fe55dcfeb25bd98ebe",
+      "prior_positive_pairs": 484,
+      "member_count": 560,
+      "joint_count": 383,
+      "action_families": [
+        "primary_joint",
+        "portal_fly",
+        "roof_steel",
+        "openings"
+      ],
+      "major_interferences": [
+        {
+          "roles": "column / column flange brace",
+          "pair_count": 90,
+          "example_member_ids": [
+            "Main-C1-8-m1",
+            "Main-FLY-C-8-1-1"
+          ],
+          "example_common_volume_mm3": 58131.451,
+          "example_location_mm": [
+            23566.67,
+            59925.09,
+            1681.77
+          ]
+        },
+        {
+          "roles": "rafter / rafter flange brace",
+          "pair_count": 70,
+          "example_member_ids": [
+            "Main-FLY-R-1-0-3",
+            "Main-R0-1-lo-m1"
+          ],
+          "example_common_volume_mm3": 59624.068,
+          "example_location_mm": [
+            4542.62,
+            7569.22,
+            10152.12
+          ]
+        },
+        {
+          "roles": "column flange brace / girt",
+          "pair_count": 45,
+          "example_member_ids": [
+            "Main-FLY-C-0-1-1",
+            "Main-GI-1-1-1-0"
+          ],
+          "example_common_volume_mm3": 5231.666,
+          "example_location_mm": [
+            24466.0,
+            838.19,
+            1640.63
+          ]
+        },
+        {
+          "roles": "purlin / rafter flange brace",
+          "pair_count": 45,
+          "example_member_ids": [
+            "Main-FLY-R-0-1-1",
+            "Main-PU-15-1"
+          ],
+          "example_common_volume_mm3": 2450.346,
+          "example_location_mm": [
+            22620.81,
+            703.36,
+            10617.19
+          ]
+        }
+      ]
+    },
+    {
+      "case": "IN_Ex4",
+      "title": "PEB fulfilment warehouse in seismic Zone IV: 30 m clear-span SMRF portals, Farrukhnagar (Delhi NCR)",
+      "source_decision": "Portal eaves, moment knees, roof braces, gable posts and thin Z sections require joint-specific fit.",
+      "prior_handoff_sha256": "16c8ef867729272e9d9cc5eb567460b5665cd3d656a5c48913a24e1122e51c54",
+      "issued_handoff_sha256": "16c8ef867729272e9d9cc5eb567460b5665cd3d656a5c48913a24e1122e51c54",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "69421bb618bca5a9bf7841b79ddbeba9f9db359b481ea0f91a7371a930b9f947",
+      "prior_positive_pairs": 757,
+      "member_count": 962,
+      "joint_count": 667,
+      "action_families": [
+        "primary_joint",
+        "portal_fly",
+        "roof_steel",
+        "openings"
+      ],
+      "major_interferences": [
+        {
+          "roles": "column / column flange brace",
+          "pair_count": 182,
+          "example_member_ids": [
+            "Main-C1-12-m1",
+            "Main-FLY-C-12-1-1"
+          ],
+          "example_common_volume_mm3": 105996.666,
+          "example_location_mm": [
+            29637.47,
+            89921.29,
+            2981.61
+          ]
+        },
+        {
+          "roles": "rafter / rafter flange brace",
+          "pair_count": 132,
+          "example_member_ids": [
+            "Main-FLY-R-1-0-1",
+            "Main-R0-1-lo-m1"
+          ],
+          "example_common_volume_mm3": 81078.172,
+          "example_location_mm": [
+            1558.41,
+            7568.26,
+            10185.79
+          ]
+        },
+        {
+          "roles": "column flange brace / girt",
+          "pair_count": 91,
+          "example_member_ids": [
+            "Main-FLY-C-0-1-1",
+            "Main-GI-1-1-0-0"
+          ],
+          "example_common_volume_mm3": 4305.097,
+          "example_location_mm": [
+            30541.0,
+            846.19,
+            2974.16
+          ]
+        },
+        {
+          "roles": "purlin / rafter flange brace",
+          "pair_count": 78,
+          "example_member_ids": [
+            "Main-FLY-R-0-1-1",
+            "Main-PU-19-1"
+          ],
+          "example_common_volume_mm3": 2627.153,
+          "example_location_mm": [
+            28628.07,
+            815.67,
+            11192.84
+          ]
+        }
+      ]
+    },
+    {
+      "case": "IN_Ex5",
+      "title": "Rooftop solar on an existing PEB shed: check the IN_Ex1 factory as built for a C&I rooftop PV array, Bengaluru",
+      "source_decision": "PV purlins and their attachment are revised under the companion HR5 engineering release. The independent portal and roof-brace clashes remain open.",
+      "prior_handoff_sha256": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad",
+      "issued_handoff_sha256": "61c372961170acf5595c2c299a1ed990cf3b47bb9f2df0abb5e02a9d339967b6",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "2ad43224aec06cfe2eeae35f570c9e16439f73b736bf806ec7bec14b20fdfa2b",
+      "prior_positive_pairs": 554,
+      "member_count": 658,
+      "joint_count": 449,
+      "action_families": [
+        "primary_joint",
+        "portal_fly",
+        "roof_steel",
+        "openings"
+      ],
+      "major_interferences": [
+        {
+          "roles": "rafter / rafter flange brace",
+          "pair_count": 108,
+          "example_member_ids": [
+            "Main-FLY-R-1-0-1",
+            "Main-R0-1-lo-m1"
+          ],
+          "example_common_volume_mm3": 59653.641,
+          "example_location_mm": [
+            1560.09,
+            7569.52,
+            9668.62
+          ]
+        },
+        {
+          "roles": "column / column flange brace",
+          "pair_count": 88,
+          "example_member_ids": [
+            "Main-C1-10-m1",
+            "Main-FLY-C-10-1-2"
+          ],
+          "example_common_volume_mm3": 58549.889,
+          "example_location_mm": [
+            29576.86,
+            74932.91,
+            4732.15
+          ]
+        },
+        {
+          "roles": "purlin / rafter flange brace",
+          "pair_count": 66,
+          "example_member_ids": [
+            "Main-FLY-R-0-1-1",
+            "Main-PU-19-1"
+          ],
+          "example_common_volume_mm3": 2355.123,
+          "example_location_mm": [
+            28630.76,
+            828.29,
+            10716.69
+          ]
+        },
+        {
+          "roles": "column flange brace / girt",
+          "pair_count": 44,
+          "example_member_ids": [
+            "Main-FLY-C-0-1-1",
+            "Main-GI-1-1-0-0"
+          ],
+          "example_common_volume_mm3": 2770.374,
+          "example_location_mm": [
+            30566.0,
+            885.4,
+            2952.12
+          ]
+        }
+      ]
+    },
+    {
+      "case": "IN_Ex6",
+      "title": "Multi-bay OMRF warehouse + storage mezzanine, Hyderabad (wind + seismic) (India)",
+      "source_decision": "Moment-connected WPB beams have bores, cover plates and CJP flanges. Moving their fin or narrowing a flange changes the moment-transfer detail.",
+      "prior_handoff_sha256": "59cf70df765eab3a50cf4172d13516eb65b27d3831f1f883a1bccdeadf1474d0",
+      "issued_handoff_sha256": "59cf70df765eab3a50cf4172d13516eb65b27d3831f1f883a1bccdeadf1474d0",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "b75607f425ca5d023a6375df38e6af36a80c4854419c3e5d7df0421b7501ad59",
+      "prior_positive_pairs": 88,
+      "member_count": 297,
+      "joint_count": 644,
+      "action_families": [
+        "primary_joint",
+        "openings"
+      ],
+      "major_interferences": [
+        {
+          "roles": "beam / column",
+          "pair_count": 68,
+          "example_member_ids": [
+            "Main-E1",
+            "Main-E46"
+          ],
+          "example_common_volume_mm3": 74076.73,
+          "example_location_mm": [
+            124.17,
+            54.67,
+            4190.0
+          ]
+        },
+        {
+          "roles": "beam / door jamb",
+          "pair_count": 8,
+          "example_member_ids": [
+            "Main-E46",
+            "Main-JAMB-Y0-1-1"
+          ],
+          "example_common_volume_mm3": 91428.397,
+          "example_location_mm": [
+            21.67,
+            5920.0,
+            4195.33
+          ]
+        },
+        {
+          "roles": "beam / door lintel",
+          "pair_count": 8,
+          "example_member_ids": [
+            "Main-E37",
+            "Main-LINT-X0-1"
+          ],
+          "example_common_volume_mm3": 287040.0,
+          "example_location_mm": [
+            9666.67,
+            -1.53,
+            4507.8
+          ]
+        },
+        {
+          "roles": "column / door lintel",
+          "pair_count": 4,
+          "example_member_ids": [
+            "Main-E32",
+            "Main-LINT-Y1-1"
+          ],
+          "example_common_volume_mm3": 525659.821,
+          "example_location_mm": [
+            18145.0,
+            8000.0,
+            4560.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "IN_Ex7",
+      "title": "single-storey crane-bay industrial building, OMRF portals + OCBF end bays, 200 kN EOT crane, Visakhapatnam",
+      "source_decision": "Selected MC350 replaces MC300 in all 16 runway spans. Native crane, bracket and global actions were rerun. The other ordinary-frame, purlin bridging and roof-brace conflicts remain.",
+      "prior_handoff_sha256": "180cad02d26148e578f54fd96004f363e34fce5313d48edd9e3fcbddd6dd64e1",
+      "issued_handoff_sha256": "e6a286ce5c4b902bea077b5adea58f025d9fae18fd3cc4dee55f507bbd0a430b",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "410cf9283daec1a1b2a9af762b4c0b9fa03d4759bedc72d973124c8a838984d4",
+      "prior_positive_pairs": 689,
+      "member_count": 642,
+      "joint_count": 577,
+      "action_families": [
+        "primary_joint",
+        "roof_steel",
+        "openings",
+        "runway"
+      ],
+      "major_interferences": [
+        {
+          "roles": "purlin / purlin bridging",
+          "pair_count": 384,
+          "example_member_ids": [
+            "Main-PU-6-1",
+            "Main-PURLIN-BRIDGE-0-1-6"
+          ],
+          "example_common_volume_mm3": 4323.245,
+          "example_location_mm": [
+            9040.79,
+            2991.67,
+            13195.62
+          ]
+        },
+        {
+          "roles": "purlin bridging / purlin bridging",
+          "pair_count": 80,
+          "example_member_ids": [
+            "Main-PURLIN-BRIDGE-0-1-5",
+            "Main-PURLIN-BRIDGE-0-1-6"
+          ],
+          "example_common_volume_mm3": 3492.091,
+          "example_location_mm": [
+            9034.29,
+            2991.67,
+            13199.88
+          ]
+        },
+        {
+          "roles": "beam / purlin bridging",
+          "pair_count": 64,
+          "example_member_ids": [
+            "Main-E53",
+            "Main-PURLIN-BRIDGE-0-1-6"
+          ],
+          "example_common_volume_mm3": 1850.141,
+          "example_location_mm": [
+            10498.13,
+            2975.0,
+            12560.04
+          ]
+        },
+        {
+          "roles": "beam / rafter",
+          "pair_count": 32,
+          "example_member_ids": [
+            "Main-E35",
+            "Main-E53"
+          ],
+          "example_common_volume_mm3": 86849.157,
+          "example_location_mm": [
+            10433.57,
+            0.0,
+            12377.93
+          ]
+        }
+      ],
+      "runway": {
+        "cap_before": "MC300",
+        "cap_after": "MC350",
+        "pairs_cleared": 16,
+        "straight_web_seat_mm": 270.0,
+        "rolled_section_intersection_mm2": 0.0,
+        "previous_intersection_at_6_degree_slope_mm2": 242.1532,
+        "bracket_tributary_dead_N": [
+          25400,
+          25972.265
+        ],
+        "surge_Iy_mm4": [
+          107630650.0,
+          143630650.0
+        ]
+      }
+    },
+    {
+      "case": "IN_Ex8",
+      "title": "Single-storey industrial portal shed, Chennai (wind-governed), steel SMRF / SMF (India)",
+      "source_decision": "Roof and floor restraint tubes cross other tubes and primary steel. Their weld shoes and collector connection govern any revised planes.",
+      "prior_handoff_sha256": "f2e9d631fc80a697ef9b5c3397347471b9e04c138438b3528d7465a2e092bf7a",
+      "issued_handoff_sha256": "f2e9d631fc80a697ef9b5c3397347471b9e04c138438b3528d7465a2e092bf7a",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "a2c6c0e07cbc82474cafe2d771a2613bf798cddd66fecfaf714fe694daaa756e",
+      "prior_positive_pairs": 3876,
+      "member_count": 990,
+      "joint_count": 435,
+      "action_families": [
+        "primary_joint",
+        "cross_frames",
+        "roof_steel",
+        "openings"
+      ],
+      "major_interferences": [
+        {
+          "roles": "diagonal flange restraint / diagonal flange restraint",
+          "pair_count": 1008,
+          "example_member_ids": [
+            "Main-FLANGE-176",
+            "Main-FLANGE-179"
+          ],
+          "example_common_volume_mm3": 912317.917,
+          "example_location_mm": [
+            12008.37,
+            2617.51,
+            9067.83
+          ]
+        },
+        {
+          "roles": "diagonal flange restraint / transverse flange tie",
+          "pair_count": 830,
+          "example_member_ids": [
+            "Main-FLANGE-1",
+            "Main-FLANGE-2"
+          ],
+          "example_common_volume_mm3": 793435.657,
+          "example_location_mm": [
+            11335.64,
+            -106.43,
+            9359.4
+          ]
+        },
+        {
+          "roles": "diagonal flange restraint / rafter",
+          "pair_count": 464,
+          "example_member_ids": [
+            "Main-E27",
+            "Main-FLANGE-2"
+          ],
+          "example_common_volume_mm3": 2810339.359,
+          "example_location_mm": [
+            8118.84,
+            -0.69,
+            8789.93
+          ]
+        },
+        {
+          "roles": "purlin / purlin bridging",
+          "pair_count": 336,
+          "example_member_ids": [
+            "Main-PU-7-1",
+            "Main-PURLIN-BRIDGE-0-1-7"
+          ],
+          "example_common_volume_mm3": 2989.718,
+          "example_location_mm": [
+            10538.47,
+            1991.67,
+            9708.8
+          ]
+        }
+      ],
+      "cross_frame_offset_screen": {
+        "members": [
+          "Main-FLANGE-101",
+          "Main-FLANGE-102"
+        ],
+        "crossing_angle_deg": 4.72,
+        "original_axis_separation_mm": 0.0,
+        "diameters_mm": [
+          219.1,
+          219.1
+        ],
+        "normal_separation_additional_mm": 219.1,
+        "force_member": "Main-FLANGE-101",
+        "native_axial_design_kN": 81.445,
+        "nominal_single_offset_end_moment_kNm": 17.845,
+        "retained_supports": [
+          "Main-E22",
+          "Main-E42"
+        ]
+      }
+    },
+    {
+      "case": "IN_Ex9",
+      "title": "Gable warehouse + low-roof lean-to office, SMF portals with SCBF longitudinal bracing, Shimla (snow)",
+      "source_decision": "Hall and lean-to compression restraint, girt connections and different roof elevations require coordinated tie and shoe details.",
+      "prior_handoff_sha256": "1bf25e63fc90ac3cf737a936e42616e239c8ec3914f1ab14af38e81367dec5f5",
+      "issued_handoff_sha256": "1bf25e63fc90ac3cf737a936e42616e239c8ec3914f1ab14af38e81367dec5f5",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "6667e4e99d73a0bef3b13ce1474d8c168f25a28e52236369c0eaedfd76688a8c",
+      "prior_positive_pairs": 3977,
+      "member_count": 1348,
+      "joint_count": 715,
+      "action_families": [
+        "primary_joint",
+        "cross_frames",
+        "roof_steel"
+      ],
+      "major_interferences": [
+        {
+          "roles": "diagonal flange restraint / transverse flange tie",
+          "pair_count": 666,
+          "example_member_ids": [
+            "Main-FLANGE-1",
+            "Main-FLANGE-2"
+          ],
+          "example_common_volume_mm3": 211985.02,
+          "example_location_mm": [
+            -14.95,
+            7308.17,
+            8353.27
+          ]
+        },
+        {
+          "roles": "diagonal flange restraint / rafter",
+          "pair_count": 544,
+          "example_member_ids": [
+            "Main-E36",
+            "Main-FLANGE-26"
+          ],
+          "example_common_volume_mm3": 96103.375,
+          "example_location_mm": [
+            12007.41,
+            112.02,
+            10659.4
+          ]
+        },
+        {
+          "roles": "diagonal flange restraint / diagonal flange restraint",
+          "pair_count": 518,
+          "example_member_ids": [
+            "Main-FLANGE-134",
+            "Main-FLANGE-137"
+          ],
+          "example_common_volume_mm3": 946445.398,
+          "example_location_mm": [
+            12005.69,
+            18501.72,
+            11097.69
+          ]
+        },
+        {
+          "roles": "purlin / purlin bridging",
+          "pair_count": 448,
+          "example_member_ids": [
+            "Main-PU-7-1",
+            "Main-PURLIN-BRIDGE-0-1-7"
+          ],
+          "example_common_volume_mm3": 2670.077,
+          "example_location_mm": [
+            10542.66,
+            2493.67,
+            11168.16
+          ]
+        }
+      ],
+      "cross_frame_offset_screen": {
+        "members": [
+          "Main-FLANGE-101",
+          "Main-FLANGE-102"
+        ],
+        "crossing_angle_deg": 10.66,
+        "original_axis_separation_mm": 0.0,
+        "diameters_mm": [
+          152.4,
+          152.4
+        ],
+        "normal_separation_additional_mm": 152.4,
+        "force_member": "Main-FLANGE-101",
+        "native_axial_design_kN": 138.841,
+        "nominal_single_offset_end_moment_kNm": 21.159,
+        "retained_supports": [
+          "Main-E40",
+          "Main-E38"
+        ]
+      }
+    },
+    {
+      "case": "IN_Ex10",
+      "title": "single-storey big-box retail, perimeter SCBF, flexible (bare metal deck) roof diaphragm, Indore",
+      "source_decision": "Eight roof fins cannot fit between the web roots when shifted low enough for full column support.",
+      "prior_handoff_sha256": "41c0cc6f30d63f6a7a3fc2a8f074e20d1a3a9ef4d8694caa9dc58e0ebac2ac51",
+      "issued_handoff_sha256": "41c0cc6f30d63f6a7a3fc2a8f074e20d1a3a9ef4d8694caa9dc58e0ebac2ac51",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "23db7dd932e251adfdcb8b979e18a5a78f9f111f71b26bcab7c3d70b1b460c4a",
+      "prior_positive_pairs": 527,
+      "member_count": 520,
+      "joint_count": 989,
+      "action_families": [
+        "primary_joint",
+        "openings"
+      ],
+      "major_interferences": [
+        {
+          "roles": "beam / girder flange brace",
+          "pair_count": 195,
+          "example_member_ids": [
+            "Main-E42",
+            "Main-GIRDER-FLY-0-6"
+          ],
+          "example_common_volume_mm3": 106118.898,
+          "example_location_mm": [
+            249.43,
+            14997.58,
+            9685.0
+          ]
+        },
+        {
+          "roles": "girder flange brace / roof joist",
+          "pair_count": 154,
+          "example_member_ids": [
+            "Main-GIRDER-FLY-0-13",
+            "Main-SEC-1-0-2-1"
+          ],
+          "example_common_volume_mm3": 34683.923,
+          "example_location_mm": [
+            668.04,
+            32507.86,
+            10474.83
+          ]
+        },
+        {
+          "roles": "beam / column",
+          "pair_count": 56,
+          "example_member_ids": [
+            "Main-E12",
+            "Main-E74"
+          ],
+          "example_common_volume_mm3": 107592.936,
+          "example_location_mm": [
+            30011.27,
+            15000.96,
+            9356.55
+          ]
+        },
+        {
+          "roles": "beam / brace",
+          "pair_count": 36,
+          "example_member_ids": [
+            "Main-E102",
+            "Main-E66"
+          ],
+          "example_common_volume_mm3": 11030992.098,
+          "example_location_mm": [
+            10.5,
+            14483.47,
+            9713.84
+          ]
+        }
+      ],
+      "screened_fin_ends": {
+        "issued": 0,
+        "flange_reliefs": 0,
+        "held_per_reason": {
+          "A fully supported roof fin does not fit between the beam web roots": 8
+        }
+      }
+    },
+    {
+      "case": "IN_Ex11",
+      "title": "4-storey office wing and 2-storey light-manufacturing workshop wing, ordinary concentrically braced frames",
+      "source_decision": "Eighteen Office roof fins and their hole groups were lowered 85 mm. The lower tension flange alone is relieved at these 18 ends. Other floor splice and roof transfers retain holds.",
+      "prior_handoff_sha256": "9f407dc813253445f7f30195e2e331c1eea8815ee1c08b628c06af5a504e88f4",
+      "issued_handoff_sha256": "3ea29681aff22a25ce3c0b5a4d226101fd7c25f15ce6581286916d115cbc9a82",
+      "native_fingerprints_verified": 15,
+      "native_status": {
+        "Office": "complete",
+        "Workshop": "complete",
+        "composite": "complete"
+      },
+      "prior_saved_ifc_sha256": "c6689d400b38f6a256992ce69068b8b64bd9493c77b7e3ae10de638c46e3e9ee",
+      "prior_positive_pairs": 1206,
+      "member_count": 582,
+      "joint_count": 1710,
+      "action_families": [
+        "primary_joint"
+      ],
+      "major_interferences": [
+        {
+          "roles": "brace / column",
+          "pair_count": 316,
+          "example_member_ids": [
+            "Office-E1",
+            "Office-E112"
+          ],
+          "example_common_volume_mm3": 757479.612,
+          "example_location_mm": [
+            85.68,
+            -5.0,
+            151.88
+          ]
+        },
+        {
+          "roles": "beam / brace",
+          "pair_count": 308,
+          "example_member_ids": [
+            "Office-E144",
+            "Office-E168"
+          ],
+          "example_common_volume_mm3": 2837430.86,
+          "example_location_mm": [
+            4.5,
+            444.53,
+            7547.79
+          ]
+        },
+        {
+          "roles": "brace / brace",
+          "pair_count": 204,
+          "example_member_ids": [
+            "Office-E112",
+            "Office-E113"
+          ],
+          "example_common_volume_mm3": 2269098.455,
+          "example_location_mm": [
+            3643.85,
+            -5.6,
+            2091.44
+          ]
+        },
+        {
+          "roles": "beam / column",
+          "pair_count": 198,
+          "example_member_ids": [
+            "Office-E22",
+            "Office-E85"
+          ],
+          "example_common_volume_mm3": 77839.252,
+          "example_location_mm": [
+            7322.0,
+            7490.5,
+            4541.67
+          ]
+        }
+      ],
+      "screened_fin_ends": {
+        "issued": 18,
+        "flange_reliefs": 18,
+        "held_per_reason": {
+          "Column division plate crosses the beam or fin at the splice workpoint": 64,
+          "Lowering the fin would introduce an axial or transverse force eccentricity": 4,
+          "Full-span minimum section strength/stability or deflection does not pass": 4
+        },
+        "detail_register": "validation/hr/IN_Ex11/fin-end-review.json",
+        "steel_removed_kg": 33.9544,
+        "maximum_cjp_DC": 0.8979473,
+        "maximum_strength_DC": 0.8264213,
+        "maximum_net_drilled_DC": 0.2279159,
+        "maximum_block_shear_DC": 0.2314489
+      }
+    },
+    {
+      "case": "IN_Ex12",
+      "title": "3-storey SMF school, Z-plan of three seismically separated wings, Chandigarh (importance)",
+      "source_decision": "The movement joint and two independent units are retained. Weak-axis fins intersect their division plate or lack room for full roof support.",
+      "prior_handoff_sha256": "043a9a08b98aed81c6b217c48f896b8f73ba9123625d5547ae7f449b7643695b",
+      "issued_handoff_sha256": "043a9a08b98aed81c6b217c48f896b8f73ba9123625d5547ae7f449b7643695b",
+      "native_fingerprints_verified": 19,
+      "native_status": {
+        "Classroom": "complete",
+        "Gym": "complete",
+        "Link": "complete",
+        "composite": "complete"
+      },
+      "prior_saved_ifc_sha256": "03d00d4640c501a018d48dc41acfa9bec12a94badb3f450da3ac5280e4dcf9b3",
+      "prior_positive_pairs": 8183,
+      "member_count": 1343,
+      "joint_count": 853,
+      "action_families": [
+        "primary_joint",
+        "cross_frames"
+      ],
+      "major_interferences": [
+        {
+          "roles": "diagonal flange restraint / diagonal flange restraint",
+          "pair_count": 2522,
+          "example_member_ids": [
+            "Gym-FLANGE-104",
+            "Gym-FLANGE-105"
+          ],
+          "example_common_volume_mm3": 471117.748,
+          "example_location_mm": [
+            52617.66,
+            16933.12,
+            8007.97
+          ]
+        },
+        {
+          "roles": "diagonal flange restraint / transverse flange tie",
+          "pair_count": 2268,
+          "example_member_ids": [
+            "Gym-FLANGE-103",
+            "Gym-FLANGE-104"
+          ],
+          "example_common_volume_mm3": 469322.164,
+          "example_location_mm": [
+            56138.15,
+            16933.12,
+            8136.37
+          ]
+        },
+        {
+          "roles": "beam / diagonal flange restraint",
+          "pair_count": 1368,
+          "example_member_ids": [
+            "Link-E27",
+            "Link-FLANGE-20"
+          ],
+          "example_common_volume_mm3": 2226689.077,
+          "example_location_mm": [
+            36874.69,
+            14537.04,
+            3688.56
+          ]
+        },
+        {
+          "roles": "transverse flange tie / transverse flange tie",
+          "pair_count": 997,
+          "example_member_ids": [
+            "Classroom-FLANGE-10",
+            "Classroom-FLANGE-118"
+          ],
+          "example_common_volume_mm3": 38495.129,
+          "example_location_mm": [
+            4264.71,
+            1414.76,
+            3857.15
+          ]
+        }
+      ],
+      "cross_frame_offset_screen": {
+        "members": [
+          "Link-FLANGE-11",
+          "Link-FLANGE-12"
+        ],
+        "crossing_angle_deg": 10.94,
+        "original_axis_separation_mm": 0.0,
+        "diameters_mm": [
+          165.1,
+          165.1
+        ],
+        "normal_separation_additional_mm": 165.1,
+        "force_member": "Link-FLANGE-11",
+        "native_axial_design_kN": 116.884,
+        "nominal_single_offset_end_moment_kNm": 19.298,
+        "retained_supports": [
+          "Link-E19",
+          "Link-E21"
+        ]
+      },
+      "screened_fin_ends": {
+        "issued": 0,
+        "flange_reliefs": 0,
+        "held_per_reason": {
+          "Column division plate crosses the beam or fin at the splice workpoint": 4,
+          "A fully supported roof fin does not fit between the beam web roots": 4
+        }
+      }
+    },
+    {
+      "case": "IN_Ex13",
+      "title": "5-storey office, special concentrically braced frame (SCBF), New Delhi (India)",
+      "source_decision": "Column division plates occupy the proposed relief plane. At the roof the full fin exceeds the clear web below the workpoint.",
+      "prior_handoff_sha256": "7de8c2f5b5f42236fe41ea17783c4be2c237680a12c0bd53643e5805ca1cc661",
+      "issued_handoff_sha256": "7de8c2f5b5f42236fe41ea17783c4be2c237680a12c0bd53643e5805ca1cc661",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "0c6fd5d1585c3d7259cbe9056eae6a9f22f7a34134fb11ca0bc696cb011e6183",
+      "prior_positive_pairs": 1336,
+      "member_count": 715,
+      "joint_count": 1880,
+      "action_families": [
+        "primary_joint"
+      ],
+      "major_interferences": [
+        {
+          "roles": "brace / column",
+          "pair_count": 356,
+          "example_member_ids": [
+            "Main-E1",
+            "Main-E200"
+          ],
+          "example_common_volume_mm3": 877306.676,
+          "example_location_mm": [
+            163.33,
+            -4.75,
+            98.0
+          ]
+        },
+        {
+          "roles": "beam / brace",
+          "pair_count": 348,
+          "example_member_ids": [
+            "Main-E176",
+            "Main-E213"
+          ],
+          "example_common_volume_mm3": 1743832.93,
+          "example_location_mm": [
+            -4.75,
+            263.02,
+            3420.04
+          ]
+        },
+        {
+          "roles": "beam / column",
+          "pair_count": 346,
+          "example_member_ids": [
+            "Main-E102",
+            "Main-E192"
+          ],
+          "example_common_volume_mm3": 119966.264,
+          "example_location_mm": [
+            24010.92,
+            6.0,
+            3813.0
+          ]
+        },
+        {
+          "roles": "brace / brace",
+          "pair_count": 202,
+          "example_member_ids": [
+            "Main-E200",
+            "Main-E201"
+          ],
+          "example_common_volume_mm3": 1597231.658,
+          "example_location_mm": [
+            3092.81,
+            -4.75,
+            1808.45
+          ]
+        }
+      ],
+      "screened_fin_ends": {
+        "issued": 0,
+        "flange_reliefs": 0,
+        "held_per_reason": {
+          "Column division plate crosses the beam or fin at the splice workpoint": 176,
+          "A fully supported roof fin does not fit between the beam web roots": 44
+        }
+      }
+    },
+    {
+      "case": "IN_Ex14",
+      "title": "8-storey hospital, special concentrically braced frames (SCBF), Kolkata (higher importance) (India)",
+      "source_decision": "A paired end cope alone would leave the floor division plate and central bolt incompatible. Roof fins exceed available supported web height.",
+      "prior_handoff_sha256": "4aa1a4033cdb29ca0b2c0818adb7891fbff4e9f71ede189bfa77917cc999dd21",
+      "issued_handoff_sha256": "4aa1a4033cdb29ca0b2c0818adb7891fbff4e9f71ede189bfa77917cc999dd21",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "0b20dc7cede1178df8dd14bff1cef1b0f073efef0750aab8c9feda26fe180a0a",
+      "prior_positive_pairs": 2782,
+      "member_count": 1368,
+      "joint_count": 3840,
+      "action_families": [
+        "primary_joint"
+      ],
+      "major_interferences": [
+        {
+          "roles": "brace / column",
+          "pair_count": 840,
+          "example_member_ids": [
+            "Main-E1",
+            "Main-E302"
+          ],
+          "example_common_volume_mm3": 3118178.803,
+          "example_location_mm": [
+            -9.45,
+            44.27,
+            263.96
+          ]
+        },
+        {
+          "roles": "beam / brace",
+          "pair_count": 840,
+          "example_member_ids": [
+            "Main-E266",
+            "Main-E302"
+          ],
+          "example_common_volume_mm3": 8168559.122,
+          "example_location_mm": [
+            -7.5,
+            6790.31,
+            3637.5
+          ]
+        },
+        {
+          "roles": "brace / brace",
+          "pair_count": 468,
+          "example_member_ids": [
+            "Main-E290",
+            "Main-E291"
+          ],
+          "example_common_volume_mm3": 20338072.33,
+          "example_location_mm": [
+            11536.55,
+            -10.5,
+            1812.94
+          ]
+        },
+        {
+          "roles": "beam / column",
+          "pair_count": 430,
+          "example_member_ids": [
+            "Main-E114",
+            "Main-E262"
+          ],
+          "example_common_volume_mm3": 668441.652,
+          "example_location_mm": [
+            14736.67,
+            30007.5,
+            3778.21
+          ]
+        }
+      ],
+      "screened_fin_ends": {
+        "issued": 0,
+        "flange_reliefs": 0,
+        "held_per_reason": {
+          "Column division plate crosses the beam or fin at the splice workpoint": 206,
+          "A fully supported roof fin does not fit between the beam web roots": 42
+        }
+      }
+    },
+    {
+      "case": "IN_Ex15",
+      "title": "8-storey office, L-plan (re-entrant corner), eccentrically braced frames (EBF), Pune",
+      "source_decision": "EBF links and protected framing retain their capacity-design geometry. Active moment transfers prevent a simple offset release.",
+      "prior_handoff_sha256": "144923eef3d87fb9604907a93a6af0ee8f726248f5e57d52ae6e6c3dbd5a5d01",
+      "issued_handoff_sha256": "144923eef3d87fb9604907a93a6af0ee8f726248f5e57d52ae6e6c3dbd5a5d01",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "2fe41c33a4aaa735f9fb9ce53234808ab8d6048b3c496078b680706366a1b87f",
+      "prior_positive_pairs": 3108,
+      "member_count": 2950,
+      "joint_count": 5987,
+      "action_families": [
+        "primary_joint"
+      ],
+      "major_interferences": [
+        {
+          "roles": "beam / brace",
+          "pair_count": 780,
+          "example_member_ids": [
+            "Main-E1001",
+            "Main-E1003"
+          ],
+          "example_common_volume_mm3": 2047490.581,
+          "example_location_mm": [
+            63008.65,
+            41081.54,
+            16373.33
+          ]
+        },
+        {
+          "roles": "brace / column",
+          "pair_count": 720,
+          "example_member_ids": [
+            "Main-E1",
+            "Main-E271"
+          ],
+          "example_common_volume_mm3": 1388243.868,
+          "example_location_mm": [
+            253.67,
+            -65.67,
+            591.4
+          ]
+        },
+        {
+          "roles": "brace / shear link",
+          "pair_count": 420,
+          "example_member_ids": [
+            "Main-E1000",
+            "Main-E1002"
+          ],
+          "example_common_volume_mm3": 739790.242,
+          "example_location_mm": [
+            62934.33,
+            40133.46,
+            16320.07
+          ]
+        },
+        {
+          "roles": "link flange restraint / link flange restraint",
+          "pair_count": 348,
+          "example_member_ids": [
+            "Main-E1150-F2B",
+            "Main-E1150-F2T"
+          ],
+          "example_common_volume_mm3": 92174.011,
+          "example_location_mm": [
+            35272.44,
+            5193.18,
+            20410.55
+          ]
+        }
+      ],
+      "screened_fin_ends": {
+        "issued": 0,
+        "flange_reliefs": 0,
+        "held_per_reason": {
+          "Column division plate crosses the beam or fin at the splice workpoint": 74,
+          "The native end transfers bending moment": 12,
+          "A fully supported roof fin does not fit between the beam web roots": 10
+        }
+      }
+    },
+    {
+      "case": "IN_Ex16",
+      "title": "9-storey office, steel special moment resisting frames (SMRF / SMF), Mumbai (India)",
+      "source_decision": "Tube cross-frames meet at shallow interior angles. Several roof fins carry axial demand and the lower-fin option introduces eccentric moment.",
+      "prior_handoff_sha256": "263c01c03410a896818baae93a55a759240c1735986d0cc98634ae7f37e10067",
+      "issued_handoff_sha256": "263c01c03410a896818baae93a55a759240c1735986d0cc98634ae7f37e10067",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "86b4ba29317d9d03a0cb20dda685069a02695dd3f13b469f5a317a69379bfba0",
+      "prior_positive_pairs": 22856,
+      "member_count": 4617,
+      "joint_count": 3321,
+      "action_families": [
+        "primary_joint",
+        "cross_frames"
+      ],
+      "major_interferences": [
+        {
+          "roles": "diagonal flange restraint / diagonal flange restraint",
+          "pair_count": 5524,
+          "example_member_ids": [
+            "Main-FLANGE-3170",
+            "Main-FLANGE-3171"
+          ],
+          "example_common_volume_mm3": 366031.127,
+          "example_location_mm": [
+            -62.27,
+            3627.34,
+            31494.93
+          ]
+        },
+        {
+          "roles": "diagonal flange restraint / transverse flange tie",
+          "pair_count": 5112,
+          "example_member_ids": [
+            "Main-FLANGE-3169",
+            "Main-FLANGE-3170"
+          ],
+          "example_common_volume_mm3": 364348.279,
+          "example_location_mm": [
+            62.27,
+            7254.79,
+            31644.87
+          ]
+        },
+        {
+          "roles": "beam / diagonal flange restraint",
+          "pair_count": 4584,
+          "example_member_ids": [
+            "Main-E510",
+            "Main-FLANGE-2996"
+          ],
+          "example_common_volume_mm3": 1902893.696,
+          "example_location_mm": [
+            5252.54,
+            7499.72,
+            28071.77
+          ]
+        },
+        {
+          "roles": "transverse flange tie / transverse flange tie",
+          "pair_count": 2916,
+          "example_member_ids": [
+            "Main-FLANGE-10",
+            "Main-FLANGE-202"
+          ],
+          "example_common_volume_mm3": 11315.75,
+          "example_location_mm": [
+            2809.95,
+            869.62,
+            3835.59
+          ]
+        }
+      ],
+      "cross_frame_offset_screen": {
+        "members": [
+          "Main-FLANGE-1001",
+          "Main-FLANGE-1002"
+        ],
+        "crossing_angle_deg": 10.91,
+        "original_axis_separation_mm": 0.0,
+        "diameters_mm": [
+          152.4,
+          152.4
+        ],
+        "normal_separation_additional_mm": 152.4,
+        "force_member": "Main-FLANGE-1001",
+        "native_axial_design_kN": 117.267,
+        "nominal_single_offset_end_moment_kNm": 17.871,
+        "retained_supports": [
+          "Main-E326",
+          "Main-E330"
+        ]
+      },
+      "screened_fin_ends": {
+        "issued": 0,
+        "flange_reliefs": 0,
+        "held_per_reason": {
+          "Column division plate crosses the beam or fin at the splice workpoint": 90,
+          "Lowering the fin would introduce an axial or transverse force eccentricity": 18
+        }
+      }
+    },
+    {
+      "case": "IN_Ex17",
+      "title": "10-storey laboratory / office building, special concentrically braced frames (SCBF), Ahmedabad",
+      "source_decision": "Floor division plates and unsupported roof fin heights rule out the screened beam relief. Brace-to-frame transitions require specific detailing.",
+      "prior_handoff_sha256": "5c0bba87ec28736702ebc7b1e0cf7a9cd5a86c5d023a625f46cbb5dcdd918967",
+      "issued_handoff_sha256": "5c0bba87ec28736702ebc7b1e0cf7a9cd5a86c5d023a625f46cbb5dcdd918967",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "3144c27ed8499149f2362bb8a0715f104be4f091050f4944d42cce2db2b8c70c",
+      "prior_positive_pairs": 2296,
+      "member_count": 1870,
+      "joint_count": 5790,
+      "action_families": [
+        "primary_joint"
+      ],
+      "major_interferences": [
+        {
+          "roles": "brace / column",
+          "pair_count": 596,
+          "example_member_ids": [
+            "Main-E15",
+            "Main-E713"
+          ],
+          "example_common_volume_mm3": 2779727.485,
+          "example_location_mm": [
+            -9.45,
+            8455.73,
+            18622.73
+          ]
+        },
+        {
+          "roles": "beam / column",
+          "pair_count": 500,
+          "example_member_ids": [
+            "Main-E106",
+            "Main-E648"
+          ],
+          "example_common_volume_mm3": 751784.498,
+          "example_location_mm": [
+            16717.96,
+            7.75,
+            19048.7
+          ]
+        },
+        {
+          "roles": "beam / brace",
+          "pair_count": 468,
+          "example_member_ids": [
+            "Main-E677",
+            "Main-E714"
+          ],
+          "example_common_volume_mm3": 11697833.583,
+          "example_location_mm": [
+            7.75,
+            595.91,
+            18937.5
+          ]
+        },
+        {
+          "roles": "brace / brace",
+          "pair_count": 376,
+          "example_member_ids": [
+            "Main-E483",
+            "Main-E484"
+          ],
+          "example_common_volume_mm3": 22093974.136,
+          "example_location_mm": [
+            4220.08,
+            10.5,
+            6165.34
+          ]
+        }
+      ],
+      "screened_fin_ends": {
+        "issued": 0,
+        "flange_reliefs": 0,
+        "held_per_reason": {
+          "Column division plate crosses the beam or fin at the splice workpoint": 260,
+          "A fully supported roof fin does not fit between the beam web roots": 52
+        }
+      }
+    },
+    {
+      "case": "IN_Ex18",
+      "title": "11-storey office with a 6.6 m open podium storey, perimeter SMRF, Kochi (coastal wind)",
+      "source_decision": "The two orthogonal sets of flange restraint cross-frames share steel volume. Roof fins carry axial load and cannot be moved vertically on a shear-only basis.",
+      "prior_handoff_sha256": "eff462029de7e37248e09e75def868fad236aa9aca70f3b24235ff679985d528",
+      "issued_handoff_sha256": "eff462029de7e37248e09e75def868fad236aa9aca70f3b24235ff679985d528",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "7b26adaa04daf1458ac401074db9befd31004ab56e9cce3e37d20f0bbf0c0cad",
+      "prior_positive_pairs": 28964,
+      "member_count": 5291,
+      "joint_count": 3388,
+      "action_families": [
+        "primary_joint",
+        "cross_frames"
+      ],
+      "major_interferences": [
+        {
+          "roles": "diagonal flange restraint / diagonal flange restraint",
+          "pair_count": 7894,
+          "example_member_ids": [
+            "Main-FLANGE-3902",
+            "Main-FLANGE-3903"
+          ],
+          "example_common_volume_mm3": 281886.959,
+          "example_location_mm": [
+            74.93,
+            4583.58,
+            39605.66
+          ]
+        },
+        {
+          "roles": "diagonal flange restraint / transverse flange tie",
+          "pair_count": 7340,
+          "example_member_ids": [
+            "Main-FLANGE-3901",
+            "Main-FLANGE-3902"
+          ],
+          "example_common_volume_mm3": 277972.621,
+          "example_location_mm": [
+            -74.93,
+            8832.65,
+            39904.99
+          ]
+        },
+        {
+          "roles": "beam / diagonal flange restraint",
+          "pair_count": 5412,
+          "example_member_ids": [
+            "Main-E519",
+            "Main-FLANGE-3539"
+          ],
+          "example_common_volume_mm3": 2112114.805,
+          "example_location_mm": [
+            9000.11,
+            6361.85,
+            36373.25
+          ]
+        },
+        {
+          "roles": "transverse flange tie / transverse flange tie",
+          "pair_count": 4400,
+          "example_member_ids": [
+            "Main-FLANGE-3904",
+            "Main-FLANGE-4126"
+          ],
+          "example_common_volume_mm3": 37983.96,
+          "example_location_mm": [
+            1011.3,
+            1000.0,
+            39830.07
+          ]
+        }
+      ],
+      "cross_frame_offset_screen": {
+        "members": [
+          "Main-FLANGE-1001",
+          "Main-FLANGE-1002"
+        ],
+        "crossing_angle_deg": 8.89,
+        "original_axis_separation_mm": 0.0,
+        "diameters_mm": [
+          152.4,
+          152.4
+        ],
+        "normal_separation_additional_mm": 152.4,
+        "force_member": "Main-FLANGE-1001",
+        "native_axial_design_kN": 92.438,
+        "nominal_single_offset_end_moment_kNm": 14.088,
+        "retained_supports": [
+          "Main-E298",
+          "Main-E294"
+        ]
+      },
+      "screened_fin_ends": {
+        "issued": 0,
+        "flange_reliefs": 0,
+        "held_per_reason": {
+          "Column division plate crosses the beam or fin at the splice workpoint": 36,
+          "Lowering the fin would introduce an axial or transverse force eccentricity": 12
+        }
+      }
+    },
+    {
+      "case": "IN_Ex19",
+      "title": "12-storey residential, eccentrically braced frames (EBF, IS 18168 shear links), T-plan split into two",
+      "source_decision": "The two EBF units and protected links are retained. Several trial beam-end geometries intersect a floor division plate.",
+      "prior_handoff_sha256": "0d069e274ca59b7c3b3145eed7da3b454771ec6304ce1b225c33e52dc4f2e68a",
+      "issued_handoff_sha256": "0d069e274ca59b7c3b3145eed7da3b454771ec6304ce1b225c33e52dc4f2e68a",
+      "native_fingerprints_verified": 13,
+      "native_status": {
+        "Flange": "complete",
+        "Stem": "complete",
+        "composite": "complete"
+      },
+      "prior_saved_ifc_sha256": "7b4f4b91ca31a0769b8a2fb8966d8cc9aa36e46f6fe3f0edfeaa548781d15f91",
+      "prior_positive_pairs": 3548,
+      "member_count": 3864,
+      "joint_count": 7656,
+      "action_families": [
+        "primary_joint"
+      ],
+      "major_interferences": [
+        {
+          "roles": "beam / brace",
+          "pair_count": 1104,
+          "example_member_ids": [
+            "Flange-E357",
+            "Flange-E360"
+          ],
+          "example_common_volume_mm3": 6791002.153,
+          "example_location_mm": [
+            3378.76,
+            17408.0,
+            7311.0
+          ]
+        },
+        {
+          "roles": "brace / column",
+          "pair_count": 1056,
+          "example_member_ids": [
+            "Flange-E1",
+            "Flange-E256"
+          ],
+          "example_common_volume_mm3": 2401463.333,
+          "example_location_mm": [
+            354.0,
+            17389.5,
+            587.97
+          ]
+        },
+        {
+          "roles": "brace / shear link",
+          "pair_count": 576,
+          "example_member_ids": [
+            "Flange-E254",
+            "Flange-E256"
+          ],
+          "example_common_volume_mm3": 1460866.997,
+          "example_location_mm": [
+            3898.37,
+            17392.0,
+            4022.0
+          ]
+        },
+        {
+          "roles": "brace / link flange restraint",
+          "pair_count": 300,
+          "example_member_ids": [
+            "Flange-E1398-F1B",
+            "Flange-E1400"
+          ],
+          "example_common_volume_mm3": 46705.878,
+          "example_location_mm": [
+            3777.52,
+            17528.01,
+            39153.56
+          ]
+        }
+      ],
+      "screened_fin_ends": {
+        "issued": 0,
+        "flange_reliefs": 0,
+        "held_per_reason": {
+          "Column division plate crosses the beam or fin at the splice workpoint": 4,
+          "A fully supported roof fin does not fit between the beam web roots": 2
+        }
+      }
+    },
+    {
+      "case": "IN_Ex20",
+      "title": "18-storey slender office tower, special concentrically braced frames (SCBF, sole lateral system), Noida",
+      "source_decision": "Four candidate root-only moves exceed the elastic CJP plus receiver-throat limit at D/C 1.4252. No cut or bolt displacement is issued. Twelve other candidates introduce axial or transverse eccentricity.",
+      "prior_handoff_sha256": "4fcbc152a25c0a4621d7f230a4fd1ea74d56fbd21d1e1c4e847ff5c577160295",
+      "issued_handoff_sha256": "4fcbc152a25c0a4621d7f230a4fd1ea74d56fbd21d1e1c4e847ff5c577160295",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "07c3ff57cf3f88994d353c5ce44abb618cf6dabb28333731b0d930855b7cfa65",
+      "prior_positive_pairs": 5174,
+      "member_count": 1332,
+      "joint_count": 3744,
+      "action_families": [
+        "primary_joint"
+      ],
+      "major_interferences": [
+        {
+          "roles": "brace / column",
+          "pair_count": 1608,
+          "example_member_ids": [
+            "Main-E101",
+            "Main-E648"
+          ],
+          "example_common_volume_mm3": 4020224.948,
+          "example_location_mm": [
+            8883.45,
+            17989.5,
+            37109.98
+          ]
+        },
+        {
+          "roles": "brace / brace",
+          "pair_count": 1578,
+          "example_member_ids": [
+            "Main-E275",
+            "Main-E276"
+          ],
+          "example_common_volume_mm3": 25136076.607,
+          "example_location_mm": [
+            4870.14,
+            -10.5,
+            7012.38
+          ]
+        },
+        {
+          "roles": "beam / brace",
+          "pair_count": 1286,
+          "example_member_ids": [
+            "Main-E718",
+            "Main-E738"
+          ],
+          "example_common_volume_mm3": 15060129.014,
+          "example_location_mm": [
+            -8.0,
+            8187.49,
+            43711.0
+          ]
+        },
+        {
+          "roles": "brace / secondary beam",
+          "pair_count": 476,
+          "example_member_ids": [
+            "Main-DECK-1-0-0-EDGE-1",
+            "Main-E275"
+          ],
+          "example_common_volume_mm3": 1122428.288,
+          "example_location_mm": [
+            2156.56,
+            -3.5,
+            6286.0
+          ]
+        }
+      ],
+      "screened_fin_ends": {
+        "issued": 0,
+        "flange_reliefs": 0,
+        "held_per_reason": {
+          "Column division plate crosses the beam or fin at the splice workpoint": 80,
+          "Lowering the fin would introduce an axial or transverse force eccentricity": 12,
+          "Full-span minimum section strength/stability or deflection does not pass": 4
+        },
+        "detail_register": "validation/hr/IN_Ex20/fin-end-review.json",
+        "receiver_detail_options": "validation/hr/IN_Ex20/fin-receiver-options.json"
+      }
+    },
+    {
+      "case": "IN_Ex21",
+      "title": "MSME shed: 18 m angle roof trusses on ISMB columns with knee braces, brick dado, Hosur (SIPCOT-type estate)",
+      "source_decision": "The native truss heel, knee bolt groups and chord workpoints govern the required changes. A finished gusset, member cuts and capacity-protected load transfers remain necessary.",
+      "prior_handoff_sha256": "c1c765c3729c76b023e3f7b6f4f910d48f43b323b6019ab8d38864da70cc4a70",
+      "issued_handoff_sha256": "c1c765c3729c76b023e3f7b6f4f910d48f43b323b6019ab8d38864da70cc4a70",
+      "native_fingerprints_verified": 6,
+      "native_status": {
+        "Main": "complete"
+      },
+      "prior_saved_ifc_sha256": "b440d4f6a5da14a1165e005fa3f2b9b7e3c05b4347ee220e6e6ee204fec177ba",
+      "prior_positive_pairs": 1469,
+      "member_count": 593,
+      "joint_count": 486,
+      "action_families": [
+        "primary_joint",
+        "roof_steel",
+        "truss"
+      ],
+      "major_interferences": [
+        {
+          "roles": "roof brace / truss top chord",
+          "pair_count": 164,
+          "example_member_ids": [
+            "Main-E125",
+            "Main-E175"
+          ],
+          "example_common_volume_mm3": 238252.864,
+          "example_location_mm": [
+            9066.45,
+            5896.0,
+            8656.08
+          ]
+        },
+        {
+          "roles": "truss top chord / truss vertical",
+          "pair_count": 154,
+          "example_member_ids": [
+            "Main-E108",
+            "Main-E142"
+          ],
+          "example_common_volume_mm3": 34289.903,
+          "example_location_mm": [
+            1455.0,
+            5991.0,
+            6821.12
+          ]
+        },
+        {
+          "roles": "truss diagonal / truss top chord",
+          "pair_count": 140,
+          "example_member_ids": [
+            "Main-E110",
+            "Main-E112"
+          ],
+          "example_common_volume_mm3": 49221.382,
+          "example_location_mm": [
+            1603.08,
+            5955.0,
+            6833.77
+          ]
+        },
+        {
+          "roles": "truss diagonal / truss vertical",
+          "pair_count": 140,
+          "example_member_ids": [
+            "Main-E127",
+            "Main-E148"
+          ],
+          "example_common_volume_mm3": 55080.671,
+          "example_location_mm": [
+            10470.0,
+            5955.0,
+            8332.24
+          ]
+        }
+      ]
+    }
+  ]
+}

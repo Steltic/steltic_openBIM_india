@@ -8,6 +8,35 @@ All 15 final designs were independently recalculated in fresh local job director
 
 ## Reproduce one design
 
+The coordinated wall details retain the original analytical workpoints, member
+sections and full-span demand envelopes. In the physical handoff, nonbearing
+stud feet bear on an identifiable horizontal flange. Fitted heads have a 25 mm
+installation gap and slotted clips for vertical movement. Girts with sufficient
+clearance seat on a drilled packer and welded cleat at a verified column web or
+flange. Each case records its native support reaction, pin size, plate gauge,
+individual design ratios and held-end counts in `wall-guides.json` and
+`girt-clips.json`. The latter also identifies each held girt end.
+
+The all-case register gives fitted end counts and the next joint or envelope
+decision for each building. [Wall framing decisions](wall-reissue.md)
+
+The permanent-load companion quantifies cuts, drilled webs and added hardware,
+then reruns the frozen sections with the gross new load in gravity and seismic
+combinations. [Native load checks](wall-weight-check.md)
+
+The corrected G-series fabrication note identifies the registered physical end
+planes and M-series member preparations. Each issued and independently replayed
+handoff was compared byte for byte after substituting that single sentence
+block, including its complete member geometry and connection quantities.
+[Fabrication-note reissue evidence](fabrication-note-reissue.json)
+
+The replay checks each fitted member end, attachment plane, original connected
+joint datum and pin path through the clip, packer and drilled member web.
+The design engineer still needs to confirm receiving-frame local actions,
+site welding, retained fasteners, cladding interfaces and project movement.
+Clashes between other primary, brace, façade and secondary members retain their
+individual dispositions in the saved-IFC review.
+
 Use the active `test_buildings/IN_CFS_Ex*.txt` briefs from `Steltic/steltic_CFS_india`. The baseline structural engine commit is `6e43e5839a84358a6a23356b2de4d59ab914a38b`. Use a checkout containing the optional `steel_engine/openbim_handoff.py` producer and install the India BIM package into its Python environment. The native 3D runs also require the CFS repository's OpenSeesPy, NumPy and reporting dependencies. `--jobs` names local scratch. The licensed source corpus and retrieval excerpts stay there.
 
 ```console

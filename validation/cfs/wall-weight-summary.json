@@ -1,0 +1,1547 @@
+{
+  "all_15_native_gates_complete": true,
+  "frozen_sections_changed": 0,
+  "engine_checkout": "80fb8ce41463069ba14630a2aae1fd7971723c40",
+  "density_kg_m3": 7850,
+  "gravity_m_s2": 9.81,
+  "totals": {
+    "added_hardware_kg": 11229.082912387988,
+    "removed_cutbacks_kg": 19798.566242805053,
+    "removed_web_bores_kg": 62.3851689748369,
+    "net_kg": -8631.868499391901,
+    "added_gravity_kN": 110.15730337052618,
+    "added_native_seismic_weight_kN": 513.9674999999917
+  },
+  "buildings": [
+    {
+      "case": "IN_CFS_Ex1",
+      "added_hardware_kg": 159.73482104364558,
+      "removed_cutbacks_kg": 13.617283218346907,
+      "removed_web_bores_kg": 1.4500963370439737,
+      "net_kg": 144.6674414882547,
+      "added_gravity_kN": 1.5669985944381633,
+      "added_native_seismic_weight_kN": 1.5670000000000073,
+      "original_primary_DC": 0.8333333333333334,
+      "supplemental_primary_DC": 0.8333333333333334,
+      "maximum_native_DC": 0.9499335371139949,
+      "clip_root_with_self_weight_DC": 0.7282963611320267,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "0.9DL+1.0W_X",
+          "id": "purlin-cleat-CLR250X80X25X5",
+          "ratio": 0.36052099686028244
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "purlin-CLR250X80X25X5",
+          "ratio": 0.8586836283185839
+        },
+        "primary_connections": {
+          "check": "column base (base-e3): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB650X300X293.39",
+          "ratio": 0.9499335371139949
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL+N_X) -- governing",
+          "combination": "1.5DL+1.5WM90+",
+          "id": "roof-NPB400X180X57.38",
+          "ratio": 0.8333333333333334
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "0.9DL+1.0W_X",
+          "id": "purlin-cleat-CLR250X80X25X5",
+          "ratio": 0.36052099686028244
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "purlin-CLR250X80X25X5",
+          "ratio": 0.8586836283185839
+        },
+        "primary_connections": {
+          "check": "column base (base-e3): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB650X300X293.39",
+          "ratio": 0.9499335371139949
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL+N_X) -- governing",
+          "combination": "1.5DL+1.5WM0-",
+          "id": "roof-NPB400X180X57.38",
+          "ratio": 0.8333333333333334
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 67.752,
+        "Y_kN": 60.976
+      },
+      "drift": {
+        "original": 5.7e-05,
+        "project_limit": 0.004,
+        "supplemental": 5.7e-05
+      },
+      "largest_additional_single_joint_force_N": 16.836895258647537,
+      "largest_additional_single_clip_root_moment_Nmm": 1083.4407313922834,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex1/wall-weight-result.json",
+      "evidence_sha256": "1159a8c1ae77146afb6e018f89c6e95dfae2e3b642e12d77af0b70653b2a28b4",
+      "issued_governing_cfs_check": {
+        "member": "purlin-CLR250X80X25X5",
+        "check": "deflection",
+        "combo": "service",
+        "value": 21.47,
+        "limit": 25.0,
+        "dc": 0.8586836283185839,
+        "units": "mm",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "purlin-CLR250X80X25X5",
+        "check": "deflection",
+        "combo": "service",
+        "value": 21.47,
+        "limit": 25.0,
+        "dc": 0.8586836283185839,
+        "units": "mm",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex2",
+      "added_hardware_kg": 253.26795494472432,
+      "removed_cutbacks_kg": 25.311646441057746,
+      "removed_web_bores_kg": 1.9519979844146076,
+      "net_kg": 226.00431051925196,
+      "added_gravity_kN": 2.4845586380077456,
+      "added_native_seismic_weight_kN": 2.4849999999996726,
+      "original_primary_DC": 0.8681562761344406,
+      "supplemental_primary_DC": 0.8681667536456035,
+      "maximum_native_DC": 0.9923490153512916,
+      "clip_root_with_self_weight_DC": 0.7765782742301303,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+SL",
+          "id": "purlin-cleat-2xCLR200X50X20X3.15",
+          "ratio": 0.5690825155632979
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "purlin-2xCLR200X50X20X3.15",
+          "ratio": 0.9923490153512916
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB800X300X317.36",
+          "ratio": 0.9437044647394769
+        },
+        "primary_members": {
+          "check": "IS 800 9.3 interaction / member resistance (governing combination 1.5DL+1.5LL+1.5SL)",
+          "combination": "1.5DL+1.5LL+1.5SL",
+          "id": "lateral_col-WPB800X300X317.36",
+          "ratio": 0.8681562761344406
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+SL",
+          "id": "purlin-cleat-2xCLR200X50X20X3.15",
+          "ratio": 0.5690825155632979
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "purlin-2xCLR200X50X20X3.15",
+          "ratio": 0.9923490153512916
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB800X300X317.36",
+          "ratio": 0.9437044647394769
+        },
+        "primary_members": {
+          "check": "IS 800 9.3 interaction / member resistance (governing combination 1.5DL+1.5LL+1.5SL)",
+          "combination": "1.5DL+1.5LL+1.5SL",
+          "id": "lateral_col-WPB800X300X317.36",
+          "ratio": 0.8681667536456035
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 867.101,
+        "Y_kN": 867.101
+      },
+      "drift": {
+        "original": 0.000665,
+        "project_limit": 0.004,
+        "supplemental": 0.000665
+      },
+      "largest_additional_single_joint_force_N": 6.819701264283536,
+      "largest_additional_single_clip_root_moment_Nmm": 272.71184546805097,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex2/wall-weight-result.json",
+      "evidence_sha256": "cd6774e1c40938cbaf74405ca0564dda5aa61d93bdebdfb56c563fcc6e65bf90",
+      "issued_governing_cfs_check": {
+        "member": "purlin-2xCLR200X50X20X3.15",
+        "check": "6.1/6.2/6.3 bending (gravity, top flange in compression)",
+        "combo": "DL+SL",
+        "value": 15927201.696388232,
+        "limit": 16050000.000000002,
+        "dc": 0.9923490153512916,
+        "units": "N-mm",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "purlin-2xCLR200X50X20X3.15",
+        "check": "6.1/6.2/6.3 bending (gravity, top flange in compression)",
+        "combo": "DL+SL",
+        "value": 15927201.696388232,
+        "limit": 16050000.000000002,
+        "dc": 0.9923490153512916,
+        "units": "N-mm",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex3",
+      "added_hardware_kg": 17.80213123115667,
+      "removed_cutbacks_kg": 0.9166088797323809,
+      "removed_web_bores_kg": 0.12842092002727618,
+      "net_kg": 16.757101431397015,
+      "added_gravity_kN": 0.17463890737764695,
+      "added_native_seismic_weight_kN": 0.3184999999999718,
+      "original_primary_DC": 0.9672657402011647,
+      "supplemental_primary_DC": 0.967345283294571,
+      "maximum_native_DC": 0.967345283294571,
+      "clip_root_with_self_weight_DC": 0.4342500327533192,
+      "original_governing": {
+        "cfs_connections": {
+          "check": null,
+          "combination": "DL+IL+1.0WM0+R",
+          "id": "column-base",
+          "ratio": 0.6877205372901577
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "column-2xCLR250X80X25X5",
+          "ratio": 0.9672657402011647
+        },
+        "primary_connections": {
+          "check": "anchorage embedment (EOR)",
+          "combination": "DL+IL+1.0WM0+R",
+          "id": "column-base",
+          "ratio": 0.6877205372901577
+        },
+        "primary_members": {
+          "check": "interaction (at max M)",
+          "combination": "DL+IL+1.0WM0+R",
+          "id": "column-2xCLR250X80X25X5",
+          "ratio": 0.9672657402011647
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": null,
+          "combination": "DL+IL+1.0WM0+R",
+          "id": "column-base",
+          "ratio": 0.6876708330760437
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "column-2xCLR250X80X25X5",
+          "ratio": 0.967345283294571
+        },
+        "primary_connections": {
+          "check": "anchorage embedment (EOR)",
+          "combination": "DL+IL+1.0WM0+R",
+          "id": "column-base",
+          "ratio": 0.6876708330760437
+        },
+        "primary_members": {
+          "check": "interaction (at max M)",
+          "combination": "DL+IL+1.0WM0+R",
+          "id": "column-2xCLR250X80X25X5",
+          "ratio": 0.967345283294571
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "longitudinal_total_kN": 86.60529527151047,
+        "transverse_per_frame_kN": 12.372185038787212
+      },
+      "drift": {
+        "original": 0.0014307576776455833,
+        "project_limit": 0.004,
+        "supplemental": 0.0014312212023132069
+      },
+      "largest_additional_single_joint_force_N": 7.204938109905884,
+      "largest_additional_single_clip_root_moment_Nmm": 290.01267186600194,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex3/wall-weight-result.json",
+      "evidence_sha256": "3684cf97c9b48c4f0a3c1a8d62bee2ea0ea03be036336926c8a023aa74ad374c",
+      "issued_governing_cfs_check": {
+        "member": "column-2xCLR250X80X25X5",
+        "check": "interaction (at max M)",
+        "combo": "DL+IL+1.0WM0+R",
+        "value": 0.9672657402011647,
+        "limit": 1.0,
+        "dc": 0.9672657402011647,
+        "units": "-",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "column-2xCLR250X80X25X5",
+        "check": "interaction (at max M)",
+        "combo": "DL+IL+1.0WM0+R",
+        "value": 0.967345283294571,
+        "limit": 1.0,
+        "dc": 0.967345283294571,
+        "units": "-",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex4",
+      "added_hardware_kg": 326.76481888939594,
+      "removed_cutbacks_kg": 446.2006692395447,
+      "removed_web_bores_kg": 1.852514254684592,
+      "net_kg": -121.28836460483336,
+      "added_gravity_kN": 3.205562873304974,
+      "added_native_seismic_weight_kN": 14.859999999999673,
+      "original_primary_DC": 0.8524067532757329,
+      "supplemental_primary_DC": 0.8524067532757329,
+      "maximum_native_DC": 0.9356473923876623,
+      "clip_root_with_self_weight_DC": 0.8878962403001867,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X80X25X4",
+          "ratio": 0.2513553992265301
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "girt-CLR250X50X20X3.15",
+          "ratio": 0.9356473923876623
+        },
+        "primary_connections": {
+          "check": "column base (base-e2): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL+N_X) -- governing",
+          "combination": "1.2DL+1.2LL+1.2WM90-R",
+          "id": "truss_diagonal-ISA200X200X20",
+          "ratio": 0.8524067532757329
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X80X25X4",
+          "ratio": 0.2513553992265301
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "girt-CLR250X50X20X3.15",
+          "ratio": 0.9356473923876623
+        },
+        "primary_connections": {
+          "check": "column base (base-e2): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL+N_X) -- governing",
+          "combination": "1.2DL+1.2LL+1.2WM90-R",
+          "id": "truss_diagonal-ISA200X200X20",
+          "ratio": 0.8524067532757329
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 136.062,
+        "Y_kN": 136.062
+      },
+      "drift": {
+        "original": 0.000183,
+        "project_limit": 0.004,
+        "supplemental": 0.000183
+      },
+      "largest_additional_single_joint_force_N": 12.53079918134053,
+      "largest_additional_single_clip_root_moment_Nmm": 605.2950996781192,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex4/wall-weight-result.json",
+      "evidence_sha256": "ab80aceed03f7facae9fa76591b7f31f3e786007fa91f33a92c0da80c246d1f2",
+      "issued_governing_cfs_check": {
+        "member": "girt-CLR250X50X20X3.15",
+        "check": "deflection",
+        "combo": "service",
+        "value": 23.39,
+        "limit": 25.0,
+        "dc": 0.9356473923876623,
+        "units": "mm",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "girt-CLR250X50X20X3.15",
+        "check": "deflection",
+        "combo": "service",
+        "value": 23.39,
+        "limit": 25.0,
+        "dc": 0.9356473923876623,
+        "units": "mm",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex5",
+      "added_hardware_kg": 326.80207735645877,
+      "removed_cutbacks_kg": 669.2819456253364,
+      "removed_web_bores_kg": 2.0912126274744707,
+      "net_kg": -344.57108089635216,
+      "added_gravity_kN": 3.2059283788668607,
+      "added_native_seismic_weight_kN": 18.337999999999738,
+      "original_primary_DC": 0.5375281760850632,
+      "supplemental_primary_DC": 0.5375281760850632,
+      "maximum_native_DC": 0.9702686915887848,
+      "clip_root_with_self_weight_DC": 0.7726007766124667,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "0.9DL+1.0W_X",
+          "id": "purlin-cleat-CLR250X80X25X4",
+          "ratio": 0.2968294688971745
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "joist-CLR200X50X20X3.15",
+          "ratio": 0.9702686915887848
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (element e200, combination 1.5DL+1.5LL-N_X; the largest in the group)",
+          "combination": "1.2DL+1.2LL-1.2EQ_X[ea]",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.5375281760850632
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "0.9DL+1.0W_X",
+          "id": "purlin-cleat-CLR250X80X25X4",
+          "ratio": 0.2968294688971745
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "joist-CLR200X50X20X3.15",
+          "ratio": 0.9702686915887848
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (element e200, combination 1.5DL+1.5LL-N_X; the largest in the group)",
+          "combination": "1.2DL+1.2LL-1.2EQ_X[ea]",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.5375281760850632
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 319.99,
+        "Y_kN": 319.99
+      },
+      "drift": {
+        "original": 0.000449,
+        "project_limit": 0.004,
+        "supplemental": 0.00045
+      },
+      "largest_additional_single_joint_force_N": 5.881861870572528,
+      "largest_additional_single_clip_root_moment_Nmm": 158.91356655404869,
+      "interior_receiving_beams": 16,
+      "interior_beam_envelope_DC": 0.2489746945964457,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex5/wall-weight-result.json",
+      "evidence_sha256": "4e84dea154f7d888cc9a60f19a0ccebad90406c91f7e6e9da778110f580d4ab2",
+      "issued_governing_cfs_check": {
+        "member": "joist-CLR200X50X20X3.15",
+        "check": "6.1/6.2/6.3 bending",
+        "combo": "DL+IL",
+        "value": 7786406.249999999,
+        "limit": 8025000.000000001,
+        "dc": 0.9702686915887848,
+        "units": "N-mm",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "joist-CLR200X50X20X3.15",
+        "check": "6.1/6.2/6.3 bending",
+        "combo": "DL+IL",
+        "value": 7786406.249999999,
+        "limit": 8025000.000000001,
+        "dc": 0.9702686915887848,
+        "units": "N-mm",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex6",
+      "added_hardware_kg": 588.767186929625,
+      "removed_cutbacks_kg": 818.881993692589,
+      "removed_web_bores_kg": 3.0135985925555113,
+      "net_kg": -233.12840535551953,
+      "added_gravity_kN": 5.7758061037796224,
+      "added_native_seismic_weight_kN": 28.875,
+      "original_primary_DC": 0.5941322470453955,
+      "supplemental_primary_DC": 0.5941322470453955,
+      "maximum_native_DC": 0.9819510902490761,
+      "clip_root_with_self_weight_DC": 0.9492660862831933,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X50X25X4",
+          "ratio": 0.23956188337053574
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "purlin-CLR250X50X25X4",
+          "ratio": 0.9819510902490761
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (element e237, combination 1.5DL+1.5LL-N_X; the largest in the group)",
+          "combination": "1.5DL-1.5EQ_X[eb]",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.5941322470453955
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X50X25X4",
+          "ratio": 0.23956188337053574
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "purlin-CLR250X50X25X4",
+          "ratio": 0.9819510902490761
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (element e237, combination 1.5DL+1.5LL-N_X; the largest in the group)",
+          "combination": "1.5DL-1.5EQ_X[eb]",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.5941322470453955
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 766.76,
+        "Y_kN": 766.76
+      },
+      "drift": {
+        "original": 0.000101,
+        "project_limit": 0.004,
+        "supplemental": 0.000101
+      },
+      "largest_additional_single_joint_force_N": 5.881861870572519,
+      "largest_additional_single_clip_root_moment_Nmm": 1.219323862834392,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex6/wall-weight-result.json",
+      "evidence_sha256": "88b731b95188ffc8406a3b70766a475f33bc9720f245145262422e7e3afc321f",
+      "issued_governing_cfs_check": {
+        "member": "purlin-CLR250X50X25X4",
+        "check": "deflection",
+        "combo": "service",
+        "value": 25.23,
+        "limit": 25.694445833333337,
+        "dc": 0.9819510902490761,
+        "units": "mm",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "purlin-CLR250X50X25X4",
+        "check": "deflection",
+        "combo": "service",
+        "value": 25.23,
+        "limit": 25.694445833333337,
+        "dc": 0.9819510902490761,
+        "units": "mm",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex7",
+      "added_hardware_kg": 182.8510406715472,
+      "removed_cutbacks_kg": 182.70456246262896,
+      "removed_web_bores_kg": 0.7407131548024405,
+      "net_kg": -0.5942349458842012,
+      "added_gravity_kN": 1.793768708987878,
+      "added_native_seismic_weight_kN": 9.353999999999814,
+      "original_primary_DC": 0.5698440309632491,
+      "supplemental_primary_DC": 0.5698440309632491,
+      "maximum_native_DC": 0.9287113617061145,
+      "clip_root_with_self_weight_DC": 0.7870988400711735,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X80X25X4",
+          "ratio": 0.23308722527472533
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "stud-S4-CLR90X40X10X1.6",
+          "ratio": 0.8757233195317939
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9287266463156204
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+          "combination": "1.5DL-1.5EQ_X[eb]+0.3EQ_Z",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.5698440309632491
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X80X25X4",
+          "ratio": 0.23308722527472533
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "stud-S4-CLR90X40X10X1.6",
+          "ratio": 0.8757233195317939
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9287113617061145
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+          "combination": "1.5DL-1.5EQ_X[eb]+0.3EQ_Z",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.5698440309632491
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 142.327,
+        "Y_kN": 142.327
+      },
+      "drift": {
+        "original": 4.6e-05,
+        "project_limit": 0.004,
+        "supplemental": 4.6e-05
+      },
+      "largest_additional_single_joint_force_N": 5.777677340968288,
+      "largest_additional_single_clip_root_moment_Nmm": 1.0186579928364916,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex7/wall-weight-result.json",
+      "evidence_sha256": "e62f97ad5a23d81d19a233679dc101571d5af22feef449160c477b2016461413",
+      "issued_governing_cfs_check": {
+        "member": "stud-S4-CLR90X40X10X1.6",
+        "check": "deflection",
+        "combo": "DL+1.0WL (service)",
+        "value": 8.76,
+        "limit": 10.0,
+        "dc": 0.8757233195317939,
+        "units": "mm",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "stud-S4-CLR90X40X10X1.6",
+        "check": "deflection",
+        "combo": "DL+1.0WL (service)",
+        "value": 8.76,
+        "limit": 10.0,
+        "dc": 0.8757233195317939,
+        "units": "mm",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex8",
+      "added_hardware_kg": 866.1465096887097,
+      "removed_cutbacks_kg": 823.9599979032233,
+      "removed_web_bores_kg": 3.3154035919281304,
+      "net_kg": 38.871108193558214,
+      "added_gravity_kN": 8.496897260046243,
+      "added_native_seismic_weight_kN": 43.1140000000014,
+      "original_primary_DC": 0.7399633773425164,
+      "supplemental_primary_DC": 0.7399633773425164,
+      "maximum_native_DC": 0.9518753894080999,
+      "clip_root_with_self_weight_DC": 0.48744510486135534,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR200X50X20X3.15",
+          "ratio": 0.26406463017459036
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "joist-CLR200X50X20X3.15",
+          "ratio": 0.9518753894080999
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL+N_Y) -- governing",
+          "combination": "1.5DL-1.5EQ_Y[eb]",
+          "id": "truss_diagonal-ISA200X200X20",
+          "ratio": 0.7399633773425164
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR200X50X20X3.15",
+          "ratio": 0.26406463017459036
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "joist-CLR200X50X20X3.15",
+          "ratio": 0.9518753894080999
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL+N_Y) -- governing",
+          "combination": "1.5DL-1.5EQ_Y[eb]",
+          "id": "truss_diagonal-ISA200X200X20",
+          "ratio": 0.7399633773425164
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 910.413,
+        "Y_kN": 910.413
+      },
+      "drift": {
+        "original": 0.000463,
+        "project_limit": 0.004,
+        "supplemental": 0.000464
+      },
+      "largest_additional_single_joint_force_N": 5.777677340968305,
+      "largest_additional_single_clip_root_moment_Nmm": 1.0186579928364956,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex8/wall-weight-result.json",
+      "evidence_sha256": "9203af90a7e960644665412ba2edd5c21330fc39a1c4056e812ec1f23b8035b6",
+      "issued_governing_cfs_check": {
+        "member": "joist-CLR200X50X20X3.15",
+        "check": "6.1/6.2/6.3 bending",
+        "combo": "DL+IL",
+        "value": 7638800.000000003,
+        "limit": 8025000.000000001,
+        "dc": 0.9518753894080999,
+        "units": "N-mm",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "joist-CLR200X50X20X3.15",
+        "check": "6.1/6.2/6.3 bending",
+        "combo": "DL+IL",
+        "value": 7638800.000000003,
+        "limit": 8025000.000000001,
+        "dc": 0.9518753894080999,
+        "units": "N-mm",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex9",
+      "added_hardware_kg": 798.2882484080126,
+      "removed_cutbacks_kg": 1163.5596579298592,
+      "removed_web_bores_kg": 4.1041918793739045,
+      "net_kg": -369.37560140122054,
+      "added_gravity_kN": 7.831207716882604,
+      "added_native_seismic_weight_kN": 43.07999999999811,
+      "original_primary_DC": 0.8208705768806593,
+      "supplemental_primary_DC": 0.8208705768806593,
+      "maximum_native_DC": 0.9999999999999998,
+      "clip_root_with_self_weight_DC": 0.9531272674782598,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat compression + minor-axis bending (IS 800 11.5.2)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X80X25X5",
+          "ratio": 0.3560793555522239
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "joist-CLR150X50X20X3.15",
+          "ratio": 0.9999999999999998
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_Y) -- governing",
+          "combination": "1.5DL+1.5LL+N_Y",
+          "id": "roof-NPB240X120X34.32",
+          "ratio": 0.8208705768806593
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat compression + minor-axis bending (IS 800 11.5.2)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X80X25X5",
+          "ratio": 0.3560793555522239
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "joist-CLR150X50X20X3.15",
+          "ratio": 0.9999999999999998
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_Y) -- governing",
+          "combination": "1.5DL+1.5LL+N_Y",
+          "id": "roof-NPB240X120X34.32",
+          "ratio": 0.8208705768806593
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 1040.342,
+        "Y_kN": 1040.342
+      },
+      "drift": {
+        "original": 0.000618,
+        "project_limit": 0.004,
+        "supplemental": 0.00062
+      },
+      "largest_additional_single_joint_force_N": 5.780774036492964,
+      "largest_additional_single_clip_root_moment_Nmm": 1.0799725642247293,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex9/wall-weight-result.json",
+      "evidence_sha256": "448aecde3fa0cfc8d9b385a43cefa0720c04a3a01c9988f91276132c0d97bdac",
+      "issued_governing_cfs_check": {
+        "member": "joist-CLR150X50X20X3.15",
+        "check": "6.1/6.2/6.3 bending",
+        "combo": "DL+IL",
+        "value": 5320000.0,
+        "limit": 5320000.000000001,
+        "dc": 0.9999999999999998,
+        "units": "N-mm",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "joist-CLR150X50X20X3.15",
+        "check": "6.1/6.2/6.3 bending",
+        "combo": "DL+IL",
+        "value": 5320000.0,
+        "limit": 5320000.000000001,
+        "dc": 0.9999999999999998,
+        "units": "N-mm",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex10",
+      "added_hardware_kg": 460.9033487438392,
+      "removed_cutbacks_kg": 571.7501044406501,
+      "removed_web_bores_kg": 1.8945163382446673,
+      "net_kg": -112.7412720350556,
+      "added_gravity_kN": 4.5214618511770635,
+      "added_native_seismic_weight_kN": 22.016999999999825,
+      "original_primary_DC": 0.5698440309632491,
+      "supplemental_primary_DC": 0.5698440309632491,
+      "maximum_native_DC": 0.9603877549033079,
+      "clip_root_with_self_weight_DC": 0.8717418578794216,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "0.9DL+1.0W_X",
+          "id": "purlin-cleat-CLR250X80X25X4",
+          "ratio": 0.25539178139717433
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "stud-S5-CLR90X50X10X1.6",
+          "ratio": 0.9603877549033079
+        },
+        "primary_connections": {
+          "check": "column base (base-e11): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+          "combination": "1.2DL+1.2LL-1.2EQ_X[eb]+0.3EQ_Z",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.5698440309632491
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "0.9DL+1.0W_X",
+          "id": "purlin-cleat-CLR250X80X25X4",
+          "ratio": 0.25539178139717433
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "stud-S5-CLR90X50X10X1.6",
+          "ratio": 0.9603877549033079
+        },
+        "primary_connections": {
+          "check": "column base (base-e11): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+          "combination": "1.2DL+1.2LL-1.2EQ_X[eb]+0.3EQ_Z",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.5698440309632491
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 318.286,
+        "Y_kN": 318.286
+      },
+      "drift": {
+        "original": 5.8e-05,
+        "project_limit": 0.004,
+        "supplemental": 5.8e-05
+      },
+      "largest_additional_single_joint_force_N": 5.777677340968305,
+      "largest_additional_single_clip_root_moment_Nmm": 1.0186579928364956,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex10/wall-weight-result.json",
+      "evidence_sha256": "05c2c209e61792cfeae7f2688964ea6566098d60b16907847e3217b90d9ca76f",
+      "issued_governing_cfs_check": {
+        "member": "stud-S5-CLR90X50X10X1.6",
+        "check": "interaction",
+        "combo": "DL+1.0W_X",
+        "value": 0.9603877549033079,
+        "limit": 1.0,
+        "dc": 0.9603877549033079,
+        "units": "-",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "stud-S5-CLR90X50X10X1.6",
+        "check": "interaction",
+        "combo": "DL+1.0W_X",
+        "value": 0.9603877549033079,
+        "limit": 1.0,
+        "dc": 0.9603877549033079,
+        "units": "-",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex11",
+      "added_hardware_kg": 1407.6241161326886,
+      "removed_cutbacks_kg": 1495.7705793188381,
+      "removed_web_bores_kg": 5.477004000414369,
+      "net_kg": -93.62346718656387,
+      "added_gravity_kN": 13.808792579261677,
+      "added_native_seismic_weight_kN": 65.39300000000367,
+      "original_primary_DC": 0.680929791016474,
+      "supplemental_primary_DC": 0.680929791016474,
+      "maximum_native_DC": 0.9379688303216129,
+      "clip_root_with_self_weight_DC": 0.5054208385402204,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat compression + minor-axis bending (IS 800 11.5.2)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-2xCLR250X50X25X4",
+          "ratio": 0.7425571202936199
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "stud-S1-CLR90X40X10X1.6",
+          "ratio": 0.9379688303216129
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL+N_Y) -- governing",
+          "combination": "1.2DL+1.2LL-1.2EQ_Y[eb]",
+          "id": "truss_diagonal-ISA200X200X20",
+          "ratio": 0.680929791016474
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat compression + minor-axis bending (IS 800 11.5.2)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-2xCLR250X50X25X4",
+          "ratio": 0.7425571202936199
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "stud-S1-CLR90X40X10X1.6",
+          "ratio": 0.9379688303216129
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL+N_Y) -- governing",
+          "combination": "1.2DL+1.2LL-1.2EQ_Y[eb]",
+          "id": "truss_diagonal-ISA200X200X20",
+          "ratio": 0.680929791016474
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 2142.218,
+        "Y_kN": 2142.218
+      },
+      "drift": {
+        "original": 0.001055,
+        "project_limit": 0.004,
+        "supplemental": 0.001057
+      },
+      "largest_additional_single_joint_force_N": 5.777677340968307,
+      "largest_additional_single_clip_root_moment_Nmm": 1.0186579928365371,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex11/wall-weight-result.json",
+      "evidence_sha256": "1d55a60be66306322d6f9a593aebe8f2080bc0c36bb905381a6d665d539e53c4",
+      "issued_governing_cfs_check": {
+        "member": "stud-S1-CLR90X40X10X1.6",
+        "check": "interaction",
+        "combo": "DL+1.0W_X",
+        "value": 0.9379688303216129,
+        "limit": 1.0,
+        "dc": 0.9379688303216129,
+        "units": "-",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "stud-S1-CLR90X40X10X1.6",
+        "check": "interaction",
+        "combo": "DL+1.0W_X",
+        "value": 0.9379688303216129,
+        "limit": 1.0,
+        "dc": 0.9379688303216129,
+        "units": "-",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex12",
+      "added_hardware_kg": 694.6876193894757,
+      "removed_cutbacks_kg": 971.4326661879425,
+      "removed_web_bores_kg": 3.404431615341881,
+      "net_kg": -280.14947841380865,
+      "added_gravity_kN": 6.814885546210757,
+      "added_native_seismic_weight_kN": 30.683999999999287,
+      "original_primary_DC": 0.5816876763768261,
+      "supplemental_primary_DC": 0.5816876763768261,
+      "maximum_native_DC": 0.9288325544453152,
+      "clip_root_with_self_weight_DC": 0.9606902666666156,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X50X25X4",
+          "ratio": 0.23308722527472533
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "stud-S1-CLR80X50X10X1.6",
+          "ratio": 0.9182443926831325
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+          "combination": "1.2DL+1.2LL-1.2EQ_X[eb]",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.5816876763768261
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X50X25X4",
+          "ratio": 0.23308722527472533
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "stud-S1-CLR80X50X10X1.6",
+          "ratio": 0.9182443926831325
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+          "combination": "1.2DL+1.2LL-1.2EQ_X[eb]",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.5816876763768261
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 468.493,
+        "Y_kN": 468.493
+      },
+      "drift": {
+        "original": 0.000103,
+        "project_limit": 0.004,
+        "supplemental": 0.000103
+      },
+      "largest_additional_single_joint_force_N": 4.741142930968305,
+      "largest_additional_single_clip_root_moment_Nmm": 1.018657992836585,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex12/wall-weight-result.json",
+      "evidence_sha256": "8c30c7a0c9ec74a15929be4f530ecbcfc836277cb897b5ae98119b9f3564a12b",
+      "issued_governing_cfs_check": {
+        "member": "stud-S1-CLR80X50X10X1.6",
+        "check": "interaction",
+        "combo": "DL+1.0W_X",
+        "value": 0.9182443926831325,
+        "limit": 1.0,
+        "dc": 0.9182443926831325,
+        "units": "-",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "stud-S1-CLR80X50X10X1.6",
+        "check": "interaction",
+        "combo": "DL+1.0W_X",
+        "value": 0.9182443926831325,
+        "limit": 1.0,
+        "dc": 0.9182443926831325,
+        "units": "-",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex13",
+      "added_hardware_kg": 1516.6048963976193,
+      "removed_cutbacks_kg": 4270.217045687715,
+      "removed_web_bores_kg": 14.008782054211833,
+      "net_kg": -2767.6209313443073,
+      "added_gravity_kN": 14.877894033660647,
+      "added_native_seismic_weight_kN": 33.37999999999738,
+      "original_primary_DC": 0.6144573421092246,
+      "supplemental_primary_DC": 0.614833495541452,
+      "maximum_native_DC": 0.995672483817026,
+      "clip_root_with_self_weight_DC": 0.4766198572584927,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X50X25X4",
+          "ratio": 0.2530661569368134
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "girt-CLR120X50X20X3.15",
+          "ratio": 0.995672483817026
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 9.3 interaction / member resistance (governing combination 1.2DL+0.5LL-2.5EQ_Y[ea][col])",
+          "combination": "1.2DL+0.5LL-2.5EQ_Y[ea][col]",
+          "id": "lateral_col-WPB400X400X239.62",
+          "ratio": 0.6144573421092246
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "DL+IL",
+          "id": "purlin-cleat-CLR250X50X25X4",
+          "ratio": 0.2530661569368134
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "girt-CLR120X50X20X3.15",
+          "ratio": 0.995672483817026
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 9.3 interaction / member resistance (governing combination 1.2DL+0.5LL-2.5EQ_Y[ea][col])",
+          "combination": "1.2DL+0.5LL-2.5EQ_Y[ea][col]",
+          "id": "lateral_col-WPB400X400X239.62",
+          "ratio": 0.614833495541452
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 3164.628,
+        "Y_kN": 3164.628
+      },
+      "drift": {
+        "original": 0.002104,
+        "project_limit": 0.004,
+        "supplemental": 0.002105
+      },
+      "largest_additional_single_joint_force_N": 3.657243304424914,
+      "largest_additional_single_clip_root_moment_Nmm": 121.29048631529693,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex13/wall-weight-result.json",
+      "evidence_sha256": "f7fc6a67f845f170346c45020b4995a314c0da0c1fea9c4ad8cb8c02a527ca2c",
+      "issued_governing_cfs_check": {
+        "member": "girt-CLR120X50X20X3.15",
+        "check": "deflection",
+        "combo": "service",
+        "value": 22.52,
+        "limit": 22.619050000000012,
+        "dc": 0.995672483817026,
+        "units": "mm",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "girt-CLR120X50X20X3.15",
+        "check": "deflection",
+        "combo": "service",
+        "value": 22.52,
+        "limit": 22.619050000000012,
+        "dc": 0.995672483817026,
+        "units": "mm",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex14",
+      "added_hardware_kg": 1495.908623853927,
+      "removed_cutbacks_kg": 5668.246138947796,
+      "removed_web_bores_kg": 10.432303783623516,
+      "net_kg": -4182.769818877492,
+      "added_gravity_kN": 14.674863600007026,
+      "added_native_seismic_weight_kN": 82.28399999999965,
+      "original_primary_DC": 0.6211299937499416,
+      "supplemental_primary_DC": 0.6211299937499416,
+      "maximum_native_DC": 0.9437044647394769,
+      "clip_root_with_self_weight_DC": 0.7752467780139585,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "0.9DL+1.0W_X",
+          "id": "purlin-cleat-2xCLR250X80X25X4",
+          "ratio": 0.299848951316719
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "purlin-2xCLR250X80X25X4",
+          "ratio": 0.8824228206759595
+        },
+        "primary_connections": {
+          "check": "column base (base-e345): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB800X300X317.36",
+          "ratio": 0.9437044647394769
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+          "combination": "1.2DL+1.2LL-1.2EQ_X[eb]+0.3EQ_Z",
+          "id": "brace-WPB300X300X237.92",
+          "ratio": 0.6211299937499416
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "0.9DL+1.0W_X",
+          "id": "purlin-cleat-2xCLR250X80X25X4",
+          "ratio": 0.299848951316719
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "purlin-2xCLR250X80X25X4",
+          "ratio": 0.8824228206759595
+        },
+        "primary_connections": {
+          "check": "column base (base-e345): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB800X300X317.36",
+          "ratio": 0.9437044647394769
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+          "combination": "1.2DL+1.2LL-1.2EQ_X[eb]+0.3EQ_Z",
+          "id": "brace-WPB300X300X237.92",
+          "ratio": 0.6211299937499416
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 8087.557,
+        "Y_kN": 8087.557
+      },
+      "drift": {
+        "original": 0.001993,
+        "project_limit": 0.004,
+        "supplemental": 0.001995
+      },
+      "largest_additional_single_joint_force_N": 6.826211446126356,
+      "largest_additional_single_clip_root_moment_Nmm": 1.2631517816818087,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex14/wall-weight-result.json",
+      "evidence_sha256": "05155175b9287634ee9d49e69f75311b37153559c26e78c5c48ed403694d4eef",
+      "issued_governing_cfs_check": {
+        "member": "purlin-2xCLR250X80X25X4",
+        "check": "deflection",
+        "combo": "service",
+        "value": 29.41,
+        "limit": 33.333333333333336,
+        "dc": 0.8824228206759595,
+        "units": "mm",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "purlin-2xCLR250X80X25X4",
+        "check": "deflection",
+        "combo": "service",
+        "value": 29.41,
+        "limit": 33.333333333333336,
+        "dc": 0.8824228206759595,
+        "units": "mm",
+        "ok": true
+      }
+    },
+    {
+      "case": "IN_CFS_Ex15",
+      "added_hardware_kg": 2132.929518707163,
+      "removed_cutbacks_kg": 2676.715342829794,
+      "removed_web_bores_kg": 8.519981840695726,
+      "net_kg": -552.3058059633266,
+      "added_gravity_kN": 20.92403857851727,
+      "added_native_seismic_weight_kN": 118.21799999999348,
+      "original_primary_DC": 0.6469396114393398,
+      "supplemental_primary_DC": 0.6469396114393398,
+      "maximum_native_DC": 0.9288325544453152,
+      "clip_root_with_self_weight_DC": 0.9870142575864868,
+      "original_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "0.9DL+1.0W_X",
+          "id": "purlin-cleat-2xCLR250X80X20X3.15",
+          "ratio": 0.30303959728064916
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "joist-CLR200X50X20X3.15",
+          "ratio": 0.9023192704742172
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+          "combination": "1.5DL-1.5EQ_X[ea]+0.3EQ_Z",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.6469396114393398
+        }
+      },
+      "supplemental_governing": {
+        "cfs_connections": {
+          "check": "cleat fillet welds (IS 800 11.6.3.1)",
+          "combination": "0.9DL+1.0W_X",
+          "id": "purlin-cleat-2xCLR250X80X20X3.15",
+          "ratio": 0.30303959728064916
+        },
+        "cfs_members": {
+          "check": "IS 801:1975 working stress (is801_members)",
+          "combination": null,
+          "id": "joist-CLR200X50X20X3.15",
+          "ratio": 0.9023192704742172
+        },
+        "primary_connections": {
+          "check": "column base (base-e1): shear_key",
+          "combination": null,
+          "id": "conn-lateral_col-WPB400X400X239.62",
+          "ratio": 0.9288325544453152
+        },
+        "primary_members": {
+          "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+          "combination": "1.5DL-1.5EQ_X[ea]+0.3EQ_Z",
+          "id": "brace-WPB250X250X117.58",
+          "ratio": 0.6469396114393398
+        }
+      },
+      "eave_or_frame_base_shear_kN": {
+        "X_kN": 3163.955,
+        "Y_kN": 3163.955
+      },
+      "drift": {
+        "original": 0.000833,
+        "project_limit": 0.004,
+        "supplemental": 0.000834
+      },
+      "largest_additional_single_joint_force_N": 7.174064500572548,
+      "largest_additional_single_clip_root_moment_Nmm": 1.2193238628344154,
+      "interior_receiving_beams": 0,
+      "interior_beam_envelope_DC": null,
+      "native_gate": "complete",
+      "changed_sections": 0,
+      "evidence_file": "IN_CFS_Ex15/wall-weight-result.json",
+      "evidence_sha256": "4e39facaba5b3f7bfa53002daa39de24c332ab9346351119dcacb94aaabca826",
+      "issued_governing_cfs_check": {
+        "member": "joist-CLR200X50X20X3.15",
+        "check": "6.1/6.2/6.3 bending",
+        "combo": "DL+IL",
+        "value": 7241112.145555594,
+        "limit": 8025000.000000001,
+        "dc": 0.9023192704742172,
+        "units": "N-mm",
+        "ok": true
+      },
+      "supplemental_governing_cfs_check": {
+        "member": "joist-CLR200X50X20X3.15",
+        "check": "6.1/6.2/6.3 bending",
+        "combo": "DL+IL",
+        "value": 7241112.145555594,
+        "limit": 8025000.000000001,
+        "dc": 0.9023192704742172,
+        "units": "N-mm",
+        "ok": true
+      }
+    }
+  ]
+}

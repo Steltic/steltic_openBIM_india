@@ -86,6 +86,286 @@
       "governing": "IS 801 gravity bending"
     }
   ],
+  "as_built": {
+    "section": "LZ280X75X20X2.55",
+    "max_purlin_dc": 1.0251161109744096,
+    "zero_pv_max_purlin_dc": 0.9040069820374018,
+    "failing_purlins": 160,
+    "last_passing_kNm2": 0.11,
+    "first_failing_kNm2": 0.12,
+    "support_basis": "The historical native sensitivity used 100 mm end bearing. Interior joints in the physical handoff share a 140 mm pack, giving 70 mm per end. The historic bracket alone cannot authorise use of the unstrengthened roof.",
+    "native": {
+      "native_status": "complete",
+      "native_gates": {
+        "esm_permitted": true,
+        "stability": true,
+        "drift_X": true,
+        "drift_Y": true,
+        "wind_defl_X": true,
+        "wind_defl_Y": true,
+        "beam_deflection": true,
+        "model_declared": true,
+        "model_consistent": true,
+        "model_complete": true
+      },
+      "native_member_max_dc": 0.8763907940862672,
+      "native_connection_max_dc": 0.9762185601665416,
+      "sha256": {
+        "model.std": "3009d4e190d74ae9ed66018cf1c41a073831fdc381e730ee5e17030bc1718e07",
+        "report.html": "482374c2c870f0894f4e78c3bd678d5399135f1bae6cf8e755a6942880981429",
+        "viewer_3d.html": "2727dfe6f78a52105905e0ce7117b9dfbf888de0ba852985382bf9efaf7f2113",
+        "design/calc_package.json": "4a3bddb704d2bb76c75bb34fc4bb34ec8dd51ff9ddcd744e1c813bb8f3fbdb52",
+        "design/cfg_snapshot.json": "169e6e391ffc9c089f3af77555417867b67405f41ef35f0451ebf67a22c6fc01",
+        "design/openbim_handoff.json": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad",
+        "design/bom.csv": "ced0817a490b851be6af6082e2c752026693a154521d6e443b6779b1816fa68b",
+        "design/member_schedule.csv": "11a59c6f5d36d913f71abda8e90c0a887e14be1fa1756627f61160b133b715af"
+      }
+    },
+    "baseline_native": {
+      "native_status": "complete",
+      "native_gates": {
+        "esm_permitted": true,
+        "stability": true,
+        "drift_X": true,
+        "drift_Y": true,
+        "wind_defl_X": true,
+        "wind_defl_Y": true,
+        "beam_deflection": true,
+        "model_declared": true,
+        "model_consistent": true,
+        "model_complete": true
+      },
+      "native_member_max_dc": 0.8763907940862672,
+      "native_connection_max_dc": 0.9762185601665416,
+      "sha256": {
+        "model.std": "053b58f8b832b18b06552eb1b4f41eb3ce28bedee9b54d40711f1c773f5abe56",
+        "report.html": "61c51bd93214fe55a80291f3078d553e3799f91d2d78b6b6bc8739f10b3851b1",
+        "viewer_3d.html": "9f527a6cf73f1743b320533828328e580589a5b9139c50beeecafa35bbe65a9c",
+        "design/calc_package.json": "360280cfcd559fad04ba83134d45232279975452df794483696a540249becbc4",
+        "design/cfg_snapshot.json": "082c2c5c9f7c40436bd80a87d14ee3366c19ae25b0bbe4e02d87f2aa3c10a974",
+        "design/openbim_handoff.json": "2efd4365024e218c98a7431a41d0e620f3d68075a83aecc5f9147cf3e553cf41",
+        "design/bom.csv": "ced0817a490b851be6af6082e2c752026693a154521d6e443b6779b1816fa68b",
+        "design/member_schedule.csv": "32bf7ffc8046e9dda43dd4477967514d3c9a24b02ab82d55187949db69c7c1aa"
+      }
+    },
+    "as_modelled_70mm_no_pv_dc": 0.9896708070353936,
+    "as_modelled_70mm_with_pv_dc": 1.1222562535596143
+  },
+  "retrofit": {
+    "section": "Z280X75X25X3.0-G350",
+    "original_section": "LZ280X75X20X2.55",
+    "max_purlin_dc": 0.7048788811004608,
+    "covered": {
+      "section": "Z280X75X25X3.0-G350",
+      "checks": {
+        "IS 801 gravity bending": 0.6245388384694901,
+        "IS 801 wind reversal bending": 0.5871056070296379,
+        "Gravity deflection L/150": 0.5504290219019558,
+        "Wind deflection L/150": 0.5186272461549958,
+        "IS 801 web shear": 0.13049944015819054,
+        "IS 801 end web crippling at 70 mm": 0.7048788811004608,
+        "IS 801 rail point web crippling at 50 mm": 0.018155166827914255,
+        "IS 801 combined web bending and shear, gravity": 0.3000095775221285,
+        "IS 801 combined web bending and shear, uplift": 0.20740816162984327,
+        "Bending at the two 18 mm web holes per end": 0.012568868780970714
+      },
+      "governing": "IS 801 end web crippling at 70 mm",
+      "dc": 0.7048788811004608,
+      "gravity_line_N_mm": 2.0340977186010067,
+      "net_uplift_line_N_mm": 1.875,
+      "gravity_reaction_kN": 7.627866444753775,
+      "uplift_reaction_kN": 7.03125,
+      "gravity_deflection_mm": 27.521451095097788,
+      "uplift_deflection_mm": 25.931362307749787,
+      "allowable_deflection_mm": 50.0,
+      "gravity_moment_capacity_kNm": 22.900496659203395,
+      "uplift_moment_capacity_kNm": 22.455233934317498,
+      "local_net_uplift_kPa": 1.25,
+      "positive_wind_in_gravity_kPa": 0.04058102426758379,
+      "rail_pv_service_vertical_kN": 0.421875,
+      "rail_service_net_uplift_kN": 3.515625,
+      "section_properties": {
+        "A": 1372.9157456596524,
+        "Ix": 15266997.772802262,
+        "Iy": 1394657.6311394712,
+        "mass_kg_m": 10.777388603428271,
+        "h": 280.0,
+        "b": 75.0,
+        "c": 25.0,
+        "t": 3.0,
+        "Ri": 4.5,
+        "Fy": 350.0
+      },
+      "dimensions_mm": {
+        "d": 280.0,
+        "b": 75.0,
+        "tw": 3.0,
+        "tf": 3.0,
+        "lip": 25.0,
+        "r": 4.5
+      }
+    },
+    "clear": {
+      "section": "Z280X75X25X3.0-G350",
+      "checks": {
+        "IS 801 gravity bending": 0.5554560026889744,
+        "IS 801 wind reversal bending": 0.5871056070296379,
+        "Gravity deflection L/150": 0.48819375236335644,
+        "Wind deflection L/150": 0.5186272461549958,
+        "IS 801 web shear": 0.12029237733224317,
+        "IS 801 end web crippling at 70 mm": 0.6269092994047091,
+        "IS 801 rail point web crippling at 50 mm": 0.0,
+        "IS 801 combined web bending and shear, gravity": 0.2668242716613536,
+        "IS 801 combined web bending and shear, uplift": 0.20740816162984327,
+        "Bending at the two 18 mm web holes per end": 0.011585789978924184
+      },
+      "governing": "IS 801 end web crippling at 70 mm",
+      "dc": 0.6269092994047091,
+      "gravity_line_N_mm": 1.8090977186010069,
+      "net_uplift_line_N_mm": 1.875,
+      "gravity_reaction_kN": 6.784116444753776,
+      "uplift_reaction_kN": 7.03125,
+      "gravity_deflection_mm": 24.409687618167823,
+      "uplift_deflection_mm": 25.931362307749787,
+      "allowable_deflection_mm": 50.0,
+      "gravity_moment_capacity_kNm": 22.900496659203395,
+      "uplift_moment_capacity_kNm": 22.455233934317498,
+      "local_net_uplift_kPa": 1.25,
+      "positive_wind_in_gravity_kPa": 0.04058102426758379,
+      "rail_pv_service_vertical_kN": 0.0,
+      "rail_service_net_uplift_kN": 3.515625,
+      "section_properties": {
+        "A": 1372.9157456596524,
+        "Ix": 15266997.772802262,
+        "Iy": 1394657.6311394712,
+        "mass_kg_m": 10.777388603428271,
+        "h": 280.0,
+        "b": 75.0,
+        "c": 25.0,
+        "t": 3.0,
+        "Ri": 4.5,
+        "Fy": 350.0
+      },
+      "dimensions_mm": {
+        "d": 280.0,
+        "b": 75.0,
+        "tw": 3.0,
+        "tf": 3.0,
+        "lip": 25.0,
+        "r": 4.5
+      }
+    },
+    "support": {
+      "checks": {
+        "7.5.1 edge / spacing": 0.8000000000000002,
+        "7.5.3 bearing": 0.12161776857069158,
+        "7.5.4 bolt shear": 0.18248059874575945,
+        "Cold-formed web net strip": 0.32431404952184417,
+        "Downslope pull-through at 40 mm square washer": 0.006384932849961308,
+        "IS 800 bolt shear and tension": 0.06539785963040626,
+        "IS 800 fin axial stress plus out-of-plane bending": 0.448396501088406,
+        "IS 800 fin compression and bending, column curve d": 0.5011938318827971,
+        "IS 800 fin to rafter flange, two site fillets": 0.9208621572276525,
+        "Receiving flange local transverse bending": 0.14096297189904977,
+        "Backing stiffener direct stress and shear": 0.1460552188623487,
+        "Backing stiffener web weld group": 0.31916500010486787,
+        "Backing stiffener top flange weld group": 0.18071846648116877,
+        "Seat pack welds under downslope service action": 0.01798215951064803,
+        "Receiving rafter web shear increment": 0.096088959777861,
+        "Conservative rafter global plus local utilization sum": 0.6131035564973958
+      },
+      "max_dc": 0.9208621572276525,
+      "governing": "IS 800 fin to rafter flange, two site fillets",
+      "gravity_kN": 7.627866444753775,
+      "uplift_kN": 7.03125,
+      "service_downslope_kN": 0.7627866444753776,
+      "bolt_group_allowable_kN": 33.6,
+      "limit_state_force_kN": 11.441799667130663,
+      "local_net_uplift_kPa": 1.25
+    },
+    "support_check_max_dc": 0.9208621572276525,
+    "replaced_purlins": 180,
+    "covered_purlins": 160,
+    "clear_purlins": 20,
+    "ends": 360,
+    "bolts": 720,
+    "max_packing_mm": 241.98884560212593,
+    "max_root_gap_mm": 0.9329369191703307,
+    "added_weight_kN": 53.02120325549668,
+    "max_piece_weight_increment_kN": 0.32689725114854584,
+    "applied_weight_kN": 78.75000000000001,
+    "applied_increment_kPa": 0.035,
+    "per_piece_allowance_kN": 0.39375,
+    "added_weight_dc": 0.8302152410121799,
+    "failing_purlins": 0,
+    "scope": "All 180 main roof purlins and both attachments of each purlin",
+    "native_status": "complete",
+    "native_gates": {
+      "esm_permitted": true,
+      "stability": true,
+      "drift_X": true,
+      "drift_Y": true,
+      "wind_defl_X": true,
+      "wind_defl_Y": true,
+      "beam_deflection": true,
+      "model_declared": true,
+      "model_consistent": true,
+      "model_complete": true
+    },
+    "native_member_max_dc": 0.8763907940862672,
+    "native_connection_max_dc": 0.9762185601665416,
+    "sha256": {
+      "model.std": "6fae42eefc5875076b24c294ca23e5fcc01e4effabef02238eeeb37a6d279cb9",
+      "report.html": "5a1eefdfe6cbef597bcffed25b214f743e473194314690d310a5f0956b281533",
+      "viewer_3d.html": "e0a7d93b0e0d093ae534922b8c12c8800e446736eafcbaa9306fdc61b2538732",
+      "design/calc_package.json": "cb94622cd68a003de41f68f5035aa536ba7b069ae2465b7293702085a2f4511a",
+      "design/cfg_snapshot.json": "4605f33279528d7b75cc848403f83354667faf1f61faac47c5f5dbb65ca898b8",
+      "design/openbim_handoff.json": "61c372961170acf5595c2c299a1ed990cf3b47bb9f2df0abb5e02a9d339967b6",
+      "design/bom.csv": "981c4a617921d3c8440c68d49b6de2e3f09a27d8845c92c8fb28d42e49059a7a",
+      "design/member_schedule.csv": "2fa19775809b420519f585a6057ffef1e4690c707b19797a8f83e0292fd0c300",
+      "inputs/solar-secondary.json": "f8da1136e134e1c48f069f22b9b747507cd455302e7c85cf94bd92c3a8d689ea"
+    },
+    "native_schedule_verification": {
+      "status": "pass",
+      "actual_cut_length_mass_kg": 14549.475,
+      "native_secondary_tonnage_kg": 14549.5,
+      "native_itemized_bill_total_kg": 224586.9,
+      "native_category_takeoff_total_kg": 176168.8,
+      "covered_bill_quantity": 160,
+      "clear_bill_quantity": 20,
+      "primary_finite_element_schedule_rows": 390,
+      "analytic_viewer_primary_elements": 390,
+      "as_built_seismic_weight_kN": 2569.026,
+      "as_built_with_pv_seismic_weight_kN": 2822.151,
+      "replacement_seismic_weight_kN": 2900.901,
+      "incremental_load_checks": {
+        "replacement": {
+          "unrounded_resultant_kN": 78.75,
+          "summed_printed_statement_kN": 78.7026,
+          "seismic_weight_delta_kN": 78.75,
+          "design_kN": 78.75000000000001,
+          "analysis_engine_weight_delta_kN": 78.7
+        },
+        "pv": {
+          "unrounded_resultant_kN": 253.125,
+          "summed_printed_statement_kN": 253.1918,
+          "seismic_weight_delta_kN": 253.125,
+          "design_kN": 253.125,
+          "analysis_engine_weight_delta_kN": 253.2
+        }
+      },
+      "primary_model": "Purlins are separately checked simply supported pieces. Loads and restraints act on the primary frame. The bill contains the full installed cut-length mass. The frame and seismic models receive the incremental replacement allowance once.",
+      "added_detail_takeoff_kN": 53.02120325549668,
+      "increment_applied_to_frame_kN": 78.75000000000001
+    },
+    "missing_field_inputs": [
+      "Survey existing frame and packing, corrosion, rafter flange/web thickness and weldability.",
+      "Certify GP350 coil properties, positive sheet fastener restraint and two lines of torsional bridging per bay.",
+      "Hold work at the registered rafter fly stays until survey, toe hardware, restraint stiffness, force transfer into the receiving steel and temporary restraint have engineer-of-record release.",
+      "PV supplier to check array-specific wind, clamps, rail reactions, roof-sheet fastening and watertightness.",
+      "Engineer of record and foundation engineer to review support reactions, anchors, cast-in embedment and installation sequence."
+    ]
+  },
   "covered_area_m2": 1687.5,
   "covered_load_kNm2": 0.15,
   "average_frame_load_kNm2": 0.1125,
@@ -115,17 +395,26 @@
       75000
     ]
   ],
-  "proposed_failure_count": 160,
+  "proposed_failure_count": 0,
   "physical_member_count": 658,
   "unquantified_physical_roles": [
     "door jamb",
     "door lintel",
     "roof brace"
   ],
-  "assessment": "Every purlin whose tributary strip intersects an array is conservatively checked at full covered load over the bay.",
-  "strengthening_options": [
-    "Lighter array and rail system",
-    "Supplemental purlins",
-    "Engineered reinforcement of existing Z sections and laps"
-  ]
+  "assessment": "Three stages: the frozen HR1 as built, the original steel with the full proposed PV load, and the replacement with the same PV array. Every purlin with any array tributary carries the full local PV load.",
+  "fly_stay_release": {
+    "status": "installation_hold",
+    "register": "solar-fly-stay-hold.csv",
+    "assessment": "solar-fly-stay-review.json",
+    "disposition": "Hold removal, alteration and installation at this stay and its receiving purlin pending an engineered toe and temporary restraint.",
+    "increased_pairs": 66,
+    "affected_stays": 66,
+    "affected_purlins": 66,
+    "maximum_increase_mm3": 748.408,
+    "previous_ifc_sha256": "2ad43224aec06cfe2eeae35f570c9e16439f73b736bf806ec7bec14b20fdfa2b",
+    "replacement_ifc_sha256": "eda9b660b55c559cfb821755a7cddb6902e9e9d95b3b802208d8a4180fad856a",
+    "assessment_sha256": "e9ad375da4264d23dc4728384b7dd476d77973337c9aabd0ca42d89c03cee7db",
+    "register_sha256": "0ded27806ba78696699a98e2f27fa803d2cca2a280d0346ff6e73144edc6bb68"
+  }
 }

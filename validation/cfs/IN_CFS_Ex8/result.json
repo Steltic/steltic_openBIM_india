@@ -108,13 +108,14 @@
   "assumptions": [
     "Two re-entrant corners at the T. Head and stem are supported on a common junction grid. Valley flashing and valley load buildup require separate detailing.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
     "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs.",
     "Pitched purlins sit on the modeled seats, with 75 mm workpoint setbacks on both sides of roof folds. Roof surfaces retain the architectural ridge and eave plan coordinates. Supplier flashing, ridge and valley closures, roof and gable transition, screw patterns, waterproofing and tolerances require coordination.",
-    "The nonwalkable horizontal ceiling diaphragm is attached to dedicated unbraced ceiling joists below the primary roof tie beams. Two shop-welded M10 studs per end transfer gravity. Ceiling/services and secondary steel draw on the declared roof allowances. Verify stud working load and tested in-plane diaphragm screw schedule before issue."
+    "The nonwalkable horizontal ceiling diaphragm is attached to dedicated unbraced ceiling joists below the primary roof tie beams. Two shop-welded M10 studs per end transfer gravity. Ceiling/services and secondary steel draw on the declared roof allowances. Verify stud working load and tested in-plane diaphragm screw schedule before issue.",
+    "Fitted nonbearing studs use drilled web clips. Feet bear on horizontal flanges and heads slide vertically at the scheduled pins. Full-height native stud demand and analytical grid are retained. Other ends await project details."
   ],
   "combined_load_sets": 26,
   "cfs_check_groups": [
@@ -2496,9 +2497,9 @@
       "Pitched roof": 54
     },
     "part_counts": {
-      "plate": 5380,
-      "bolt": 21964,
-      "weld": 1536
+      "plate": 7242,
+      "bolt": 25688,
+      "weld": 8984
     },
     "joint_types": {
       "Column base": 60,
@@ -2507,7 +2508,9 @@
       "Beam end": 184,
       "Truss gusset": 144,
       "Purlin cleat": 384,
-      "Ceiling joist suspension": 534
+      "Ceiling joist suspension": 534,
+      "Stud slip head clip": 1328,
+      "Stud bearing foot clip": 534
     },
     "panel_openings": 0,
     "member_workpoint_top_mm": 13635.39505,
@@ -2999,9 +3002,9 @@
   ],
   "physical_member_count": 4719,
   "physical_panel_count": 358,
-  "connection_occurrences": 2398,
+  "connection_occurrences": 4260,
   "profile_count": 7,
-  "handoff_sha256": "8e2c8c3059d86cd2728d26dd6b7492020bfb9db7233305f3e8bf5b8d80fe0fc9",
+  "handoff_sha256": "e3a987828fd3da226c10b57e2ef2f902ede583474d04088bce7e678519f3a326",
   "native_files": {
     "design/calc_package_cfs.json": "32f3e01e08285885803e1375fd93258b5c9c383a147878dffda2b54c96bc8345",
     "cfg_snapshot.json": "bdb2eed70ce6c5a09314d9d856418e39a8717ab4a6158d8e73986abc54f6a289",
@@ -3079,5 +3082,22 @@
       "joist_ends": 534,
       "ceiling_top_below_datum_mm": 360.0
     }
+  },
+  "wall_guides": {
+    "stud_ends": 3440,
+    "fitted": 1862,
+    "ends": {
+      "head": 1328,
+      "foot": 534
+    },
+    "holds": {
+      "full single receiving flange unavailable": 668,
+      "another member, part or panel in clip envelope": 910
+    }
+  },
+  "girt_clips": {
+    "girt_ends": 0,
+    "fitted": 0,
+    "holds": {}
   }
 }

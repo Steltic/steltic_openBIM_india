@@ -1,0 +1,1206 @@
+{
+  "installed": [],
+  "held": [
+    {
+      "joint": "Main-J12-3",
+      "beam": "Main-E636",
+      "receivers": [
+        "Main-E11",
+        "Main-E12"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J12-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J13-3",
+      "beam": "Main-E677",
+      "receivers": [
+        "Main-E12",
+        "Main-E13"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J13-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J14-3",
+      "beam": "Main-E718",
+      "receivers": [
+        "Main-E13",
+        "Main-E14"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J14-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J17-3",
+      "beam": "Main-E841",
+      "receivers": [
+        "Main-E16",
+        "Main-E17"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J17-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J18-3",
+      "beam": "Main-E882",
+      "receivers": [
+        "Main-E17",
+        "Main-E18"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J18-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J19-2",
+      "beam": "Main-E923",
+      "receivers": [
+        "Main-E18"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    },
+    {
+      "joint": "Main-J31-3",
+      "beam": "Main-E636",
+      "receivers": [
+        "Main-E29",
+        "Main-E30"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J31-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J31-4",
+      "beam": "Main-E637",
+      "receivers": [
+        "Main-E29",
+        "Main-E30"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J31-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J32-3",
+      "beam": "Main-E677",
+      "receivers": [
+        "Main-E30",
+        "Main-E31"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J32-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J32-4",
+      "beam": "Main-E678",
+      "receivers": [
+        "Main-E30",
+        "Main-E31"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J32-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J33-3",
+      "beam": "Main-E718",
+      "receivers": [
+        "Main-E31",
+        "Main-E32"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J33-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J33-4",
+      "beam": "Main-E719",
+      "receivers": [
+        "Main-E31",
+        "Main-E32"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J33-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J36-3",
+      "beam": "Main-E841",
+      "receivers": [
+        "Main-E34",
+        "Main-E35"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J36-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J36-4",
+      "beam": "Main-E842",
+      "receivers": [
+        "Main-E34",
+        "Main-E35"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J36-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J37-3",
+      "beam": "Main-E882",
+      "receivers": [
+        "Main-E35",
+        "Main-E36"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J37-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J37-4",
+      "beam": "Main-E883",
+      "receivers": [
+        "Main-E35",
+        "Main-E36"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J37-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J38-2",
+      "beam": "Main-E923",
+      "receivers": [
+        "Main-E36"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    },
+    {
+      "joint": "Main-J38-3",
+      "beam": "Main-E924",
+      "receivers": [
+        "Main-E36"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    },
+    {
+      "joint": "Main-J50-3",
+      "beam": "Main-E637",
+      "receivers": [
+        "Main-E47",
+        "Main-E48"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J50-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J51-3",
+      "beam": "Main-E678",
+      "receivers": [
+        "Main-E48",
+        "Main-E49"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J51-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J52-3",
+      "beam": "Main-E719",
+      "receivers": [
+        "Main-E49",
+        "Main-E50"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J52-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J55-3",
+      "beam": "Main-E842",
+      "receivers": [
+        "Main-E52",
+        "Main-E53"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J55-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J56-3",
+      "beam": "Main-E883",
+      "receivers": [
+        "Main-E53",
+        "Main-E54"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J56-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J57-2",
+      "beam": "Main-E924",
+      "receivers": [
+        "Main-E54"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    },
+    {
+      "joint": "Main-J69-4",
+      "beam": "Main-E638",
+      "receivers": [
+        "Main-E65",
+        "Main-E66"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J69-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J70-4",
+      "beam": "Main-E679",
+      "receivers": [
+        "Main-E66",
+        "Main-E67"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J70-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J71-4",
+      "beam": "Main-E720",
+      "receivers": [
+        "Main-E67",
+        "Main-E68"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J71-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J74-4",
+      "beam": "Main-E843",
+      "receivers": [
+        "Main-E70",
+        "Main-E71"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J74-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J75-4",
+      "beam": "Main-E884",
+      "receivers": [
+        "Main-E71",
+        "Main-E72"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J75-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J76-3",
+      "beam": "Main-E925",
+      "receivers": [
+        "Main-E72"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    },
+    {
+      "joint": "Main-J88-4",
+      "beam": "Main-E638",
+      "receivers": [
+        "Main-E83",
+        "Main-E84"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J88-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J88-5",
+      "beam": "Main-E639",
+      "receivers": [
+        "Main-E83",
+        "Main-E84"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J88-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J89-4",
+      "beam": "Main-E679",
+      "receivers": [
+        "Main-E84",
+        "Main-E85"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J89-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J89-5",
+      "beam": "Main-E680",
+      "receivers": [
+        "Main-E84",
+        "Main-E85"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J89-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J90-4",
+      "beam": "Main-E720",
+      "receivers": [
+        "Main-E85",
+        "Main-E86"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J90-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J90-5",
+      "beam": "Main-E721",
+      "receivers": [
+        "Main-E85",
+        "Main-E86"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J90-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J93-4",
+      "beam": "Main-E843",
+      "receivers": [
+        "Main-E88",
+        "Main-E89"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J93-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J93-5",
+      "beam": "Main-E844",
+      "receivers": [
+        "Main-E88",
+        "Main-E89"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J93-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J94-4",
+      "beam": "Main-E884",
+      "receivers": [
+        "Main-E89",
+        "Main-E90"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J94-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J94-5",
+      "beam": "Main-E885",
+      "receivers": [
+        "Main-E89",
+        "Main-E90"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J94-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J95-3",
+      "beam": "Main-E925",
+      "receivers": [
+        "Main-E90"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    },
+    {
+      "joint": "Main-J95-4",
+      "beam": "Main-E926",
+      "receivers": [
+        "Main-E90"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    },
+    {
+      "joint": "Main-J107-4",
+      "beam": "Main-E639",
+      "receivers": [
+        "Main-E101",
+        "Main-E102"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J107-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J108-4",
+      "beam": "Main-E680",
+      "receivers": [
+        "Main-E102",
+        "Main-E103"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J108-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J109-4",
+      "beam": "Main-E721",
+      "receivers": [
+        "Main-E103",
+        "Main-E104"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J109-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J112-4",
+      "beam": "Main-E844",
+      "receivers": [
+        "Main-E106",
+        "Main-E107"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J112-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J113-4",
+      "beam": "Main-E885",
+      "receivers": [
+        "Main-E107",
+        "Main-E108"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J113-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J114-3",
+      "beam": "Main-E926",
+      "receivers": [
+        "Main-E108"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    },
+    {
+      "joint": "Main-J126-4",
+      "beam": "Main-E640",
+      "receivers": [
+        "Main-E119",
+        "Main-E120"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J126-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J127-4",
+      "beam": "Main-E681",
+      "receivers": [
+        "Main-E120",
+        "Main-E121"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J127-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J128-4",
+      "beam": "Main-E722",
+      "receivers": [
+        "Main-E121",
+        "Main-E122"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J128-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J131-4",
+      "beam": "Main-E845",
+      "receivers": [
+        "Main-E124",
+        "Main-E125"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J131-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J132-4",
+      "beam": "Main-E886",
+      "receivers": [
+        "Main-E125",
+        "Main-E126"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J132-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J133-3",
+      "beam": "Main-E927",
+      "receivers": [
+        "Main-E126"
+      ],
+      "reason": "Full-span minimum section strength/stability or deflection does not pass",
+      "strength": 1.28200839399041,
+      "deflection": 0.11253502937286257
+    },
+    {
+      "joint": "Main-J145-4",
+      "beam": "Main-E640",
+      "receivers": [
+        "Main-E137",
+        "Main-E138"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J145-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J145-5",
+      "beam": "Main-E641",
+      "receivers": [
+        "Main-E137",
+        "Main-E138"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J145-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J146-4",
+      "beam": "Main-E681",
+      "receivers": [
+        "Main-E138",
+        "Main-E139"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J146-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J146-5",
+      "beam": "Main-E682",
+      "receivers": [
+        "Main-E138",
+        "Main-E139"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J146-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J147-4",
+      "beam": "Main-E722",
+      "receivers": [
+        "Main-E139",
+        "Main-E140"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J147-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J147-5",
+      "beam": "Main-E723",
+      "receivers": [
+        "Main-E139",
+        "Main-E140"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J147-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J150-4",
+      "beam": "Main-E845",
+      "receivers": [
+        "Main-E142",
+        "Main-E143"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J150-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J150-5",
+      "beam": "Main-E846",
+      "receivers": [
+        "Main-E142",
+        "Main-E143"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J150-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J151-4",
+      "beam": "Main-E886",
+      "receivers": [
+        "Main-E143",
+        "Main-E144"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J151-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J151-5",
+      "beam": "Main-E887",
+      "receivers": [
+        "Main-E143",
+        "Main-E144"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J151-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J152-3",
+      "beam": "Main-E927",
+      "receivers": [
+        "Main-E144"
+      ],
+      "reason": "Full-span minimum section strength/stability or deflection does not pass",
+      "strength": 1.28200839399041,
+      "deflection": 0.11253502937286257
+    },
+    {
+      "joint": "Main-J152-4",
+      "beam": "Main-E928",
+      "receivers": [
+        "Main-E144"
+      ],
+      "reason": "Full-span minimum section strength/stability or deflection does not pass",
+      "strength": 1.28200839399041,
+      "deflection": 0.11253502937286257
+    },
+    {
+      "joint": "Main-J164-4",
+      "beam": "Main-E641",
+      "receivers": [
+        "Main-E155",
+        "Main-E156"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J164-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J165-4",
+      "beam": "Main-E682",
+      "receivers": [
+        "Main-E156",
+        "Main-E157"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J165-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J166-4",
+      "beam": "Main-E723",
+      "receivers": [
+        "Main-E157",
+        "Main-E158"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J166-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J169-4",
+      "beam": "Main-E846",
+      "receivers": [
+        "Main-E160",
+        "Main-E161"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J169-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J170-4",
+      "beam": "Main-E887",
+      "receivers": [
+        "Main-E161",
+        "Main-E162"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J170-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J171-3",
+      "beam": "Main-E928",
+      "receivers": [
+        "Main-E162"
+      ],
+      "reason": "Full-span minimum section strength/stability or deflection does not pass",
+      "strength": 1.28200839399041,
+      "deflection": 0.11253502937286257
+    },
+    {
+      "joint": "Main-J183-3",
+      "beam": "Main-E642",
+      "receivers": [
+        "Main-E173",
+        "Main-E174"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J183-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J184-3",
+      "beam": "Main-E683",
+      "receivers": [
+        "Main-E174",
+        "Main-E175"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J184-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J185-3",
+      "beam": "Main-E724",
+      "receivers": [
+        "Main-E175",
+        "Main-E176"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J185-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J188-3",
+      "beam": "Main-E847",
+      "receivers": [
+        "Main-E178",
+        "Main-E179"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J188-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J189-3",
+      "beam": "Main-E888",
+      "receivers": [
+        "Main-E179",
+        "Main-E180"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J189-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J190-2",
+      "beam": "Main-E929",
+      "receivers": [
+        "Main-E180"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    },
+    {
+      "joint": "Main-J202-3",
+      "beam": "Main-E642",
+      "receivers": [
+        "Main-E191",
+        "Main-E192"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J202-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J202-4",
+      "beam": "Main-E643",
+      "receivers": [
+        "Main-E191",
+        "Main-E192"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J202-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J203-3",
+      "beam": "Main-E683",
+      "receivers": [
+        "Main-E192",
+        "Main-E193"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J203-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J203-4",
+      "beam": "Main-E684",
+      "receivers": [
+        "Main-E192",
+        "Main-E193"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J203-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J204-3",
+      "beam": "Main-E724",
+      "receivers": [
+        "Main-E193",
+        "Main-E194"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J204-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J204-4",
+      "beam": "Main-E725",
+      "receivers": [
+        "Main-E193",
+        "Main-E194"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J204-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J207-3",
+      "beam": "Main-E847",
+      "receivers": [
+        "Main-E196",
+        "Main-E197"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J207-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J207-4",
+      "beam": "Main-E848",
+      "receivers": [
+        "Main-E196",
+        "Main-E197"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J207-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J208-3",
+      "beam": "Main-E888",
+      "receivers": [
+        "Main-E197",
+        "Main-E198"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J208-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J208-4",
+      "beam": "Main-E889",
+      "receivers": [
+        "Main-E197",
+        "Main-E198"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J208-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J209-2",
+      "beam": "Main-E929",
+      "receivers": [
+        "Main-E198"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    },
+    {
+      "joint": "Main-J209-3",
+      "beam": "Main-E930",
+      "receivers": [
+        "Main-E198"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    },
+    {
+      "joint": "Main-J221-3",
+      "beam": "Main-E643",
+      "receivers": [
+        "Main-E209",
+        "Main-E210"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J221-1",
+      "plate_mm": 85
+    },
+    {
+      "joint": "Main-J222-3",
+      "beam": "Main-E684",
+      "receivers": [
+        "Main-E210",
+        "Main-E211"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J222-1",
+      "plate_mm": 50
+    },
+    {
+      "joint": "Main-J223-3",
+      "beam": "Main-E725",
+      "receivers": [
+        "Main-E211",
+        "Main-E212"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J223-1",
+      "plate_mm": 75
+    },
+    {
+      "joint": "Main-J226-3",
+      "beam": "Main-E848",
+      "receivers": [
+        "Main-E214",
+        "Main-E215"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J226-1",
+      "plate_mm": 40
+    },
+    {
+      "joint": "Main-J227-3",
+      "beam": "Main-E889",
+      "receivers": [
+        "Main-E215",
+        "Main-E216"
+      ],
+      "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+      "splice": "Main-J227-1",
+      "plate_mm": 20
+    },
+    {
+      "joint": "Main-J228-2",
+      "beam": "Main-E930",
+      "receivers": [
+        "Main-E216"
+      ],
+      "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+    }
+  ],
+  "force_files": {
+    "design/member_combo_forces.json": "45a5e46bc842d41b70889950caddb850297db3d002917c2d10f0941a504decc2"
+  },
+  "rejected_alternatives": [
+    {
+      "joint": "Main-J19-2",
+      "beam": "Main-E923",
+      "receivers": [
+        "Main-E18"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    },
+    {
+      "joint": "Main-J38-2",
+      "beam": "Main-E923",
+      "receivers": [
+        "Main-E36"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    },
+    {
+      "joint": "Main-J38-3",
+      "beam": "Main-E924",
+      "receivers": [
+        "Main-E36"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    },
+    {
+      "joint": "Main-J57-2",
+      "beam": "Main-E924",
+      "receivers": [
+        "Main-E54"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    },
+    {
+      "joint": "Main-J76-3",
+      "beam": "Main-E925",
+      "receivers": [
+        "Main-E72"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    },
+    {
+      "joint": "Main-J95-3",
+      "beam": "Main-E925",
+      "receivers": [
+        "Main-E90"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    },
+    {
+      "joint": "Main-J95-4",
+      "beam": "Main-E926",
+      "receivers": [
+        "Main-E90"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    },
+    {
+      "joint": "Main-J114-3",
+      "beam": "Main-E926",
+      "receivers": [
+        "Main-E108"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    },
+    {
+      "joint": "Main-J133-3",
+      "beam": "Main-E927",
+      "receivers": [
+        "Main-E126"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Supported CJP root fails combined bending and shear",
+        "weld": 1.4251974881141738
+      }
+    },
+    {
+      "joint": "Main-J152-3",
+      "beam": "Main-E927",
+      "receivers": [
+        "Main-E144"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Supported CJP root fails combined bending and shear",
+        "weld": 1.4251974881141738
+      }
+    },
+    {
+      "joint": "Main-J152-4",
+      "beam": "Main-E928",
+      "receivers": [
+        "Main-E144"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Supported CJP root fails combined bending and shear",
+        "weld": 1.4251974881141738
+      }
+    },
+    {
+      "joint": "Main-J171-3",
+      "beam": "Main-E928",
+      "receivers": [
+        "Main-E162"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Supported CJP root fails combined bending and shear",
+        "weld": 1.4251974881141738
+      }
+    },
+    {
+      "joint": "Main-J190-2",
+      "beam": "Main-E929",
+      "receivers": [
+        "Main-E180"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    },
+    {
+      "joint": "Main-J209-2",
+      "beam": "Main-E929",
+      "receivers": [
+        "Main-E198"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    },
+    {
+      "joint": "Main-J209-3",
+      "beam": "Main-E930",
+      "receivers": [
+        "Main-E198"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    },
+    {
+      "joint": "Main-J228-2",
+      "beam": "Main-E930",
+      "receivers": [
+        "Main-E216"
+      ],
+      "scope": "Full original beam flange with lowered fin only",
+      "result": {
+        "hold": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    }
+  ]
+}

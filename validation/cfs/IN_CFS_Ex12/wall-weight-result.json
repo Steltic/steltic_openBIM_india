@@ -1,0 +1,875 @@
+{
+  "additional_span_checks": {
+    "maximum_ratio": null,
+    "passed": true,
+    "receivers": 0,
+    "source_sha256": "1f3387b2eb8dc2af8c2a51fcd1581aafa523f484aea3bc09ba747f947ddff977"
+  },
+  "applied_load_file_sha256": "f5f28361ee91b2f641ee42e1fdb7159dd2490cea853d1322332b15664010bc23",
+  "assigned_native_nodal_kN": 6.814885546210799,
+  "case": "IN_CFS_Ex12",
+  "cladding_input_increment_kNm2": 0.0148,
+  "clip_root_gravity": {
+    "max_force_N": 4.741142930968305,
+    "max_ratio": 0.9606902666666156,
+    "max_root_moment_Nmm": 1.018657992836585,
+    "passed": true,
+    "types": [
+      {
+        "added_plate_ratio": 7.547482561754788e-05,
+        "added_weld_ratio": 0.0002772045222859686,
+        "assembly_kg": 0.48329693485915287,
+        "detail": "wall-guide:cfs:stud-S1-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M00859-H",
+        "moment_about_clip_root_Nmm": [
+          -1.3475138675199474e-13,
+          -1.0186579928365842,
+          -0.0
+        ],
+        "plate_combined": 0.16397540467255634,
+        "plate_original": 0.1638999298469388,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.74114293096829
+        ],
+        "weld_combined": 0.7319555654564595,
+        "weld_original": 0.7316783609341735
+      },
+      {
+        "added_plate_ratio": 7.547482561754788e-05,
+        "added_weld_ratio": 0.0002772045222859686,
+        "assembly_kg": 0.48329693485915287,
+        "detail": "wall-guide:cfs:stud-S1-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M00874-H",
+        "moment_about_clip_root_Nmm": [
+          -1.0186579928365842,
+          1.3475138675199474e-13,
+          0.0
+        ],
+        "plate_combined": 0.16397540467255634,
+        "plate_original": 0.1638999298469388,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.74114293096829
+        ],
+        "weld_combined": 0.7319555654564595,
+        "weld_original": 0.7316783609341735
+      },
+      {
+        "added_plate_ratio": 7.547482561754719e-05,
+        "added_weld_ratio": 0.0002772045222859662,
+        "assembly_kg": 0.4832969348591521,
+        "detail": "wall-guide:cfs:stud-S1-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M00893-H",
+        "moment_about_clip_root_Nmm": [
+          1.6843923343999315e-14,
+          1.0186579928365487,
+          0.0
+        ],
+        "plate_combined": 0.16397540467255634,
+        "plate_original": 0.1638999298469388,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968282
+        ],
+        "weld_combined": 0.7319555654564595,
+        "weld_original": 0.7316783609341735
+      },
+      {
+        "added_plate_ratio": 7.547482561754716e-05,
+        "added_weld_ratio": 0.000277204522285966,
+        "assembly_kg": 0.48329693485915176,
+        "detail": "wall-guide:cfs:stud-S1-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M01055-H",
+        "moment_about_clip_root_Nmm": [
+          1.0186579928365482,
+          -1.6843923343999305e-14,
+          0.0
+        ],
+        "plate_combined": 0.16397540467255634,
+        "plate_original": 0.1638999298469388,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968279
+        ],
+        "weld_combined": 0.7319555654564595,
+        "weld_original": 0.7316783609341735
+      },
+      {
+        "added_plate_ratio": 5.570014831354448e-05,
+        "added_weld_ratio": 0.00010709272033183742,
+        "assembly_kg": 0.13518579437402314,
+        "detail": "wall-guide:cfs:stud-S2-CLR80X50X10X1.6:F",
+        "example_joint": "WG-M01374-F",
+        "moment_about_clip_root_Nmm": [
+          -0.0,
+          -0.7523421777158502,
+          -0.0
+        ],
+        "plate_combined": 0.1248184297401503,
+        "plate_original": 0.12476272959183675,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -1.3261726428091671
+        ],
+        "weld_combined": 0.9180459927536103,
+        "weld_original": 0.9179389000332785
+      },
+      {
+        "added_plate_ratio": 7.5474825617548e-05,
+        "added_weld_ratio": 0.00027720452228596906,
+        "assembly_kg": 0.48329693485915287,
+        "detail": "wall-guide:cfs:stud-S2-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M01374-H",
+        "moment_about_clip_root_Nmm": [
+          -1.6843923343999344e-13,
+          -1.0186579928365842,
+          -0.0
+        ],
+        "plate_combined": 0.1490976240603114,
+        "plate_original": 0.14902214923469387,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.74114293096829
+        ],
+        "weld_combined": 0.6655385136439819,
+        "weld_original": 0.6652613091216959
+      },
+      {
+        "added_plate_ratio": 7.5474825617548e-05,
+        "added_weld_ratio": 0.00027720452228596906,
+        "assembly_kg": 0.48329693485915287,
+        "detail": "wall-guide:cfs:stud-S2-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M01389-H",
+        "moment_about_clip_root_Nmm": [
+          -1.0186579928365842,
+          1.6843923343999344e-13,
+          0.0
+        ],
+        "plate_combined": 0.1490976240603114,
+        "plate_original": 0.14902214923469387,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.74114293096829
+        ],
+        "weld_combined": 0.6655385136439819,
+        "weld_original": 0.6652613091216959
+      },
+      {
+        "added_plate_ratio": 5.5700148313544536e-05,
+        "added_weld_ratio": 0.00010709272033183731,
+        "assembly_kg": 0.13518579437402278,
+        "detail": "wall-guide:cfs:stud-S2-CLR80X50X10X1.6:F",
+        "example_joint": "WG-M01408-F",
+        "moment_about_clip_root_Nmm": [
+          -0.0,
+          0.7523421777158577,
+          0.0
+        ],
+        "plate_combined": 0.1248184297401503,
+        "plate_original": 0.12476272959183675,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -1.3261726428091636
+        ],
+        "weld_combined": 0.9180459927536103,
+        "weld_original": 0.9179389000332785
+      },
+      {
+        "added_plate_ratio": 7.547482561754741e-05,
+        "added_weld_ratio": 0.0002772045222859665,
+        "assembly_kg": 0.48329693485915215,
+        "detail": "wall-guide:cfs:stud-S2-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M01408-H",
+        "moment_about_clip_root_Nmm": [
+          1.6843923343999318e-14,
+          1.0186579928365826,
+          0.0
+        ],
+        "plate_combined": 0.1490976240603114,
+        "plate_original": 0.14902214923469387,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968283
+        ],
+        "weld_combined": 0.6655385136439819,
+        "weld_original": 0.6652613091216959
+      },
+      {
+        "added_plate_ratio": 7.547482561754716e-05,
+        "added_weld_ratio": 0.000277204522285966,
+        "assembly_kg": 0.48329693485915176,
+        "detail": "wall-guide:cfs:stud-S2-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M01570-H",
+        "moment_about_clip_root_Nmm": [
+          1.0186579928365482,
+          -1.6843923343999305e-14,
+          0.0
+        ],
+        "plate_combined": 0.1490976240603114,
+        "plate_original": 0.14902214923469387,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968279
+        ],
+        "weld_combined": 0.6655385136439819,
+        "weld_original": 0.6652613091216959
+      },
+      {
+        "added_plate_ratio": 5.570014831354448e-05,
+        "added_weld_ratio": 0.00010709272033183742,
+        "assembly_kg": 0.13518579437402314,
+        "detail": "wall-guide:cfs:stud-S3-CLR80X50X10X1.6:F",
+        "example_joint": "WG-M01889-F",
+        "moment_about_clip_root_Nmm": [
+          -0.0,
+          -0.7523421777158502,
+          -0.0
+        ],
+        "plate_combined": 0.1248184297401503,
+        "plate_original": 0.12476272959183675,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -1.3261726428091671
+        ],
+        "weld_combined": 0.9180459927536103,
+        "weld_original": 0.9179389000332785
+      },
+      {
+        "added_plate_ratio": 7.547482561754761e-05,
+        "added_weld_ratio": 0.0002772045222859675,
+        "assembly_kg": 0.48329693485915215,
+        "detail": "wall-guide:cfs:stud-S3-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M01889-H",
+        "moment_about_clip_root_Nmm": [
+          -8.421961671999659e-14,
+          -1.0186579928365826,
+          -0.0
+        ],
+        "plate_combined": 0.1490976240603114,
+        "plate_original": 0.14902214923469387,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968283
+        ],
+        "weld_combined": 0.6655385136439819,
+        "weld_original": 0.6652613091216959
+      },
+      {
+        "added_plate_ratio": 7.547482561754761e-05,
+        "added_weld_ratio": 0.0002772045222859675,
+        "assembly_kg": 0.48329693485915215,
+        "detail": "wall-guide:cfs:stud-S3-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M01904-H",
+        "moment_about_clip_root_Nmm": [
+          -1.0186579928365826,
+          8.421961671999659e-14,
+          0.0
+        ],
+        "plate_combined": 0.1490976240603114,
+        "plate_original": 0.14902214923469387,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968283
+        ],
+        "weld_combined": 0.6655385136439819,
+        "weld_original": 0.6652613091216959
+      },
+      {
+        "added_plate_ratio": 5.5700148313544536e-05,
+        "added_weld_ratio": 0.00010709272033183731,
+        "assembly_kg": 0.13518579437402278,
+        "detail": "wall-guide:cfs:stud-S3-CLR80X50X10X1.6:F",
+        "example_joint": "WG-M01923-F",
+        "moment_about_clip_root_Nmm": [
+          -0.0,
+          0.7523421777158577,
+          0.0
+        ],
+        "plate_combined": 0.1248184297401503,
+        "plate_original": 0.12476272959183675,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -1.3261726428091636
+        ],
+        "weld_combined": 0.9180459927536103,
+        "weld_original": 0.9179389000332785
+      },
+      {
+        "added_plate_ratio": 7.54748256175471e-05,
+        "added_weld_ratio": 0.00027720452228596575,
+        "assembly_kg": 0.4832969348591513,
+        "detail": "wall-guide:cfs:stud-S3-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M01923-H",
+        "moment_about_clip_root_Nmm": [
+          1.684392334399929e-14,
+          1.0186579928365471,
+          0.0
+        ],
+        "plate_combined": 0.1490976240603114,
+        "plate_original": 0.14902214923469387,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968275
+        ],
+        "weld_combined": 0.6655385136439819,
+        "weld_original": 0.6652613091216959
+      },
+      {
+        "added_plate_ratio": 7.547482561754706e-05,
+        "added_weld_ratio": 0.00027720452228596564,
+        "assembly_kg": 0.48329693485915104,
+        "detail": "wall-guide:cfs:stud-S3-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M02085-H",
+        "moment_about_clip_root_Nmm": [
+          1.0186579928365467,
+          -1.684392334399928e-14,
+          0.0
+        ],
+        "plate_combined": 0.1490976240603114,
+        "plate_original": 0.14902214923469387,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968272
+        ],
+        "weld_combined": 0.6655385136439819,
+        "weld_original": 0.6652613091216959
+      },
+      {
+        "added_plate_ratio": 5.5700148313544536e-05,
+        "added_weld_ratio": 0.00010709272033183731,
+        "assembly_kg": 0.13518579437402278,
+        "detail": "wall-guide:cfs:stud-S4-CLR80X50X10X1.6:F",
+        "example_joint": "WG-M02404-F",
+        "moment_about_clip_root_Nmm": [
+          -0.0,
+          -0.7523421777158577,
+          -0.0
+        ],
+        "plate_combined": 0.13061447565851764,
+        "plate_original": 0.1305587755102041,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -1.3261726428091636
+        ],
+        "weld_combined": 0.9606902666666156,
+        "weld_original": 0.9605831739462838
+      },
+      {
+        "added_plate_ratio": 7.547482561754761e-05,
+        "added_weld_ratio": 0.0002772045222859675,
+        "assembly_kg": 0.48329693485915215,
+        "detail": "wall-guide:cfs:stud-S4-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M02404-H",
+        "moment_about_clip_root_Nmm": [
+          -8.421961671999659e-14,
+          -1.0186579928365826,
+          -0.0
+        ],
+        "plate_combined": 0.1560206789072502,
+        "plate_original": 0.15594520408163265,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968283
+        ],
+        "weld_combined": 0.6964442585567223,
+        "weld_original": 0.6961670540344364
+      },
+      {
+        "added_plate_ratio": 7.547482561754761e-05,
+        "added_weld_ratio": 0.0002772045222859675,
+        "assembly_kg": 0.48329693485915215,
+        "detail": "wall-guide:cfs:stud-S4-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M02419-H",
+        "moment_about_clip_root_Nmm": [
+          -1.0186579928365826,
+          8.421961671999659e-14,
+          0.0
+        ],
+        "plate_combined": 0.1560206789072502,
+        "plate_original": 0.15594520408163265,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968283
+        ],
+        "weld_combined": 0.6964442585567223,
+        "weld_original": 0.6961670540344364
+      },
+      {
+        "added_plate_ratio": 5.57001483135442e-05,
+        "added_weld_ratio": 0.00010709272033183706,
+        "assembly_kg": 0.1351857943740224,
+        "detail": "wall-guide:cfs:stud-S4-CLR80X50X10X1.6:F",
+        "example_joint": "WG-M02438-F",
+        "moment_about_clip_root_Nmm": [
+          -4.711511688559113e-15,
+          0.7523421777158461,
+          0.0
+        ],
+        "plate_combined": 0.13061447565851764,
+        "plate_original": 0.1305587755102041,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -1.3261726428091598
+        ],
+        "weld_combined": 0.9606902666666156,
+        "weld_original": 0.9605831739462838
+      },
+      {
+        "added_plate_ratio": 7.54748256175471e-05,
+        "added_weld_ratio": 0.00027720452228596575,
+        "assembly_kg": 0.4832969348591513,
+        "detail": "wall-guide:cfs:stud-S4-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M02438-H",
+        "moment_about_clip_root_Nmm": [
+          1.684392334399929e-14,
+          1.0186579928365471,
+          0.0
+        ],
+        "plate_combined": 0.1560206789072502,
+        "plate_original": 0.15594520408163265,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968275
+        ],
+        "weld_combined": 0.6964442585567223,
+        "weld_original": 0.6961670540344364
+      },
+      {
+        "added_plate_ratio": 7.547482561754706e-05,
+        "added_weld_ratio": 0.00027720452228596564,
+        "assembly_kg": 0.48329693485915104,
+        "detail": "wall-guide:cfs:stud-S4-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M02600-H",
+        "moment_about_clip_root_Nmm": [
+          1.0186579928365467,
+          -1.684392334399928e-14,
+          0.0
+        ],
+        "plate_combined": 0.1560206789072502,
+        "plate_original": 0.15594520408163265,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968272
+        ],
+        "weld_combined": 0.6964442585567223,
+        "weld_original": 0.6961670540344364
+      },
+      {
+        "added_plate_ratio": 4.1893619010404065e-05,
+        "added_weld_ratio": 0.00014823699230139998,
+        "assembly_kg": 0.25093693485915197,
+        "detail": "wall-guide:cfs:stud-S5-CLR80X50X10X1.6:F",
+        "example_joint": "WG-M02919-F",
+        "moment_about_clip_root_Nmm": [
+          -8.745684464515623e-15,
+          -1.018657992836506,
+          -0.0
+        ],
+        "plate_combined": 0.06896938086390837,
+        "plate_original": 0.06892748724489797,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -2.461691330968281
+        ],
+        "weld_combined": 0.3094268270239734,
+        "weld_original": 0.309278590031672
+      },
+      {
+        "added_plate_ratio": 7.547482561754761e-05,
+        "added_weld_ratio": 0.0002772045222859675,
+        "assembly_kg": 0.48329693485915215,
+        "detail": "wall-guide:cfs:stud-S5-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M02919-H",
+        "moment_about_clip_root_Nmm": [
+          -8.421961671999659e-14,
+          -1.0186579928365826,
+          -0.0
+        ],
+        "plate_combined": 0.1647355832439849,
+        "plate_original": 0.16466010841836737,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968283
+        ],
+        "weld_combined": 0.7353491374468781,
+        "weld_original": 0.7350719329245922
+      },
+      {
+        "added_plate_ratio": 7.547482561754761e-05,
+        "added_weld_ratio": 0.0002772045222859675,
+        "assembly_kg": 0.48329693485915215,
+        "detail": "wall-guide:cfs:stud-S5-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M02934-H",
+        "moment_about_clip_root_Nmm": [
+          -1.0186579928365826,
+          8.421961671999659e-14,
+          0.0
+        ],
+        "plate_combined": 0.1647355832439849,
+        "plate_original": 0.16466010841836737,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968283
+        ],
+        "weld_combined": 0.7353491374468781,
+        "weld_original": 0.7350719329245922
+      },
+      {
+        "added_plate_ratio": 4.189361901040393e-05,
+        "added_weld_ratio": 0.00014823699230139952,
+        "assembly_kg": 0.2509369348591512,
+        "detail": "wall-guide:cfs:stud-S5-CLR80X50X10X1.6:F",
+        "example_joint": "WG-M02953-F",
+        "moment_about_clip_root_Nmm": [
+          8.745684464515596e-15,
+          1.018657992836503,
+          0.0
+        ],
+        "plate_combined": 0.06896938086390837,
+        "plate_original": 0.06892748724489797,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -2.4616913309682733
+        ],
+        "weld_combined": 0.3094268270239734,
+        "weld_original": 0.309278590031672
+      },
+      {
+        "added_plate_ratio": 7.54748256175471e-05,
+        "added_weld_ratio": 0.00027720452228596575,
+        "assembly_kg": 0.4832969348591513,
+        "detail": "wall-guide:cfs:stud-S5-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M02953-H",
+        "moment_about_clip_root_Nmm": [
+          1.684392334399929e-14,
+          1.0186579928365471,
+          0.0
+        ],
+        "plate_combined": 0.1647355832439849,
+        "plate_original": 0.16466010841836737,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968275
+        ],
+        "weld_combined": 0.7353491374468781,
+        "weld_original": 0.7350719329245922
+      },
+      {
+        "added_plate_ratio": 7.547482561754706e-05,
+        "added_weld_ratio": 0.00027720452228596564,
+        "assembly_kg": 0.48329693485915104,
+        "detail": "wall-guide:cfs:stud-S5-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M03115-H",
+        "moment_about_clip_root_Nmm": [
+          1.0186579928365467,
+          -1.684392334399928e-14,
+          0.0
+        ],
+        "plate_combined": 0.1647355832439849,
+        "plate_original": 0.16466010841836737,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968272
+        ],
+        "weld_combined": 0.7353491374468781,
+        "weld_original": 0.7350719329245922
+      },
+      {
+        "added_plate_ratio": 4.1893619010404065e-05,
+        "added_weld_ratio": 0.00014823699230139998,
+        "assembly_kg": 0.25093693485915197,
+        "detail": "wall-guide:cfs:stud-S6-CLR80X50X10X1.6:F",
+        "example_joint": "WG-M03227-F",
+        "moment_about_clip_root_Nmm": [
+          -8.745684464515623e-15,
+          -1.018657992836506,
+          -0.0
+        ],
+        "plate_combined": 0.07054908749656143,
+        "plate_original": 0.07050719387755103,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -2.461691330968281
+        ],
+        "weld_combined": 0.31651499256633153,
+        "weld_original": 0.31636675557403016
+      },
+      {
+        "added_plate_ratio": 7.547482561754768e-05,
+        "added_weld_ratio": 0.000277204522285968,
+        "assembly_kg": 0.4832969348591544,
+        "detail": "wall-guide:cfs:stud-S6-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M03227-H",
+        "moment_about_clip_root_Nmm": [
+          5.053177003199819e-14,
+          -1.0186579928365536,
+          0.0
+        ],
+        "plate_combined": 0.16850932686643388,
+        "plate_original": 0.16843385204081635,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968305
+        ],
+        "weld_combined": 0.7521957983993129,
+        "weld_original": 0.751918593877027
+      },
+      {
+        "added_plate_ratio": 7.547482561754768e-05,
+        "added_weld_ratio": 0.000277204522285968,
+        "assembly_kg": 0.4832969348591544,
+        "detail": "wall-guide:cfs:stud-S6-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M03242-H",
+        "moment_about_clip_root_Nmm": [
+          -1.0186579928365536,
+          -5.053177003199819e-14,
+          -0.0
+        ],
+        "plate_combined": 0.16850932686643388,
+        "plate_original": 0.16843385204081635,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968305
+        ],
+        "weld_combined": 0.7521957983993129,
+        "weld_original": 0.751918593877027
+      },
+      {
+        "added_plate_ratio": 4.189361901040393e-05,
+        "added_weld_ratio": 0.00014823699230139952,
+        "assembly_kg": 0.2509369348591512,
+        "detail": "wall-guide:cfs:stud-S6-CLR80X50X10X1.6:F",
+        "example_joint": "WG-M03261-F",
+        "moment_about_clip_root_Nmm": [
+          8.745684464515596e-15,
+          1.018657992836503,
+          0.0
+        ],
+        "plate_combined": 0.07054908749656143,
+        "plate_original": 0.07050719387755103,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -2.4616913309682733
+        ],
+        "weld_combined": 0.31651499256633153,
+        "weld_original": 0.31636675557403016
+      },
+      {
+        "added_plate_ratio": 7.547482561754745e-05,
+        "added_weld_ratio": 0.00027720452228596705,
+        "assembly_kg": 0.4832969348591536,
+        "detail": "wall-guide:cfs:stud-S6-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M03261-H",
+        "moment_about_clip_root_Nmm": [
+          1.6843923343999368e-14,
+          1.018657992836552,
+          0.0
+        ],
+        "plate_combined": 0.16850932686643388,
+        "plate_original": 0.16843385204081635,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968297
+        ],
+        "weld_combined": 0.7521957983993129,
+        "weld_original": 0.751918593877027
+      },
+      {
+        "added_plate_ratio": 7.54748256175476e-05,
+        "added_weld_ratio": 0.0002772045222859672,
+        "assembly_kg": 0.4832969348591533,
+        "detail": "wall-guide:cfs:stud-S6-CLR80X50X10X1.6:H",
+        "example_joint": "WG-M03423-H",
+        "moment_about_clip_root_Nmm": [
+          1.018657992836585,
+          -1.684392334399936e-14,
+          0.0
+        ],
+        "plate_combined": 0.16850932686643388,
+        "plate_original": 0.16843385204081635,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -4.741142930968294
+        ],
+        "weld_combined": 0.7521957983993129,
+        "weld_original": 0.751918593877027
+      }
+    ]
+  },
+  "drift_ratio_limits": {
+    "original": 0.000103,
+    "project_limit": 0.004,
+    "supplemental": 0.000103
+  },
+  "frozen_schedule_changes": {
+    "cfs_members": [],
+    "primary_members": []
+  },
+  "gross_added_kN": 6.814885546210757,
+  "issued_handoff_sha256": "41ed1eed60d9b065a382eda8a8e54dd5204434b9173bec0ae427adb75ee7f2f7",
+  "issued_native_package_sha256": "a754b25b10c0555960ba8cd37a72cd10fc85b1f0840097d1281babbbe2681674",
+  "local_external_action": "Verify the actual receiving flange or web, restraint, bearing, installed pin hardware and site weld procedure. The largest added weight at one clip is 4.741 N and the largest incremental moment at its root is 1.0 N·mm.",
+  "local_span_receivers_outside_perimeter_load": [],
+  "native_evidence_sha256": "8e612ed3f10daf2412ff315ab99a65ef17d547b52f60ac43853ca3974c9fa952",
+  "original_base_shear": {
+    "X_kN": 467.343,
+    "Y_kN": 467.343
+  },
+  "original_governing": {
+    "cfs_connections": {
+      "check": "cleat fillet welds (IS 800 11.6.3.1)",
+      "combination": "DL+IL",
+      "id": "purlin-cleat-CLR250X50X25X4",
+      "ratio": 0.23308722527472533
+    },
+    "cfs_members": {
+      "check": "IS 801:1975 working stress (is801_members)",
+      "combination": null,
+      "id": "stud-S1-CLR80X50X10X1.6",
+      "ratio": 0.9182443926831325
+    },
+    "primary_connections": {
+      "check": "column base (base-e1): shear_key",
+      "combination": null,
+      "id": "conn-lateral_col-WPB400X400X239.62",
+      "ratio": 0.9288325544453152
+    },
+    "primary_members": {
+      "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+      "combination": "1.2DL+1.2LL-1.2EQ_X[eb]",
+      "id": "brace-WPB250X250X117.58",
+      "ratio": 0.5816876763768261
+    }
+  },
+  "original_native_status": "complete",
+  "original_seismic_weight_kN": 12462.473,
+  "passed_native_and_frozen_section_gates": true,
+  "seismic_increment_kN": 30.683999999999287,
+  "steel_mass_kg": {
+    "endcut_kg": 971.4326661879425,
+    "gross_kg": 694.6876193894757,
+    "net_kg": -280.14947841380865,
+    "web_bore_kg": 3.404431615341881
+  },
+  "supplemental_base_shear": {
+    "X_kN": 468.493,
+    "Y_kN": 468.493
+  },
+  "supplemental_gate_reasons": [],
+  "supplemental_governing": {
+    "cfs_connections": {
+      "check": "cleat fillet welds (IS 800 11.6.3.1)",
+      "combination": "DL+IL",
+      "id": "purlin-cleat-CLR250X50X25X4",
+      "ratio": 0.23308722527472533
+    },
+    "cfs_members": {
+      "check": "IS 801:1975 working stress (is801_members)",
+      "combination": null,
+      "id": "stud-S1-CLR80X50X10X1.6",
+      "ratio": 0.9182443926831325
+    },
+    "primary_connections": {
+      "check": "column base (base-e1): shear_key",
+      "combination": null,
+      "id": "conn-lateral_col-WPB400X400X239.62",
+      "ratio": 0.9288325544453152
+    },
+    "primary_members": {
+      "check": "IS 800 Table 3 slenderness KL/r (combination 1.5DL+1.5LL-N_X) -- governing",
+      "combination": "1.2DL+1.2LL-1.2EQ_X[eb]",
+      "id": "brace-WPB250X250X117.58",
+      "ratio": 0.5816876763768261
+    }
+  },
+  "supplemental_input_sha256": "02ff55fad83026f3d6890978e82aa08caa9b11061f013e052d297ea40efd67e0",
+  "supplemental_native_package_sha256": "29978896ec8cb64fc309a590c7b585c2b6aefc460a0ac419efb5155730e7d3ee",
+  "supplemental_native_status": "complete",
+  "supplemental_seismic_weight_kN": 12493.157,
+  "weight_by_level": [
+    {
+      "actual_gross_kN": 1.1118776844529037,
+      "baseline_kN": 2307.446,
+      "covered": true,
+      "increment_kN": 5.800000000000182,
+      "level": 1,
+      "supplemental_kN": 2313.246
+    },
+    {
+      "actual_gross_kN": 1.1118776844529037,
+      "baseline_kN": 2285.44,
+      "covered": true,
+      "increment_kN": 5.375,
+      "level": 2,
+      "supplemental_kN": 2290.815
+    },
+    {
+      "actual_gross_kN": 1.1118776844529017,
+      "baseline_kN": 2285.44,
+      "covered": true,
+      "increment_kN": 5.375,
+      "level": 3,
+      "supplemental_kN": 2290.815
+    },
+    {
+      "actual_gross_kN": 1.2844765250530874,
+      "baseline_kN": 2285.44,
+      "covered": true,
+      "increment_kN": 5.5470000000000255,
+      "level": 4,
+      "supplemental_kN": 2290.987
+    },
+    {
+      "actual_gross_kN": 1.2844765250530874,
+      "baseline_kN": 2285.44,
+      "covered": true,
+      "increment_kN": 5.5470000000000255,
+      "level": 5,
+      "supplemental_kN": 2290.987
+    },
+    {
+      "actual_gross_kN": 0.9102994427459138,
+      "baseline_kN": 1013.266,
+      "covered": true,
+      "increment_kN": 3.0410000000000537,
+      "level": 6,
+      "supplemental_kN": 1016.307
+    }
+  ],
+  "whole_building_weight_covers_hardware": true
+}

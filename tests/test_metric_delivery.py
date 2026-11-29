@@ -22,6 +22,26 @@ def fixture():
     return load(FIXTURE)[0]
 
 
+def test_locked_rebuild_hashes_the_actual_model(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1]/"tools"))
+    from validate_examples import pipeline_fingerprint
+    from verify_release import verify_rebuild
+
+    fingerprint = pipeline_fingerprint()
+    expected = hashlib.sha256(b"issued model").hexdigest()
+    (tmp_path/"acceptance.json").write_text(json.dumps({
+        "pipeline_sha256":fingerprint, "cases":[{"id":"test", "sha256":{"model.ifc":expected}}]
+    }))
+    (tmp_path/"certificate.json").write_text(json.dumps({"sha256":{"model.ifc":expected}}))
+    manifest = tmp_path/"validation.json"
+    manifest.write_text(json.dumps({
+        "pipeline_sha256":fingerprint, "expected_cases":1, "cases":[{"id":"test", "delivery":"."}]
+    }))
+    (tmp_path/"model.ifc").write_bytes(b"changed model with an otherwise unchanged certificate")
+    with pytest.raises(ValueError, match="rebuilt IFC bytes differ"):
+        verify_rebuild(tmp_path, manifest, require_ifc_bytes=True)
+
+
 def test_complete_penetration_groove_on_paper_and_in_step(tmp_path):
     import pymupdf
     from shapely.geometry import Polygon

@@ -1,0 +1,75 @@
+{
+  "girt_ends": 152,
+  "fitted": 127,
+  "holds": {
+    "another member, hardware or envelope at the cleat": 25
+  },
+  "held_occurrences": {
+    "another member, hardware or envelope at the cleat": [
+      "M00413:start",
+      "M00414:start",
+      "M00447:end",
+      "M00448:end",
+      "M00549:start",
+      "M00550:start",
+      "M00582:end",
+      "M00583:end",
+      "M00743:end",
+      "M00746:end",
+      "M00747:end",
+      "M00748:end",
+      "M00749:end",
+      "M00766:start",
+      "M00767:start",
+      "M00800:end",
+      "M00801:end",
+      "M00848:end",
+      "M00849:end",
+      "M00850:end",
+      "M00851:end",
+      "M00868:start",
+      "M00869:start",
+      "M00901:end",
+      "M00902:end"
+    ]
+  },
+  "types": {
+    "girt-clip:cfs:girt-CLR250X50X20X3.15:u1": {
+      "x1": -40.0,
+      "x2": -32.0,
+      "y1": 8.0,
+      "y2": 121.00000000000001,
+      "web_u": [
+        -25.0,
+        -21.85
+      ],
+      "v": 64.5,
+      "d": 12.0,
+      "hole": 13.5,
+      "stations": [
+        30.0,
+        72.0
+      ],
+      "height": 96.0,
+      "travel": 0.0,
+      "t": 8.0,
+      "dcs": {
+        "native_track_web_crippling": 0.2591057666815659,
+        "stud_sheet_fastener": 0.4310657116993012,
+        "stud_net_web_shear": 0.09923591277535643,
+        "plate_flexure": 0.1550168345211058,
+        "plate_bearing": 0.26952750000000003,
+        "plate_net_shear": 0.11260349524511049,
+        "pin_bending": 0.749201627217813,
+        "root_weld_group": 0.3104542173534197,
+        "biaxial_plate_flexure": 0.22873756836513234,
+        "biaxial_root_weld": 0.3482795890210664,
+        "packing_bearing": 0.00017831996387996526
+      },
+      "service_shear_N": 7840.8,
+      "service_axial_N": 0,
+      "fy_MPa": 250.0,
+      "own_weight_support_N": 263.98710000000005
+    }
+  }
+}

@@ -104,11 +104,12 @@
   "assumptions": [
     "2 m double-loaded corridor flanked by 5 m spans. Protected external fasteners. Soil assumed soft pending site report.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
-    "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs."
+    "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs.",
+    "Fitted nonbearing studs use drilled web clips. Feet bear on horizontal flanges and heads slide vertically at the scheduled pins. Full-height native stud demand and analytical grid are retained. Other ends await project details."
   ],
   "combined_load_sets": 26,
   "cfs_check_groups": [
@@ -1438,6 +1439,7 @@
         "demand_evaluated": true
       }
     ],
+    "diaphragm_classification": {},
     "collector_envelopes": {
       "applied_to_member_checks": true,
       "force_basis": "Largest absolute axial force per collector line and direction for unit wind or earthquake. Chords are enveloped per level and direction. Positive is compression. Native IS 800 beam checks combine axial force with flexure.",
@@ -2406,8 +2408,7 @@
           "native_element": 322
         }
       ]
-    },
-    "diaphragm_classification": {}
+    }
   },
   "physical_layout": {
     "roles": {
@@ -2424,15 +2425,17 @@
       "Roof": 12
     },
     "part_counts": {
-      "plate": 1836,
-      "bolt": 13304,
-      "weld": 352
+      "plate": 2900,
+      "bolt": 15432,
+      "weld": 4608
     },
     "joint_types": {
       "Column base": 20,
       "Beam shear connection": 310,
       "Brace end": 240,
-      "Purlin cleat": 88
+      "Purlin cleat": 88,
+      "Stud slip head clip": 680,
+      "Stud bearing foot clip": 384
     },
     "panel_openings": 0,
     "member_workpoint_top_mm": 15345.0,
@@ -2868,9 +2871,9 @@
   ],
   "physical_member_count": 2061,
   "physical_panel_count": 130,
-  "connection_occurrences": 658,
+  "connection_occurrences": 1722,
   "profile_count": 6,
-  "handoff_sha256": "b4cb606ba80e4d0828861cec67e36ce3b8cecb9b79297f287f57fad39c417e8e",
+  "handoff_sha256": "f81567bc1e77aec8693c61f35c9cd9c9fb3209694747bc7a68844321b97a6b2c",
   "native_files": {
     "design/calc_package_cfs.json": "26f5733b3e6a96d6944bafae8f8846e7048cba09745127be49a7a68fced62097",
     "cfg_snapshot.json": "2bd023344e7129bf66964f791b2d4ceb757c08aa17e0b4d71a7928f8a96bd55d",
@@ -2917,6 +2920,7 @@
     "VB_x_kN": 133.64024707866793,
     "VB_y_kN": 327.1881935072299
   },
+  "native_warnings": [],
   "installed_bearings": {
     "Floor / WPB400X300X155.26 / CLR200X50X20X3.15": {
       "samples": 1464,
@@ -2929,5 +2933,21 @@
       "max_panel_underside_offset_mm": 470.0
     }
   },
-  "native_warnings": []
+  "wall_guides": {
+    "stud_ends": 1820,
+    "fitted": 1064,
+    "ends": {
+      "head": 680,
+      "foot": 384
+    },
+    "holds": {
+      "full single receiving flange unavailable": 308,
+      "another member, part or panel in clip envelope": 448
+    }
+  },
+  "girt_clips": {
+    "girt_ends": 0,
+    "fitted": 0,
+    "holds": {}
+  }
 }

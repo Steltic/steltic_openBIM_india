@@ -1,0 +1,205 @@
+{
+  "additional_span_checks": {
+    "maximum_ratio": null,
+    "passed": true,
+    "receivers": 0,
+    "source_sha256": "55bdba6ad820bbbab663796163b23229bdbe6579551f30a67298fce7cff6c067"
+  },
+  "applied_load_file_sha256": "70c95aeecb46e61fab2518edf636b4d65b6b6a9b9f8b01c48b213adaee604874",
+  "assigned_native_nodal_kN": 2.4845586380077447,
+  "case": "IN_CFS_Ex2",
+  "cladding_input_increment_kNm2": 0.0,
+  "clip_root_gravity": {
+    "max_force_N": 6.819701264283536,
+    "max_ratio": 0.7765782742301303,
+    "max_root_moment_Nmm": 272.71184546805097,
+    "passed": true,
+    "types": [
+      {
+        "added_plate_ratio": 0.000980366501921638,
+        "added_weld_ratio": 0.0012619473862758761,
+        "assembly_kg": 0.6951785182755897,
+        "detail": "girt-clip:cfs:girt-CLR120X60X20X3.15:u1",
+        "example_joint": "GC-M01609-1",
+        "moment_about_clip_root_Nmm": [
+          9.691378386781275e-14,
+          272.7118454680502,
+          0.0
+        ],
+        "plate_combined": 0.1677680679179373,
+        "plate_original": 0.16678770141601568,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -6.819701264283536
+        ],
+        "weld_combined": 0.6413992615094795,
+        "weld_original": 0.6401373141232036
+      },
+      {
+        "added_plate_ratio": 0.0009803665019216404,
+        "added_weld_ratio": 0.0012619473862758791,
+        "assembly_kg": 0.6951785182755897,
+        "detail": "girt-clip:cfs:girt-CLR120X60X20X3.15:u1",
+        "example_joint": "GC-M01609-2",
+        "moment_about_clip_root_Nmm": [
+          -9.691378386781275e-14,
+          -272.71184546805097,
+          -0.0
+        ],
+        "plate_combined": 0.16776806791793733,
+        "plate_original": 0.16678770141601568,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -6.819701264283536
+        ],
+        "weld_combined": 0.6413992615094795,
+        "weld_original": 0.6401373141232036
+      },
+      {
+        "added_plate_ratio": 0.0009807563058521333,
+        "added_weld_ratio": 0.001299158920681103,
+        "assembly_kg": 0.637810718275591,
+        "detail": "girt-clip:cfs:girt-CLR120X60X20X3.15:u-1",
+        "example_joint": "GC-M01615-1",
+        "moment_about_clip_root_Nmm": [
+          2.222905644900503e-14,
+          250.07119245105082,
+          0.0
+        ],
+        "plate_combined": 0.19780627787900557,
+        "plate_original": 0.19682552157315344,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -6.256923146283548
+        ],
+        "weld_combined": 0.7765782742301303,
+        "weld_original": 0.7752791153094492
+      },
+      {
+        "added_plate_ratio": 0.0009807563058521372,
+        "added_weld_ratio": 0.0012991589206811079,
+        "assembly_kg": 0.637810718275591,
+        "detail": "girt-clip:cfs:girt-CLR120X60X20X3.15:u-1",
+        "example_joint": "GC-M01615-2",
+        "moment_about_clip_root_Nmm": [
+          2.222905644900503e-14,
+          -250.07119245105193,
+          0.0
+        ],
+        "plate_combined": 0.1978062778790056,
+        "plate_original": 0.19682552157315344,
+        "resultant_N": [
+          0.0,
+          0.0,
+          -6.256923146283548
+        ],
+        "weld_combined": 0.7765782742301303,
+        "weld_original": 0.7752791153094492
+      }
+    ]
+  },
+  "drift_ratio_limits": {
+    "original": 0.000665,
+    "project_limit": 0.004,
+    "supplemental": 0.000665
+  },
+  "frozen_schedule_changes": {
+    "cfs_members": [],
+    "primary_members": []
+  },
+  "gross_added_kN": 2.4845586380077456,
+  "issued_handoff_sha256": "ad19a05ce6d8af1eb3e4574c2ca0e4d18ea4e57e9cca32f92a28871d2fd1c873",
+  "issued_native_package_sha256": "785cbdd7ab17e1090f2e5c22f736169cbb6684fa63dca01d9bed3bf4f0783b4b",
+  "local_external_action": "Verify the actual receiving flange or web, restraint, bearing, installed pin hardware and site weld procedure. The largest added weight at one clip is 6.820 N and the largest incremental moment at its root is 272.7 N·mm.",
+  "local_span_receivers_outside_perimeter_load": [],
+  "native_evidence_sha256": "a1a8b3817a24dce565f05860c88fb4a7eef53c1afaf085494cc688786fc3fa38",
+  "original_base_shear": {
+    "X_kN": 866.765,
+    "Y_kN": 866.765
+  },
+  "original_governing": {
+    "cfs_connections": {
+      "check": "cleat fillet welds (IS 800 11.6.3.1)",
+      "combination": "DL+SL",
+      "id": "purlin-cleat-2xCLR200X50X20X3.15",
+      "ratio": 0.5690825155632979
+    },
+    "cfs_members": {
+      "check": "IS 801:1975 working stress (is801_members)",
+      "combination": null,
+      "id": "purlin-2xCLR200X50X20X3.15",
+      "ratio": 0.9923490153512916
+    },
+    "primary_connections": {
+      "check": "column base (base-e1): shear_key",
+      "combination": null,
+      "id": "conn-lateral_col-WPB800X300X317.36",
+      "ratio": 0.9437044647394769
+    },
+    "primary_members": {
+      "check": "IS 800 9.3 interaction / member resistance (governing combination 1.5DL+1.5LL+1.5SL)",
+      "combination": "1.5DL+1.5LL+1.5SL",
+      "id": "lateral_col-WPB800X300X317.36",
+      "ratio": 0.8681562761344406
+    }
+  },
+  "original_native_status": "complete",
+  "original_seismic_weight_kN": 6420.482,
+  "passed_native_and_frozen_section_gates": true,
+  "seismic_increment_kN": 2.4849999999996726,
+  "steel_mass_kg": {
+    "endcut_kg": 25.311646441057746,
+    "gross_kg": 253.26795494472432,
+    "net_kg": 226.00431051925196,
+    "web_bore_kg": 1.9519979844146076
+  },
+  "supplemental_base_shear": {
+    "X_kN": 867.101,
+    "Y_kN": 867.101
+  },
+  "supplemental_gate_reasons": [],
+  "supplemental_governing": {
+    "cfs_connections": {
+      "check": "cleat fillet welds (IS 800 11.6.3.1)",
+      "combination": "DL+SL",
+      "id": "purlin-cleat-2xCLR200X50X20X3.15",
+      "ratio": 0.5690825155632979
+    },
+    "cfs_members": {
+      "check": "IS 801:1975 working stress (is801_members)",
+      "combination": null,
+      "id": "purlin-2xCLR200X50X20X3.15",
+      "ratio": 0.9923490153512916
+    },
+    "primary_connections": {
+      "check": "column base (base-e1): shear_key",
+      "combination": null,
+      "id": "conn-lateral_col-WPB800X300X317.36",
+      "ratio": 0.9437044647394769
+    },
+    "primary_members": {
+      "check": "IS 800 9.3 interaction / member resistance (governing combination 1.5DL+1.5LL+1.5SL)",
+      "combination": "1.5DL+1.5LL+1.5SL",
+      "id": "lateral_col-WPB800X300X317.36",
+      "ratio": 0.8681667536456035
+    }
+  },
+  "supplemental_input_sha256": "5ace56b9007b5ae0e907c2e20db43331ea01b0d80567f5be5c785f577e9829f2",
+  "supplemental_native_package_sha256": "c55d11d8f3821f2ca4c193af091f53d31505ec8c63d5659c4502530aa54e7cb7",
+  "supplemental_native_status": "complete",
+  "supplemental_seismic_weight_kN": 6422.967,
+  "weight_by_level": [
+    {
+      "actual_gross_kN": 2.484558638007745,
+      "baseline_kN": 6420.482,
+      "covered": true,
+      "increment_kN": 2.4849999999996726,
+      "level": 1,
+      "supplemental_kN": 6422.967
+    }
+  ],
+  "whole_building_weight_covers_hardware": true
+}

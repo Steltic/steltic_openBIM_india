@@ -1495,7 +1495,1423 @@
       }
     }
   ],
-  "handoff_sha256": "9f407dc813253445f7f30195e2e331c1eea8815ee1c08b628c06af5a504e88f4",
+  "fin_end_details": {
+    "installed": [
+      {
+        "joint": "Office-J25-3",
+        "beam": "Office-E241",
+        "receivers": [
+          "Office-E20"
+        ],
+        "relief": true,
+        "retained_width_mm": 108,
+        "constant_to_mm": 85.0,
+        "transition_mm": 246.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J25-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.8264213,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.17822,
+        "net_section": 0.2279159,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7906588,
+        "cjp_DC": 0.8979473,
+        "cjp_effective_throat_mm": 4.5,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 138.478,
+        "cjp_shear_MPa": 86.5487,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J30-3",
+        "beam": "Office-E241",
+        "receivers": [
+          "Office-E24"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J30-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J30-4",
+        "beam": "Office-E242",
+        "receivers": [
+          "Office-E24"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J30-4-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J35-3",
+        "beam": "Office-E242",
+        "receivers": [
+          "Office-E28"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J35-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J35-4",
+        "beam": "Office-E243",
+        "receivers": [
+          "Office-E28"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J35-4-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J40-3",
+        "beam": "Office-E243",
+        "receivers": [
+          "Office-E32"
+        ],
+        "relief": true,
+        "retained_width_mm": 108,
+        "constant_to_mm": 85.0,
+        "transition_mm": 246.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J40-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.8264213,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.17822,
+        "net_section": 0.2279159,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7906588,
+        "cjp_DC": 0.8979473,
+        "cjp_effective_throat_mm": 4.5,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 138.478,
+        "cjp_shear_MPa": 86.5487,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J45-3",
+        "beam": "Office-E244",
+        "receivers": [
+          "Office-E36"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J45-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J50-3",
+        "beam": "Office-E244",
+        "receivers": [
+          "Office-E40"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J50-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J50-4",
+        "beam": "Office-E245",
+        "receivers": [
+          "Office-E40"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J50-4-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J55-3",
+        "beam": "Office-E245",
+        "receivers": [
+          "Office-E44"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J55-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J55-4",
+        "beam": "Office-E246",
+        "receivers": [
+          "Office-E44"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J55-4-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J60-3",
+        "beam": "Office-E246",
+        "receivers": [
+          "Office-E48"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J60-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J65-3",
+        "beam": "Office-E247",
+        "receivers": [
+          "Office-E52"
+        ],
+        "relief": true,
+        "retained_width_mm": 108,
+        "constant_to_mm": 85.0,
+        "transition_mm": 246.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J65-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.8264213,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.17822,
+        "net_section": 0.2279159,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7906588,
+        "cjp_DC": 0.8979473,
+        "cjp_effective_throat_mm": 4.5,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 138.478,
+        "cjp_shear_MPa": 86.5487,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J70-3",
+        "beam": "Office-E247",
+        "receivers": [
+          "Office-E56"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J70-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J70-4",
+        "beam": "Office-E248",
+        "receivers": [
+          "Office-E56"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J70-4-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J75-3",
+        "beam": "Office-E248",
+        "receivers": [
+          "Office-E60"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J75-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J75-4",
+        "beam": "Office-E249",
+        "receivers": [
+          "Office-E60"
+        ],
+        "relief": true,
+        "retained_width_mm": 112,
+        "constant_to_mm": 95.0,
+        "transition_mm": 234.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J75-4-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.7836812,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.1735957,
+        "net_section": 0.2249709,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7836812,
+        "cjp_DC": 0.8081525,
+        "cjp_effective_throat_mm": 5.0,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 124.6302,
+        "cjp_shear_MPa": 77.8939,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      },
+      {
+        "joint": "Office-J80-3",
+        "beam": "Office-E249",
+        "receivers": [
+          "Office-E64"
+        ],
+        "relief": true,
+        "retained_width_mm": 108,
+        "constant_to_mm": 85.0,
+        "transition_mm": 246.0,
+        "fin_vertical_offset_mm": -85.0,
+        "fin_root_coverage": [
+          {
+            "plate": "Office-J80-3-FIN1",
+            "root_height_mm": 150.0,
+            "supported_mm": 150.0
+          }
+        ],
+        "strength": 0.8264213,
+        "strength_combo": "1.5DL+1.5LL",
+        "deflection": 0.17822,
+        "net_section": 0.2279159,
+        "net_combo": "1.5DL+1.5LL",
+        "combinations": 61,
+        "block_shear": 0.2314489,
+        "block_capacity_kN": 252.412,
+        "compression_flange_table3": 0.7906588,
+        "cjp_DC": 0.8979473,
+        "cjp_effective_throat_mm": 4.5,
+        "cjp_length_mm": 150.0,
+        "cjp_bending_MPa": 138.478,
+        "cjp_shear_MPa": 86.5487,
+        "native_cjp_group_DC": 0.6498712214192602,
+        "max_shear_kN": 58.42
+      }
+    ],
+    "held": [
+      {
+        "joint": "Office-J2-3",
+        "beam": "Office-E97",
+        "receivers": [
+          "Office-E1",
+          "Office-E2"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J2-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J3-3",
+        "beam": "Office-E144",
+        "receivers": [
+          "Office-E2",
+          "Office-E3"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J3-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J4-3",
+        "beam": "Office-E191",
+        "receivers": [
+          "Office-E3",
+          "Office-E4"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J4-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J5-2",
+        "beam": "Office-E238",
+        "receivers": [
+          "Office-E4"
+        ],
+        "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      },
+      {
+        "joint": "Office-J7-2",
+        "beam": "Office-E85",
+        "receivers": [
+          "Office-E5",
+          "Office-E6"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J7-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J8-2",
+        "beam": "Office-E132",
+        "receivers": [
+          "Office-E6",
+          "Office-E7"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J8-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J9-2",
+        "beam": "Office-E179",
+        "receivers": [
+          "Office-E7",
+          "Office-E8"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J9-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J10-1",
+        "beam": "Office-E226",
+        "receivers": [
+          "Office-E8"
+        ],
+        "reason": "Full-span minimum section strength/stability or deflection does not pass",
+        "strength": 1.5923008490838002,
+        "deflection": 0.1782199763417124
+      },
+      {
+        "joint": "Office-J12-2",
+        "beam": "Office-E89",
+        "receivers": [
+          "Office-E9",
+          "Office-E10"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J12-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J13-2",
+        "beam": "Office-E136",
+        "receivers": [
+          "Office-E10",
+          "Office-E11"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J13-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J14-2",
+        "beam": "Office-E183",
+        "receivers": [
+          "Office-E11",
+          "Office-E12"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J14-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J15-1",
+        "beam": "Office-E230",
+        "receivers": [
+          "Office-E12"
+        ],
+        "reason": "Full-span minimum section strength/stability or deflection does not pass",
+        "strength": 1.5923008490838002,
+        "deflection": 0.1782199763417124
+      },
+      {
+        "joint": "Office-J17-3",
+        "beam": "Office-E99",
+        "receivers": [
+          "Office-E13",
+          "Office-E14"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J17-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J18-3",
+        "beam": "Office-E146",
+        "receivers": [
+          "Office-E14",
+          "Office-E15"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J18-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J19-3",
+        "beam": "Office-E193",
+        "receivers": [
+          "Office-E15",
+          "Office-E16"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J19-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J20-2",
+        "beam": "Office-E240",
+        "receivers": [
+          "Office-E16"
+        ],
+        "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      },
+      {
+        "joint": "Office-J22-4",
+        "beam": "Office-E100",
+        "receivers": [
+          "Office-E17",
+          "Office-E18"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J22-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J23-4",
+        "beam": "Office-E147",
+        "receivers": [
+          "Office-E18",
+          "Office-E19"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J23-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J24-4",
+        "beam": "Office-E194",
+        "receivers": [
+          "Office-E19",
+          "Office-E20"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J24-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J28-4",
+        "beam": "Office-E147",
+        "receivers": [
+          "Office-E22",
+          "Office-E23"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J28-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J28-5",
+        "beam": "Office-E148",
+        "receivers": [
+          "Office-E22",
+          "Office-E23"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J28-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J29-4",
+        "beam": "Office-E194",
+        "receivers": [
+          "Office-E23",
+          "Office-E24"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J29-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J29-5",
+        "beam": "Office-E195",
+        "receivers": [
+          "Office-E23",
+          "Office-E24"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J29-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J33-4",
+        "beam": "Office-E148",
+        "receivers": [
+          "Office-E26",
+          "Office-E27"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J33-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J33-5",
+        "beam": "Office-E149",
+        "receivers": [
+          "Office-E26",
+          "Office-E27"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J33-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J34-4",
+        "beam": "Office-E195",
+        "receivers": [
+          "Office-E27",
+          "Office-E28"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J34-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J34-5",
+        "beam": "Office-E196",
+        "receivers": [
+          "Office-E27",
+          "Office-E28"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J34-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J37-4",
+        "beam": "Office-E102",
+        "receivers": [
+          "Office-E29",
+          "Office-E30"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J37-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J38-4",
+        "beam": "Office-E149",
+        "receivers": [
+          "Office-E30",
+          "Office-E31"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J38-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J39-4",
+        "beam": "Office-E196",
+        "receivers": [
+          "Office-E31",
+          "Office-E32"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J39-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J43-4",
+        "beam": "Office-E150",
+        "receivers": [
+          "Office-E34",
+          "Office-E35"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J43-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J44-4",
+        "beam": "Office-E197",
+        "receivers": [
+          "Office-E35",
+          "Office-E36"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J44-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J48-4",
+        "beam": "Office-E150",
+        "receivers": [
+          "Office-E38",
+          "Office-E39"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J48-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J48-5",
+        "beam": "Office-E151",
+        "receivers": [
+          "Office-E38",
+          "Office-E39"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J48-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J49-4",
+        "beam": "Office-E197",
+        "receivers": [
+          "Office-E39",
+          "Office-E40"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J49-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J49-5",
+        "beam": "Office-E198",
+        "receivers": [
+          "Office-E39",
+          "Office-E40"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J49-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J53-4",
+        "beam": "Office-E151",
+        "receivers": [
+          "Office-E42",
+          "Office-E43"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J53-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J53-5",
+        "beam": "Office-E152",
+        "receivers": [
+          "Office-E42",
+          "Office-E43"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J53-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J54-4",
+        "beam": "Office-E198",
+        "receivers": [
+          "Office-E43",
+          "Office-E44"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J54-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J54-5",
+        "beam": "Office-E199",
+        "receivers": [
+          "Office-E43",
+          "Office-E44"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J54-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J58-4",
+        "beam": "Office-E152",
+        "receivers": [
+          "Office-E46",
+          "Office-E47"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J58-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J59-4",
+        "beam": "Office-E199",
+        "receivers": [
+          "Office-E47",
+          "Office-E48"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J59-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J62-4",
+        "beam": "Office-E106",
+        "receivers": [
+          "Office-E49",
+          "Office-E50"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J62-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J63-4",
+        "beam": "Office-E153",
+        "receivers": [
+          "Office-E50",
+          "Office-E51"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J63-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J64-4",
+        "beam": "Office-E200",
+        "receivers": [
+          "Office-E51",
+          "Office-E52"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J64-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J68-4",
+        "beam": "Office-E153",
+        "receivers": [
+          "Office-E54",
+          "Office-E55"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J68-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J68-5",
+        "beam": "Office-E154",
+        "receivers": [
+          "Office-E54",
+          "Office-E55"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J68-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J69-4",
+        "beam": "Office-E200",
+        "receivers": [
+          "Office-E55",
+          "Office-E56"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J69-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J69-5",
+        "beam": "Office-E201",
+        "receivers": [
+          "Office-E55",
+          "Office-E56"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J69-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J73-4",
+        "beam": "Office-E154",
+        "receivers": [
+          "Office-E58",
+          "Office-E59"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J73-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J73-5",
+        "beam": "Office-E155",
+        "receivers": [
+          "Office-E58",
+          "Office-E59"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J73-1",
+        "plate_mm": 40
+      },
+      {
+        "joint": "Office-J74-4",
+        "beam": "Office-E201",
+        "receivers": [
+          "Office-E59",
+          "Office-E60"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J74-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J74-5",
+        "beam": "Office-E202",
+        "receivers": [
+          "Office-E59",
+          "Office-E60"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J74-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J77-4",
+        "beam": "Office-E108",
+        "receivers": [
+          "Office-E61",
+          "Office-E62"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J77-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J78-4",
+        "beam": "Office-E155",
+        "receivers": [
+          "Office-E62",
+          "Office-E63"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J78-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J79-4",
+        "beam": "Office-E202",
+        "receivers": [
+          "Office-E63",
+          "Office-E64"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J79-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J82-3",
+        "beam": "Office-E109",
+        "receivers": [
+          "Office-E65",
+          "Office-E66"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J82-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J83-3",
+        "beam": "Office-E156",
+        "receivers": [
+          "Office-E66",
+          "Office-E67"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J83-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J84-3",
+        "beam": "Office-E203",
+        "receivers": [
+          "Office-E67",
+          "Office-E68"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J84-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J85-2",
+        "beam": "Office-E250",
+        "receivers": [
+          "Office-E68"
+        ],
+        "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      },
+      {
+        "joint": "Office-J87-2",
+        "beam": "Office-E88",
+        "receivers": [
+          "Office-E69",
+          "Office-E70"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J87-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J88-2",
+        "beam": "Office-E135",
+        "receivers": [
+          "Office-E70",
+          "Office-E71"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J88-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J89-2",
+        "beam": "Office-E182",
+        "receivers": [
+          "Office-E71",
+          "Office-E72"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J89-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J90-1",
+        "beam": "Office-E229",
+        "receivers": [
+          "Office-E72"
+        ],
+        "reason": "Full-span minimum section strength/stability or deflection does not pass",
+        "strength": 1.5923008490838002,
+        "deflection": 0.1782199763417124
+      },
+      {
+        "joint": "Office-J92-2",
+        "beam": "Office-E92",
+        "receivers": [
+          "Office-E73",
+          "Office-E74"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J92-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J93-2",
+        "beam": "Office-E139",
+        "receivers": [
+          "Office-E74",
+          "Office-E75"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J93-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J94-2",
+        "beam": "Office-E186",
+        "receivers": [
+          "Office-E75",
+          "Office-E76"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J94-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J95-1",
+        "beam": "Office-E233",
+        "receivers": [
+          "Office-E76"
+        ],
+        "reason": "Full-span minimum section strength/stability or deflection does not pass",
+        "strength": 1.5923008490838002,
+        "deflection": 0.1782199763417124
+      },
+      {
+        "joint": "Office-J97-3",
+        "beam": "Office-E111",
+        "receivers": [
+          "Office-E77",
+          "Office-E78"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J97-1",
+        "plate_mm": 35
+      },
+      {
+        "joint": "Office-J98-3",
+        "beam": "Office-E158",
+        "receivers": [
+          "Office-E78",
+          "Office-E79"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J98-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J99-3",
+        "beam": "Office-E205",
+        "receivers": [
+          "Office-E79",
+          "Office-E80"
+        ],
+        "reason": "Column division plate crosses the beam or fin at the splice workpoint",
+        "splice": "Office-J99-1",
+        "plate_mm": 20
+      },
+      {
+        "joint": "Office-J100-2",
+        "beam": "Office-E252",
+        "receivers": [
+          "Office-E80"
+        ],
+        "reason": "Lowering the fin would introduce an axial or transverse force eccentricity"
+      }
+    ],
+    "force_files": {
+      "units/Office/design/member_combo_forces.json": "b792374c0577e0c2dc226d9ce0433d97e780759390711c454a40dfb63f611aa8"
+    },
+    "scope": "Roof fins under vertical shear. Local receiver web/panel behaviour, shop weld preparation and inspection remain engineering hold points."
+  },
+  "handoff_sha256": "3ea29681aff22a25ce3c0b5a4d226101fd7c25f15ce6581286916d115cbc9a82",
   "members": 582,
   "panels": 64,
   "connections": 1710,
@@ -1515,7 +2931,9 @@
       "units/Workshop/design/member_schedule.csv": "a4ad65ee98470f3650411cbd430b23156624963190c92d2d9ede2498c60491aa",
       "units/Workshop/report.html": "3b943b65c05ac28573f2189fe5fa1ceee107d5927c3f026537cd280297c05c13",
       "units/Workshop/viewer_3d.html": "9c852e86d2cbb606f76d30f36b9bee245ed8ee8f54e9d38422f845fcee457b41",
-      "units/Workshop/STATUS.engine.md": "4e6391f0a2aa1c33139a36b4fa09178f13b404e2236eb1688e4cdc0caa4e4bff"
+      "units/Workshop/STATUS.engine.md": "4e6391f0a2aa1c33139a36b4fa09178f13b404e2236eb1688e4cdc0caa4e4bff",
+      "units/Office/design/member_combo_forces.json": "b792374c0577e0c2dc226d9ce0433d97e780759390711c454a40dfb63f611aa8",
+      "design/fin_end_details.json": "999187dbd137e156793fb0f7055707a5b8e1438d3c94f40002582b05085e4c95"
     },
     "native_status": {
       "Office": "complete",
@@ -1530,7 +2948,8 @@
   "assumptions": [
     "A 400 mm joint is reserved. The workshop uses I=1.0, floor DL 3.5, and floor LL 5.0 kN/m².",
     "Site soil Type II pending geotechnical confirmation.",
-    "Trial connection details and matched source member checks are recorded where available. Each unverified design item retains review status."
+    "Trial connection details and matched source member checks are recorded where available. Each unverified design item retains review status.",
+    "Supported shear-fin roof details use the recorded native combination forces. Check the receiving column web and panel, the CJP weld preparation, erection sequence and inspection with the engineer before fabrication."
   ],
   "separation_joints": [
     {

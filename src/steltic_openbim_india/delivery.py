@@ -43,8 +43,8 @@ def deliver(handoff, output, *, candidate_only=False, source_root=None):
         stage = Path(temporary) / "delivery"
         stage.mkdir()
         gaps, clashes, bolt_fit = coordination_inputs(data)
-        register = write_drawings(data, digest, stage / "drawings.pdf",gaps,clashes,bolt_fit)
         write_ifc(data, digest, stage / "model.ifc",gaps,clashes,bolt_fit)
+        register = write_drawings(data, digest, stage / "drawings.pdf",gaps,clashes,bolt_fit,model_path=stage/"model.ifc")
         register["drawings_pdf_sha256"] = file_digest(stage / "drawings.pdf")
         register["model_ifc_sha256"] = file_digest(stage / "model.ifc")
         write_json(stage / "drawing_register.json", register)

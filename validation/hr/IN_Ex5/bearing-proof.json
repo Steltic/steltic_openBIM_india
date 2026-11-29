@@ -1,7 +1,7 @@
 {
   "project": "IN_Ex5",
-  "handoff_sha256": "8d18f22bbc638b6ff76979dc3bbb4e72f37e63d235cf1f16a7a920409a3d61ad",
-  "ifc_sha256": "2ad43224aec06cfe2eeae35f570c9e16439f73b736bf806ec7bec14b20fdfa2b",
+  "handoff_sha256": "61c372961170acf5595c2c299a1ed990cf3b47bb9f2df0abb5e02a9d339967b6",
+  "ifc_sha256": "eda9b660b55c559cfb821755a7cddb6902e9e9d95b3b802208d8a4180fad856a",
   "status": "pass",
   "counts": {
     "blocks": 366,
@@ -42,5 +42,15 @@
       "envelope_depth_mm": 1351.0,
       "intrusions": []
     }
-  ]
+  ],
+  "pv_purlin_attachments": {
+    "status": "pass",
+    "purlin_ends": 360,
+    "bolts_checked": 720,
+    "host_openings_checked": 2160,
+    "minimum_radial_clearance_mm": 0.6933,
+    "maximum_axis_offset_mm": 0.0001,
+    "failures": [],
+    "failure_count": 0
+  }
 }

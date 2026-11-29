@@ -8,13 +8,21 @@ openBIM reference at c3796b8. Coordinates remain metric throughout.
 import json
 import math
 from collections import Counter, defaultdict
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
+import ifcopenshell
+import ifcopenshell.geom
+import numpy as np
 from reportlab.lib.pagesizes import A1, landscape
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen.canvas import Canvas
 from shapely.geometry import MultiPoint
 from shapely.geometry import LineString, box
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
 
+from .end_fits import connection_fits
 from .geometry import dot, frame, member_body_ends, plane, sub, weld_outline
 from .model import design_status, unit_levels
 from .profiles import section_polygons
@@ -87,7 +95,7 @@ def mark_groups(members):
 
 
 class Sheets:
-    def __init__(self, data, digest, target, gaps, clashes, bolt_fit):
+    def __init__(self, data, digest, target, gaps, clashes, bolt_fit, fits, model_path):
         self.data, self.job, self.digest = data, data["project"], digest
         self.c = Canvas(str(target), pagesize=(W, H), pageCompression=1, invariant=1)
         self.c.setTitle(self.job["name"] + " | Structural drawings")
@@ -102,6 +110,25 @@ class Sheets:
         self.design_status = design_status(data,[*gaps,*clashes,bolt_fit])
         self.shapes = {k:section_polygons(p) for k,p in data["profiles"].items()}
         self.silhouettes = {}
+        self.fits = fits
+        self.fit_schedule = []
+        self.fitted_meshes = {}
+        if fits:
+            model = ifcopenshell.open(str(model_path))
+            settings = ifcopenshell.geom.settings()
+            settings.set("context-identifiers", ["Body"])
+            products = [p for p in model.by_type("IfcElement") if p.Name in fits]
+            iterator = ifcopenshell.geom.iterator(settings, model, include=products)
+            if iterator.initialize():
+                while True:
+                    shape = iterator.get()
+                    mesh = shape.geometry
+                    self.fitted_meshes[shape.name] = (mesh.id,
+                        np.array(mesh.verts).reshape(-1, 3)*1000., np.array(mesh.faces).reshape(-1, 3))
+                    if not iterator.next():
+                        break
+            if self.fitted_meshes.keys() != fits.keys():
+                raise ValueError("Could not project every fitted member from the saved IFC")
         self.plan_number = self.elevation_number = 0
 
     def text(self, x, y, value, size=13, *, color=INK, bold=False, align="left"):
@@ -199,7 +226,7 @@ class Sheets:
         data = self.data
         checks = Counter(c["status"] for c in data.get("checks",[]))
         open_joints = sum(not c.get("parts") for c in data.get("connections",[]))
-        basis = [("Drawing scope", "Dimensioned member worklines, sections, storeys, grids and connection details. The member schedule gives workline lengths. The stock preparation schedule gives end cutbacks and physical cut lengths when specified."),
+        basis = [("Drawing scope", "The member schedule gives workline lengths. M-002 gives stock lengths before connection fitting. M-004 identifies fitted ends, the receiving plates, and the finished length on the member axis where fitted ends occur. Framing views retain the dimensioned design worklines."),
                  ("Geometry",f"{len(data['members'])} members / {len(data.get('panels',[]))} panels / {len(data.get('connections',[]))} located connections. {open_joints} connection specifications await physical part geometry."),
                  ("Reported design checks",f"{checks['pass']} pass / {checks['review']} review / {checks['fail']} fail. See K-series for the calculation records and G-series assumptions."),
                  ("Drawing series","S - framing plans and frame elevations. M - member and section schedules. P - cross sections. A - panels and openings. C and D - connection schedules and details. K - reported design checks."),
@@ -287,7 +314,18 @@ class Sheets:
         x,y,z=frame(a,b,m.get("ref_direction"))
         offset=tuple(b[i]-a[i] for i in axes)
         key=(m["profile"],m.get("end_profile"),tuple(axes),x,y,offset)
-        if key not in self.silhouettes:
+        mesh = self.fitted_meshes.get(m["id"])
+        if mesh:
+            identity, points, faces = mesh
+            key = (identity, tuple(axes), x, y, z)
+            if key not in self.silhouettes:
+                projected = points @ np.array([x,y,z])[:,axes]
+                polygons = [Polygon(t) for t in projected[faces]]
+                silhouette = unary_union([p for p in polygons if p.area > 1e-7])
+                regions = silhouette.geoms if hasattr(silhouette, "geoms") else [silhouette]
+                self.silhouettes[key] = [list(ring.coords) for p in regions if p.geom_type == "Polygon"
+                                         for ring in (p.exterior, *p.interiors)]
+        elif key not in self.silhouettes:
             out=[]
             def local(ring,increment=(0,0)):
                 return [(u*x[axes[0]]+v*y[axes[0]]+increment[0],u*x[axes[1]]+v*y[axes[1]]+increment[1]) for u,v in ring.coords]
@@ -485,10 +523,31 @@ class Sheets:
         if members:
             self.table("M-002","Steel end planes and machining schedule","preparation",
                 [("Member occurrence",.30),("Start cutback (mm)",.14),("End cutback (mm)",.14),
-                 ("Physical length (mm)",.16),("Operations",.1),("Set-out",.16)],members)
+                 ("Stock length (mm)",.16),("Operations",.1),("Set-out",.16)],members)
         if operations:
             self.table("M-003","Machining set-out in member axes from workline start","machining",
                 [("Set-out",.1),("Operation",.08),("Tool",.09),("Diameter or depth (mm)",.16),("Local X, Y, Z (mm)",.57)],operations)
+        rows = []
+        for member_id, fits in self.fits.items():
+            member = self.members[member_id]
+            axes = frame(member["start"], member["end"], member.get("ref_direction"))
+            length = math.dist(member["start"], member["end"])
+            start, end = member.get("end_cutbacks_mm", (0., 0.))
+            stations = [dot(f.inward, sub(f.point, member["start"]))/dot(f.inward, axes[2]) for f in fits]
+            lo = max([start, *(s for f,s in zip(fits,stations) if f.end == 0)])
+            hi = min([length-end, *(s for f,s in zip(fits,stations) if f.end == 1)])
+            if hi <= lo:
+                raise ValueError(f"{member_id}: its fitted planes consume the entire centreline")
+            for f,station in zip(fits,stations):
+                normal = [dot(f.inward, axis) for axis in axes]
+                self.fit_schedule.append(dict(member=member_id, end=f.end, joint=f.joint, plates=list(f.plates),
+                                              inward_local=normal, station_mm=station, fitted_axis_mm=hi-lo))
+                rows.append((member_id, "Start" if f.end == 0 else "Finish", f.joint, ", ".join(f.plates),
+                             coord(normal), printed(station), printed(hi-lo)))
+        if rows:
+            self.table("M-004","Connection end planes in member axes from workline start","fits",
+                       [("Member occurrence",.16),("End",.055),("Joint",.16),("Receiving plates",.22),
+                        ("Inward normal X, Y, Z",.145),("Axis station (mm)",.13),("Fitted axis length (mm)",.13)],rows)
 
     def sections(self):
         profiles=list(self.data["profiles"].items())
@@ -660,13 +719,20 @@ class Sheets:
             self.framing(unit)
         self.schedules(); self.steel_preparation(); self.sections(); self.connections()
         self.c.save()
-        return dict(schema_version="1.0",project_id=self.job["id"],source_sha256=self.digest,
+        return dict(schema_version="1.1",project_id=self.job["id"],source_sha256=self.digest,
                     sheets=self.sheets,views=self.views,dimensions=self.dimensions,marks=self.marks,
-                    member_schedule=self.member_rows,connection_details=self.detail_register,design_status=self.design_status,
+                    member_schedule=self.member_rows,fitted_end_planes=self.fit_schedule,connection_details=self.detail_register,design_status=self.design_status,
                     units=self.data.get("units",[]),separation_joints=self.gaps,interunit_plate_clashes=self.clashes,
                     bolt_plate_fit=self.bolt_fit)
 
 
-def write_drawings(data,digest,target,gaps=(),clashes=(),bolt_fit=None):
+def write_drawings(data,digest,target,gaps=(),clashes=(),bolt_fit=None,*,model_path=None):
     from .bolt_fit import from_source
-    return Sheets(data,digest,target,gaps,clashes,bolt_fit or from_source(data)).generate()
+    fits = connection_fits(data)
+    if fits and model_path is None:
+        from .ifc import write_ifc
+        with TemporaryDirectory() as folder:
+            model_path = Path(folder)/"drawing-source.ifc"
+            write_ifc(data,digest,model_path,gaps,clashes,bolt_fit)
+            return Sheets(data,digest,target,gaps,clashes,bolt_fit or from_source(data),fits,model_path).generate()
+    return Sheets(data,digest,target,gaps,clashes,bolt_fit or from_source(data),fits,model_path).generate()

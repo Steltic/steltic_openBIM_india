@@ -36,19 +36,27 @@ def verify(baseline,replay,job):
     source=load(replay/"handoff.json.gz");previous=load(baseline/"handoff.json.gz")
     physical=("schema_version","project","levels","grids","materials","profiles","members","panels","connections","checks","assumptions")
     engineering=("case","source_brief_sha256","dimensions","design_status","native_warnings","reasons","site","occupancy_basis","gravity",
-                 "dead_load_build_up_kNm2","native_member_groups","cfs_check_groups","native_lateral","installed_bearings")
+                 "dead_load_build_up_kNm2","native_member_groups","cfs_check_groups","native_lateral","installed_bearings",
+                 "wall_guides","girt_clips")
     fields={k:same(source.get(k),previous.get(k)) for k in physical}
     evidence={k:same(current.get(k),original.get(k)) for k in engineering}
     samples=same(load(replay/"bearing-samples.json"),load(baseline/"bearing-samples.json"))
+    from verify_wall_interfaces import verify as check_wall_interfaces
+    interfaces=check_wall_interfaces(source)
+    details={}
+    for key,filename in (("wall_guides","wall-guides.json"),("girt_clips","girt-clips.json")):
+        if key in original or key in current:
+            first,second=baseline/filename,replay/filename
+            details[key]=first.is_file() and second.is_file() and same(load(first),load(second))
     source_files=source["source_evidence"]["files"]
     digests={name:digest(job/name)==expected for name,expected in source_files.items()}
     actual=digest(replay/"handoff.json.gz",compressed=True)
     sidecar=digest(job/"design/openbim_handoff.json")
     matched=(actual==sidecar==current["handoff_sha256"])
     clean=current["design_status"]=="complete" and current["reasons"]==[] and all(c["status"]!="fail" for c in source["checks"])
-    return dict(case=current["case"],passed=clean and samples and matched and all((*fields.values(),*evidence.values(),*digests.values())),
+    return dict(case=current["case"],passed=clean and samples and matched and interfaces["passed"] and all((*fields.values(),*evidence.values(),*details.values(),*digests.values())),
                 source_status_complete=clean,semantic_geometry=fields,native_and_design_evidence=evidence,
-                bearing_samples=samples,native_files=digests,replay_sidecar_matches_portable=matched,
+                bearing_samples=samples,physical_detail_evidence=details,wall_interfaces=interfaces,native_files=digests,replay_sidecar_matches_portable=matched,
                 issued_handoff_sha256=original["handoff_sha256"],replay_handoff_sha256=actual)
 
 

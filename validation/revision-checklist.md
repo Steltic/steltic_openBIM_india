@@ -8,7 +8,7 @@ The fresh calculations were frozen before comparison with the example library. E
 | [IN_Ex2](https://stelticai.com/solutions_india/hr/IN_Ex2_PEB_GradeA_warehouse_multispan_Bhiwandi/report.html) | complete / 0.996 | complete / 0.976 | gravity_col-WI300X300X20X4 → roof-WI650X420X32X28 |
 | [IN_Ex3](https://stelticai.com/solutions_india/hr/IN_Ex3_PEB_crane_shed_10t_Nagpur/report.html) | complete / 0.992 | complete / 0.375 | gravity_col-WI350X180X8X4 → roof-WI600X350X25X14 |
 | [IN_Ex4](https://stelticai.com/solutions_india/hr/IN_Ex4_PEB_warehouse_SMRF_Zone4_NCR/report.html) | complete / 0.993 | complete / 0.314 | roof-WI569X250X18X16 → roof-WI680X420X32X30 |
-| [IN_Ex5](https://stelticai.com/solutions_india/hr/IN_Ex5_PEB_rooftop_solar_check_Bengaluru/report.html) | partial / 1.127 | complete / 0.372 | lateral_col-WI934X240X12X8 → lateral_col-WI1072X360X25X14 |
+| [IN_Ex5](https://stelticai.com/solutions_india/hr/IN_Ex5_PEB_rooftop_solar_check_Bengaluru/report.html) | partial / 1.127 | complete / 0.381 | lateral_col-WI934X240X12X8 → lateral_col-WI1072X360X25X14 |
 | [IN_Ex6](https://stelticai.com/solutions_india/hr/IN_Ex6_OMRF_warehouse_mezzanine_Hyderabad/report.html) | complete / 0.887 | complete / 0.983 | floor-NPB600X220X122.45 → lateral_col-WPB260X260X92.99 |
 | [IN_Ex7](https://stelticai.com/solutions_india/hr/IN_Ex7_Crane_bay_OMRF_OCBF_Vizag/report.html) | complete / 0.945 | complete / 0.721 | lateral_col-BOX500X500X14 → lateral_col-WI600X550X36X22 |
 | [IN_Ex8](https://stelticai.com/solutions_india/hr/IN_Ex8_SMF_portal_Chennai_wind/report.html) | complete / 0.852 | complete / 0.404 | roof-WI550X275X18X14 → roof-WI1000X350X40X25 |

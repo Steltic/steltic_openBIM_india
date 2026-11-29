@@ -106,13 +106,15 @@
   "assumptions": [
     "Office wing 24 by 12 m adjoins the northeast corner. Align the upper office roof to the 7.3 m high-bay eave; upper storey 4.0 m (brief approximately 3.3 m). High-bay columns span continuously. The south storefront stays open with full-height bracing in its two returns and transverse bracing one bay back.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
     "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs.",
     "Pitched purlins sit on the modeled seats, with 75 mm workpoint setbacks on both sides of roof folds. Roof surfaces retain the architectural ridge and eave plan coordinates. Supplier flashing, ridge and valley closures, roof and gable transition, screw patterns, waterproofing and tolerances require coordination.",
-    "The nonwalkable horizontal ceiling diaphragm is attached to dedicated unbraced ceiling joists below the primary roof tie beams. Two shop-welded M10 studs per end transfer gravity. Ceiling/services and secondary steel draw on the declared roof allowances. Verify stud working load and tested in-plane diaphragm screw schedule before issue."
+    "The nonwalkable horizontal ceiling diaphragm is attached to dedicated unbraced ceiling joists below the primary roof tie beams. Two shop-welded M10 studs per end transfer gravity. Ceiling/services and secondary steel draw on the declared roof allowances. Verify stud working load and tested in-plane diaphragm screw schedule before issue.",
+    "Fitted nonbearing studs use drilled web clips. Feet bear on horizontal flanges and heads slide vertically at the scheduled pins. Full-height native stud demand and analytical grid are retained. Other ends await project details.",
+    "Fitted girts retain the original frame axes and native full-span actions. The packed cleat bears on the actual column web or flange. Eave struts and unresolved attachments retain their source disposition."
   ],
   "combined_load_sets": 26,
   "cfs_check_groups": [
@@ -1598,9 +1600,9 @@
       "High bay wall": 9
     },
     "part_counts": {
-      "plate": 2568,
-      "bolt": 11924,
-      "weld": 1168
+      "plate": 3094,
+      "bolt": 12722,
+      "weld": 2764
     },
     "joint_types": {
       "Column base": 40,
@@ -1609,7 +1611,10 @@
       "Beam end": 66,
       "Truss gusset": 60,
       "Purlin cleat": 292,
-      "Ceiling joist suspension": 320
+      "Ceiling joist suspension": 320,
+      "Stud slip head clip": 224,
+      "Stud bearing foot clip": 48,
+      "Girt packed shear cleat": 127
     },
     "panel_openings": 0,
     "member_workpoint_top_mm": 8815.88709,
@@ -2030,9 +2035,9 @@
   ],
   "physical_member_count": 1062,
   "physical_panel_count": 85,
-  "connection_occurrences": 1056,
+  "connection_occurrences": 1455,
   "profile_count": 8,
-  "handoff_sha256": "16325fdfd1a1351ce613a13544015333a832a147825bb65e429434e75b745f5c",
+  "handoff_sha256": "3d283d9914c2e9fdf2d953c98ad0b2b5b5c00b00f8830528150d83f50b1b862c",
   "native_files": {
     "design/calc_package_cfs.json": "ccbbd2f436b0a2958f1cc7b5585b9fbc794c67046eda5230b6ba9998a36088b9",
     "cfg_snapshot.json": "f9bf61526f34ddc2d5692a0dd82346524ab98c03b4abfc75a023bf38e473b733",
@@ -2104,6 +2109,25 @@
     "Ceiling diaphragm / WPB360X300X163 / Ceiling-CLR180X80X25X4": {
       "joist_ends": 320,
       "ceiling_top_below_datum_mm": 360.0
+    }
+  },
+  "wall_guides": {
+    "stud_ends": 602,
+    "fitted": 272,
+    "ends": {
+      "head": 224,
+      "foot": 48
+    },
+    "holds": {
+      "full single receiving flange unavailable": 210,
+      "another member, part or panel in clip envelope": 120
+    }
+  },
+  "girt_clips": {
+    "girt_ends": 152,
+    "fitted": 127,
+    "holds": {
+      "another member, hardware or envelope at the cleat": 25
     }
   }
 }

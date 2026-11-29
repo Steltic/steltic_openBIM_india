@@ -109,14 +109,15 @@
   "assumptions": [
     "Two 12 m gables rise to 8.4 m. Fixed-base paired channels. A 12 m by 8 m independently braced mezzanine at +3.5 m occupies the west span at the south end.",
     "Levels, member axes and all dimensions in the handoff are in millimetres. Verify site soil, opening ratios, terrain, heat numbers and supplier data.",
-    "Physical framing uses nominal analytic workpoints and untrimmed member ends. Panels follow structural control planes. Coordinate finish buildups, offsets, coping and weld preparations in fabrication details.",
+    "Analytical workpoints define the structural grid. Use the registered end planes, cutbacks and M-series member preparations for finished steel. Set out the outstanding joints, panel finishes, offsets, copes and weld preparations in the project details.",
     "The native design gate and governing member checks travel with this model. Review open primary-frame, concrete, diaphragm and fastening checks before design acceptance.",
     "Any proposed in-plane board stiffness and allowable shear require full assembly test evidence. Concrete pedestal and group breakout design must be verified.",
     "Dead loads are preliminary assembly allowances. No imposed-load reduction is used. Primary member self-weight is computed separately by the solver.",
     "Mezzanine posts begin 0.7 m inside the portal lines. A 12 m floor plate spans four 2.65 m bays and two 0.7 m end cantilevers. The native design envelopes 3 m joist spans. The independent foundations retain 50 mm clear between adjacent 650 mm plates.",
     "Hyderabad paired-channel flanges have positive restraint at maximum 1200 mm along the analytical member. Interior posts have longitudinal rails and end-bay X-bracing. Apply project restraint reactions to the final cladding support and foundations.",
     "Native levels are analytic structural worklines. Floor joists bear on girder flanges; roof purlins bear through their detailed seats. The issued board or roof skin starts on the upper flange. Supplier floor retention, deck fasteners and the podium deck/slab specification remain project inputs.",
-    "Pitched purlins sit on the modeled seats, with 75 mm workpoint setbacks on both sides of roof folds. Roof surfaces retain the architectural ridge and eave plan coordinates. Supplier flashing, ridge and valley closures, roof and gable transition, screw patterns, waterproofing and tolerances require coordination."
+    "Pitched purlins sit on the modeled seats, with 75 mm workpoint setbacks on both sides of roof folds. Roof surfaces retain the architectural ridge and eave plan coordinates. Supplier flashing, ridge and valley closures, roof and gable transition, screw patterns, waterproofing and tolerances require coordination.",
+    "Fitted girts retain the original frame axes and native full-span actions. The packed cleat bears on the actual column web or flange. Eave struts and unresolved attachments retain their source disposition."
   ],
   "combined_load_sets": 14,
   "cfs_check_groups": [
@@ -1358,9 +1359,9 @@
       "Gable end wall": 8
     },
     "part_counts": {
-      "plate": 890,
-      "bolt": 14255,
-      "weld": 1344
+      "plate": 940,
+      "bolt": 14305,
+      "weld": 1444
     },
     "joint_types": {
       "Column base": 21,
@@ -1370,7 +1371,8 @@
       "Mezzanine post base": 15,
       "Purlin cleat": 336,
       "Fly-stay attachment": 602,
-      "Back-to-back web stitches": 168
+      "Back-to-back web stitches": 168,
+      "Girt packed shear cleat": 25
     },
     "panel_openings": 0,
     "member_workpoint_top_mm": 8607.45732,
@@ -1735,9 +1737,9 @@
   ],
   "physical_member_count": 813,
   "physical_panel_count": 45,
-  "connection_occurrences": 1233,
+  "connection_occurrences": 1258,
   "profile_count": 6,
-  "handoff_sha256": "35ef6390ac08ef995f132f2085d2893b9747c58849af3960a2f94197a3f77611",
+  "handoff_sha256": "3575b30d7326bc7d886c787828d139686772c81773ca260834f70ca86bbc6ef1",
   "native_files": {
     "design/calc_package_cfs.json": "694637997ce0c86f88e824b0573b4ff2855e497650136609deac6f2f8171769c",
     "cfg_snapshot.json": "ccac325b636e3021c6fad47de43be9a06fadc8b29ce73adcdda74e1bbddeb674",
@@ -1755,6 +1757,7 @@
     "k4": 1.0,
     "Kd": 0.9
   },
+  "native_warnings": [],
   "installed_bearings": {
     "Mezzanine floor / 2xCLR250X80X25X5 / CLR200X80X25X4": {
       "samples": 168,
@@ -1772,5 +1775,16 @@
       "max_normal_skin_offset_mm": 321.0
     }
   },
-  "native_warnings": []
+  "wall_guides": {
+    "stud_ends": 0,
+    "fitted": 0,
+    "holds": {}
+  },
+  "girt_clips": {
+    "girt_ends": 120,
+    "fitted": 25,
+    "holds": {
+      "another member, hardware or envelope at the cleat": 95
+    }
+  }
 }

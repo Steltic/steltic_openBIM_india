@@ -95,6 +95,20 @@ async def exercise(context, base, row, args):
         await page.locator("#search").fill(record["first_object"])
         assert await page.locator("#objects option").count() > 1
         await page.locator("#search").fill("")
+        case = args.cases[row["id"]]
+        published = (args.validation/case["native_evidence"]).parent
+        fly_review = published/"solar-fly-stay-review.json"
+        if fly_review.is_file():
+            fly = json.loads(fly_review.read_bytes())
+            for key in ("rafter_stay_id","receiving_purlin_id"):
+                member = fly["worst_example"][key]
+                await page.locator("#search").fill(member)
+                option = page.locator("#objects option").filter(has_text=member+" ·")
+                assert await option.count() == 1
+                await page.locator("#objects").select_option(await option.get_attribute("value"))
+                properties = await page.locator("#properties").inner_text()
+                assert "INSTALLATION HOLD" in properties and "solar-fly-stay-hold.csv" in properties
+            await page.locator("#search").fill("")
         await page.locator("#panels").check()
         await page.locator("#layer").select_option("Panels")
         await page.locator("#objects").select_option(index=1)
@@ -105,7 +119,28 @@ async def exercise(context, base, row, args):
         await go(row["report"])
         header = page.locator("#coordination")
         record["decision"] = await header.locator("h2").inner_text()
-        assert ("fails" in record["decision"]) == (row["id"] == "IN_Ex5")
+        assert await header.get_attribute("data-design-status") == case["coordination"]
+        assert await header.get_attribute("data-member-status") == case["member_coordination"]
+        header_text = await header.inner_text()
+        if case["member_coordination"] == "hold":
+            assert f"{case['member_pairs']:,} intersecting member pairs" in header_text
+        if (published/"wall-weight-result.json").is_file():
+            loaded = json.loads((published/"wall-weight-result.json").read_bytes())
+            assert f"{loaded['gross_added_kN']:.3f} kN" in header_text
+            assert f"self-weight is {loaded['clip_root_gravity']['max_ratio']:.3f}" in header_text
+            record["wall_hardware_gross_kN"] = loaded["gross_added_kN"]
+        if row["id"] == "IN_Ex5":
+            pv = json.loads((args.validation / "hr/IN_Ex5/solar-capacity.json").read_bytes())
+            if pv.get("retrofit"):
+                current = pv["retrofit"]
+                assert current["section"] in header_text and f"D/C {current['max_purlin_dc']:.3f}" in record["decision"]
+                assert ("passes" in record["decision"]) == (current["native_status"].lower() in ("complete","pass") and
+                    current["failing_purlins"] == 0 and current["max_purlin_dc"] <= 1 and current["support_check_max_dc"] <= 1)
+            else:
+                assert "fails" in record["decision"]
+            if fly_review.is_file():
+                assert f"Installation hold at {fly['affected_stays']} rafter fly stays" in header_text
+                record["fly_stays_held"] = fly["affected_stays"]
         assert await header.locator("a[href]").count() >= 5
         await header.locator("summary").click()
         assert await header.locator("li").count() > 0
@@ -193,11 +228,13 @@ if __name__ == "__main__":
     for key in ("browser", "root", "routes", "out"):
         parser.add_argument("--" + key, type=Path, required=True)
     parser.add_argument("--screens", type=Path)
+    parser.add_argument("--validation", type=Path, default=Path(__file__).resolve().parents[2] / "validation")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--case", action="append")
     for flag in ("mobile", "line", "pages-only"):
         parser.add_argument("--" + flag, action="store_true")
     args = parser.parse_args()
+    args.cases = {case["id"]:case for case in json.loads((args.validation/"acceptance.json").read_bytes())["cases"]}
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(args.root.resolve())))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()

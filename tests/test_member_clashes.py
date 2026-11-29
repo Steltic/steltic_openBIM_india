@@ -23,6 +23,39 @@ def member(tag, role, a, b, profile="bar"):
     return dict(id=tag, role=role, start=a, end=b, profile=profile, material="E250")
 
 
+def test_saved_concave_opening_removes_steel_and_a_void_in_air_fails(tmp_path):
+    from steltic_openbim_india.audit_ifc import audit_ifc
+
+    data=frame()
+    beam=member('B','beam',[0,0,500],[1000,0,500])
+    ring=[(100,-30),(200,-30),(200,-20),(110,-20),(110,20),(100,20)]
+    beam['member_voids']=[dict(id='relief',kind='slot',connection='J',
+        outline=[[x,y,449] for x,y in ring],thickness_mm=102)]
+    data['members']=[beam]
+    data['connections']=[dict(id='J',type='Prepared end',members=['B'],at=[100,0,500],parts=[])]
+    digest='a'*64
+    path=tmp_path/'concave.ifc'
+    write_ifc(data,digest,path)
+
+    def failed():
+        findings=[]
+        def expect(ok,check,subject):
+            if not ok:
+                findings.append((check,subject))
+        audit_ifc(data,path,digest,expect)
+        return findings
+
+    assert not [f for f in failed() if 'cut removes' in f[0] or 'member slot' in f[0]]
+    saved=ifcopenshell.open(str(path))
+    opening=saved.by_type('IfcOpeningElement')[0]
+    origin=opening.ObjectPlacement.RelativePlacement.Location
+    # Keep the saved slot profile and its IfcRelVoidsElement, but move the tool
+    # off the parent. The underlying stock then still occupies the intended cut.
+    origin.Coordinates=tuple(x+2000 for x in origin.Coordinates)
+    saved.write(str(path))
+    assert ('specified cut removes actual parent steel','B/void/relief') in failed()
+
+
 def test_contacts_hollow_sections_containment_and_coincident_steel(tmp_path):
     data = frame()
     data["members"] = [
@@ -66,6 +99,10 @@ def test_saved_body_fits_twin_fins_and_audit_catches_replaced_body(tmp_path):
     assert cert["artifact_status"] == "pass", cert["findings"]
     assert cert["member_coordination"] == "clear"
     assert cert["readback"]["ifc"]["plate_fitted_ends"] == 1
+    register = json.loads((folder/"drawing_register.json").read_bytes())
+    end, = register["fitted_end_planes"]
+    assert (end["member"], end["end"], end["plates"]) == ("B", 0, ["P1", "P2"])
+    assert end["station_mm"] == pytest.approx(50) and end["fitted_axis_mm"] == pytest.approx(950)
     path = folder/"model.ifc"
     model = ifcopenshell.open(str(path))
     beam, = model.by_type("IfcBeam")
@@ -116,7 +153,7 @@ def test_beam_stop_preserves_a_direct_joist_bearing():
     assert len(connection_fits(data)["B"]) == 1
 
 
-def test_delivery_exit_signals_unresolved_pairs_and_preserves_review_evidence(tmp_path):
+def test_delivery_exit_signals_unresolved_pairs_and_preserves_review_evidence(tmp_path, monkeypatch):
     from steltic_openbim_india.__main__ import main
 
     data = fin_joint()
@@ -127,3 +164,12 @@ def test_delivery_exit_signals_unresolved_pairs_and_preserves_review_evidence(tm
     assert main(["deliver",str(source),"--output",str(tmp_path/"review"),"--for-review"]) == 0
     report = json.loads((tmp_path/"review/certificate.json").read_bytes())
     assert report["member_issue_hold"] and report["member_coordination"] == "hold"
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1]/"tools"))
+    from inspect_issued_model import inspect
+    model = tmp_path/"review/model.ifc"
+    cert = tmp_path/"review/certificate.json"
+    assert inspect(source,model,cert)["member_pairs"] == 1
+    report["readback"]["ifc"]["member_intersections"]["pairs"][0][-1] *= .5
+    cert.write_text(json.dumps(report))
+    with pytest.raises(ValueError,match="overlap .* differs"):
+        inspect(source,model,cert)

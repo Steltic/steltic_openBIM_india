@@ -75,9 +75,17 @@ def export(b,engine,job,target):
         from cold_store import install
         annex,conditions=install(layout,package)
         samples.extend(annex);bearing.update(conditions)
+    from wall_guides import fit as fit_wall_guides
+    wall_guides=fit_wall_guides(layout,package,cfg)
+    from wall_girts import fit as fit_wall_girts
+    girt_clips=fit_wall_girts(layout,package)
     handoff=write_handoff(job,layout)
     raw=handoff.read_bytes()
     model=json.loads(raw)
+    from verify_wall_interfaces import verify as verify_wall_interfaces
+    wall_geometry=verify_wall_interfaces(model)
+    if not wall_geometry["passed"]:
+        raise ValueError(f"Physical wall interface failed before issue: {wall_geometry['first_issues']}")
     target.mkdir(parents=True,exist_ok=True)
     (target/"handoff.json.gz").write_bytes(gzip.compress(raw,compresslevel=9,mtime=0))
     native=package["lateral_frame"]
@@ -136,6 +144,10 @@ def export(b,engine,job,target):
     if samples:
         dump(target/"bearing-samples.json",samples)
         summary["installed_bearings"]=bearing
+    dump(target/"wall-guides.json",wall_guides)
+    summary["wall_guides"]={k:v for k,v in wall_guides.items() if k!="types"}
+    dump(target/"girt-clips.json",girt_clips)
+    summary["girt_clips"]={k:v for k,v in girt_clips.items() if k not in ("types","held_occurrences")}
     dump(target/"result.json",summary)
     print(cfg["name"],status["status"],len(model["members"]),"members",summary["handoff_sha256"][:12],flush=True)
 

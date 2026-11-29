@@ -1,0 +1,110 @@
+{
+  "case": "IN_Ex20",
+  "description": "Screen of roof fin alternatives at four zero-axial, vertical-shear beam ends. The saved model retains the frozen joint.",
+  "joints": [
+    "Main-J133-3",
+    "Main-J152-3",
+    "Main-J152-4",
+    "Main-J171-3"
+  ],
+  "source_force_file": "design/member_combo_forces.json",
+  "source_force_sha256": "45a5e46bc842d41b70889950caddb850297db3d002917c2d10f0941a504decc2",
+  "native_section_model": "NPB600X220X154.47 beam, WPB180X180X51.22 column. The receiver is an 8.5 mm unstiffened web between 14 mm flanges with a 15 mm root radius.",
+  "analysis": {
+    "applied_force": "168.1382 kN factored vertical reaction. Check each independent bolt and weld assumption with a 40 mm horizontal eccentricity.",
+    "bolts": "Elastic group with direct vertical force V/n and horizontal force V e y/sum(y^2). Compare the maximum resultant with the native M20 8.8 per-bolt shear/bearing capacity.",
+    "weld": "Use effective throat equal to the minimum of the selected CJP, fin and receiver web thickness. Combine the elastic bending stress 6 V e / (t h^2) with shear V / (t h).",
+    "receiver": "Conservative one-way elastic strip, simply supported between clear flange roots 122 mm apart. For the maximum endpoint line force q = 6 V e / h^2, calculate M = q L / 4 and stress 6 M / t_web^2 in a 1 mm strip. Dividing by 250 / 1.10 MPa gives the screen utilization. Two-way action and stiffening are uncredited.",
+    "decision": "The longer three-bolt fin passes the isolated bolt and root checks. Resolving the receiving web and neighbouring roof beam loads requires a verified plate-panel, stiffener or continuity design before the change can be issued."
+  },
+  "options": [
+    {
+      "fin_height_mm": 150,
+      "fin_thickness_mm": 14,
+      "bolts": 2,
+      "pitch_mm": 70,
+      "vertical_edge_mm": 40.0,
+      "factored_V_kN": 168.1382,
+      "root_eccentricity_mm": 40,
+      "modeled_receiving_web_mm": 8.5,
+      "native_group_checks": {
+        "bolts_10_3": 0.9286476565471217,
+        "plate_shear_8_4_1": 0.6101834201952289,
+        "block_shear_6_4_1": 0.5406366678363974,
+        "support_weld": 0.8320683002662213
+      },
+      "elastic_weld_DC": 1.4251974881141738,
+      "worst_bolt_ultimate_kN": 127.66668447791008,
+      "single_bolt_capacity_kN": 90.52852220893334,
+      "elastic_bolt_group_DC": 1.4102371425357472,
+      "receiving_unstiffened_web_strip": 19.9876,
+      "receiver_peak_normal_line_load_N_per_mm": 1793.4741
+    },
+    {
+      "fin_height_mm": 205,
+      "fin_thickness_mm": 10,
+      "bolts": 2,
+      "pitch_mm": 70,
+      "vertical_edge_mm": 67.5,
+      "factored_V_kN": 168.1382,
+      "root_eccentricity_mm": 40,
+      "modeled_receiving_web_mm": 8.5,
+      "native_group_checks": {
+        "bolts_10_3": 0.9286476565471217,
+        "plate_shear_8_4_1": 0.6250659426390149,
+        "block_shear_6_4_1": 0.6320273120932429,
+        "support_weld": 0.8523626490532022
+      },
+      "elastic_weld_DC": 0.9245836593454838,
+      "worst_bolt_ultimate_kN": 127.66668447791008,
+      "single_bolt_capacity_kN": 90.52852220893334,
+      "elastic_bolt_group_DC": 1.4102371425357472,
+      "receiving_unstiffened_web_strip": 10.7013,
+      "receiver_peak_normal_line_load_N_per_mm": 960.2182
+    },
+    {
+      "fin_height_mm": 210,
+      "fin_thickness_mm": 10,
+      "bolts": 3,
+      "pitch_mm": 65,
+      "vertical_edge_mm": 40.0,
+      "factored_V_kN": 168.1382,
+      "root_eccentricity_mm": 40,
+      "modeled_receiving_web_mm": 8.5,
+      "native_group_checks": {
+        "bolts_10_3": 0.6190984376980811,
+        "plate_shear_8_4_1": 0.6101834201952289,
+        "block_shear_6_4_1": 0.5860353258513594,
+        "support_weld": 0.8320683002662213
+      },
+      "elastic_weld_DC": 0.8958861123830659,
+      "worst_bolt_ultimate_kN": 76.27354917352012,
+      "single_bolt_capacity_kN": 90.52852220893334,
+      "elastic_bolt_group_DC": 0.8425361125136478,
+      "receiving_unstiffened_web_strip": 10.1978,
+      "receiver_peak_normal_line_load_N_per_mm": 915.0378
+    },
+    {
+      "fin_height_mm": 210,
+      "fin_thickness_mm": 14,
+      "bolts": 3,
+      "pitch_mm": 65,
+      "vertical_edge_mm": 40.0,
+      "factored_V_kN": 168.1382,
+      "root_eccentricity_mm": 40,
+      "modeled_receiving_web_mm": 8.5,
+      "native_group_checks": {
+        "bolts_10_3": 0.6190984376980811,
+        "plate_shear_8_4_1": 0.4358453001394492,
+        "block_shear_6_4_1": 0.4185966613223995,
+        "support_weld": 0.5943345001901581
+      },
+      "elastic_weld_DC": 0.8958861123830659,
+      "worst_bolt_ultimate_kN": 76.27354917352012,
+      "single_bolt_capacity_kN": 90.52852220893334,
+      "elastic_bolt_group_DC": 0.8425361125136478,
+      "receiving_unstiffened_web_strip": 10.1978,
+      "receiver_peak_normal_line_load_N_per_mm": 915.0378
+    }
+  ]
+}

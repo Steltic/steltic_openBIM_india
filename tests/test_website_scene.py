@@ -12,7 +12,9 @@ from steltic_openbim_india.ifc import write_ifc
 WEBSITE = Path(__file__).resolve().parents[1] / "tools/website"
 sys.path.insert(0, str(WEBSITE))
 from scene import digest, export
-from stage_pages import archive_url, release_revision, report_header, validate_route
+from stage_pages import archive_url, release_revision, report_header, solar_decision, validate_route
+from upload_package import verify_links
+from verify_analysis import verify_analysis
 from verify_scenes import verify
 
 
@@ -24,6 +26,49 @@ def test_staged_report_links_reviewed_revision_and_exposes_member_hold():
     section = report_header(case, {"unit": "Main"}, Path("unit"), Path("unit"), validation, False, sha)
     assert archive_url(case, sha) in section and f"/blob/{sha}/validation/" in section
     assert "coordination hold with 321 intersecting member pairs" in section
+    bundled = report_header(case, {"unit":"Main"}, Path("unit"), Path("unit"), validation, False, sha, True)
+    assert "downloads/IN_Ex1/drawings-and-ifc.zip" in bundled and "downloads/IN_Ex1/design.zip" in bundled
+    assert archive_url(case,sha) not in bundled
+
+
+def test_solar_retrofit_title_requires_member_and_support_checks():
+    checked = dict(max_purlin_dc=.7, failing_purlins=0, native_status="complete", support_check_max_dc=.92)
+    assert solar_decision({"retrofit":checked}) == "Retrofit PV purlin check passes · D/C 0.700"
+    assert "requires review" in solar_decision({"retrofit":dict(checked,support_check_max_dc=1.01)})
+
+
+def test_analytical_view_rejects_zeroed_member_forces_even_with_current_source_hashes(tmp_path):
+    (tmp_path/"design").mkdir()
+    native = tmp_path/"viewer_3d.html"
+    native.write_text("checked native geometry")
+    schedule = tmp_path/"design/member_schedule.csv"
+    schedule.write_text("ele_tag,section,P_comp_kN,M_major_kNm,governing_combo\n1,ISMB300,120,35,DL+LL\n")
+    calculation = tmp_path/"design/calc_package.json"
+    calculation.write_text('{"members":[]}')
+    bindings = {"geometry_viewer":digest(native),"design/member_schedule.csv":digest(schedule),
+                "design/calc_package.json":digest(calculation)}
+    element = {"tag":1,"sec":"ISMB300","combo":"DL+LL","f":{"Pc":120,"Mx":35}}
+    payload = {"meta":{"source_sha256":bindings},"elements":[element],"strength_groups":{}}
+    page = tmp_path/"analysis.html"
+    page.write_text("<script>const DATA = "+json.dumps(payload)+";</script>")
+    assert verify_analysis(page,tmp_path)["scheduled_members"] == 1
+    element["f"]["Mx"] = 0
+    page.write_text("<script>const DATA = "+json.dumps(payload)+";</script>")
+    with pytest.raises(ValueError,match="Mx differs from the native schedule on element 1"):
+        verify_analysis(page,tmp_path)
+
+
+def test_upload_reports_must_link_to_an_included_case_download(tmp_path):
+    home = tmp_path/"india.html"
+    home.write_text('<a href="solutions_india/hr/ex1/report.html">HR 1</a>')
+    report = tmp_path/"solutions_india/hr/ex1/report.html"
+    report.parent.mkdir(parents=True)
+    report.write_text('<a href="../../openbim/downloads/IN_Ex1/design.zip">Design</a>')
+    paths = {report.relative_to(tmp_path).as_posix()}
+    with pytest.raises(ValueError,match="missing local link"):
+        verify_links(tmp_path,home,paths)
+    paths.add("solutions_india/openbim/downloads/IN_Ex1/design.zip")
+    verify_links(tmp_path,home,paths)
 
 
 def test_issued_solid_instances_keep_panel_voids_and_source_identity(tmp_path):
@@ -72,6 +117,21 @@ def test_issued_solid_instances_keep_panel_voids_and_source_identity(tmp_path):
         volumes[o["name"]] = abs(np.sum(tri[:, 0] * np.cross(tri[:, 1], tri[:, 2])) / 6)
     assert volumes["W2"] == pytest.approx(6 * 3.8 * 0.004, rel=1e-5)
     assert volumes["W1"] == pytest.approx((6 * 3.8 - 1.2 * 1.95) * 0.004, rel=1e-5)
+    assert glb.count(b'"checks":["T1"]') == 1
+    (tmp_path / f"{case['id']}-Main.glb").write_bytes(glb.replace(b'"checks":["T1"]', b'"checks":["T2"]'))
+    with pytest.raises(AssertionError, match="viewer check links"):
+        verify(tmp_path, tmp_path)
+    # Reversing one triangle preserves the bounding box, profile and recorded IFC hash.
+    prim = doc["meshes"][0]["primitives"][0]
+    faces = doc["accessors"][prim["indices"]]
+    fmt = {5123: "<HH", 5125: "<II"}[faces["componentType"]]
+    offset = bin_offset + doc["bufferViews"][faces["bufferView"]]["byteOffset"]
+    tampered = bytearray(glb)
+    first, second = struct.unpack_from(fmt, glb, offset)
+    struct.pack_into(fmt, tampered, offset, second, first)
+    (tmp_path / f"{case['id']}-Main.glb").write_bytes(tampered)
+    with pytest.raises(AssertionError, match="viewer surface differs from the saved IFC Body"):
+        verify(tmp_path, tmp_path)
     case["archive_sha256"] = "0" * 64
     with pytest.raises(ValueError, match="digest mismatch"):
         export(tmp_path, case, tmp_path)

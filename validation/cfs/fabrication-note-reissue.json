@@ -1,0 +1,370 @@
+{
+  "scope": "Fresh native physical exports and independent replays after correcting the blanket fabrication note. The previous uncompressed handoff was streamed with exactly one allowed byte-string replacement and compared to every byte of the new uncompressed handoff. Results and section, bearing and clip schedules were also independently verified.",
+  "previous_source_revision": "b06e37ed4c35cc64593aaefd1b26333a93400910",
+  "retained_source_members": 68363,
+  "unchanged_fitted_wall_joints": 24632,
+  "native_loads_and_capacity_recalculated_and_compared": true,
+  "all_replay_gates_pass": true,
+  "cases": [
+    {
+      "case": "IN_CFS_Ex1",
+      "issued": {
+        "previous_handoff_sha256": "ef6782f94ebcb30dcbc490b75f7dc7942c70142b87f0ec6ceae5fe10983383f2",
+        "reissued_handoff_sha256": "ab51fe199f7cb08bb46759916240e536bec1b157f62c580f16cbbac75b454a14",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "754c073c9266c37596ce44cd4182326ff4f891788483774a06ee967b3fa11141",
+        "reissued_handoff_sha256": "f84f2e995a2ab3fb7f86189717c9c981ae43f59c6a3e05197165992498b2413d",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "0a1812524cce1b6c0f5c5463f38aede849eb567e0ff1982d97d9bf01371f020d"
+    },
+    {
+      "case": "IN_CFS_Ex2",
+      "issued": {
+        "previous_handoff_sha256": "be4c81162db0387fe525cacad3f2870f0f82e7042c1f0118af6f3255b11e5d6a",
+        "reissued_handoff_sha256": "ad19a05ce6d8af1eb3e4574c2ca0e4d18ea4e57e9cca32f92a28871d2fd1c873",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "f1510a8e055ee9f385b5788ab5cc74032b868c55fab61d5fc18e8db68c0c6f77",
+        "reissued_handoff_sha256": "992f4a9a8a4dcb5722a11193b434fb3a09086378ee224795466d18e1960c4148",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "c55d11d8f3821f2ca4c193af091f53d31505ec8c63d5659c4502530aa54e7cb7"
+    },
+    {
+      "case": "IN_CFS_Ex3",
+      "issued": {
+        "previous_handoff_sha256": "717721a25d5220dc42456635ae952077dd6c896a94329c2ca60b68d5c69b58a6",
+        "reissued_handoff_sha256": "3575b30d7326bc7d886c787828d139686772c81773ca260834f70ca86bbc6ef1",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "f5a25ece236813f2ded82cc6d7ef5df47041752b26d16c72fa4e0b4bc46754e8",
+        "reissued_handoff_sha256": "5464748c6f55d6a8f76ee5f110f2d1e0e9b416bc8e78e474b9b94a0f8d6fc509",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "132e1e48549d5f0a7f0cecfcdfff8982854565bf8cc856c9baef5a52f95b74a5"
+    },
+    {
+      "case": "IN_CFS_Ex4",
+      "issued": {
+        "previous_handoff_sha256": "5a003866f077d027a579a993a00fd7204598f58a75f9aec29fda33d0e6557081",
+        "reissued_handoff_sha256": "3d283d9914c2e9fdf2d953c98ad0b2b5b5c00b00f8830528150d83f50b1b862c",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "69928d9aef9637ef44c6650dc5e53e6e04254be9c7cfa327aaa5d8281a7765b5",
+        "reissued_handoff_sha256": "129cabd3aa4930c57062153afdf0061d3aa32adedbebb69f3375e7ce35a80bac",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "76b250121553a350060e9f6c1f3c81f933f417fd581e5b073e10531ea457be53"
+    },
+    {
+      "case": "IN_CFS_Ex5",
+      "issued": {
+        "previous_handoff_sha256": "299ff8fa8b0d49c1311f939bc9597a7738e0c3a32972760ef65a832c3ab7c76d",
+        "reissued_handoff_sha256": "fd1d0673d7a0638956882ee4826b6318054c824a4457f5b2a76aed200236f575",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "e5336900a9a4419d3450ccdcfd9b6fd845fceed08f32371d8a2fe32835b193b3",
+        "reissued_handoff_sha256": "d25c1e0a905dce88dfc537a3fbfe860d454448edfe2255d9d040c229c9f96fc3",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "6afd4ccfec5da72113a5fb3f99a746347fcba8e188c0967a14e31fceb7c57b81"
+    },
+    {
+      "case": "IN_CFS_Ex6",
+      "issued": {
+        "previous_handoff_sha256": "c2ce8bc0e4ac672e0f7004f83a002ba74f6ff7e069252886e98080364338b430",
+        "reissued_handoff_sha256": "e14dd1a458d357252792deec5cd222f86cf5a83e92370df5b827f203f35fd214",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "e7d6dc5eb1cf033da80872f249703b7bd00800280c2891f2635bc48ded3d6c50",
+        "reissued_handoff_sha256": "ce5e7d81d78d6e8a86747133a0a3b6cb99cc5ecf5a0f80c79602e5349a78c008",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "e45cdaa36f0565708a03f7a3446dc497d869d607285dfa09ab9c5f333be7bb57"
+    },
+    {
+      "case": "IN_CFS_Ex7",
+      "issued": {
+        "previous_handoff_sha256": "5baa980f8576053ffc1c82cdab2d09a8808d16244d7c030ceb08c7a285a92dec",
+        "reissued_handoff_sha256": "889db4a5eb88aba80ab17848bf89a505b27ccd061bd7e1bb3f97a9ea945e77d7",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "6156db165be8bfda8590e96379f686ca3836ee2e6eb68d984d25460ba70721d5",
+        "reissued_handoff_sha256": "ef9cdc632b0474a69212838057da6128a572369a86d16c914935600a169f503e",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "186e69be7fb9d6ed510fdad9e45d77508252abac5760afd0c5e1ca887f41f0a2"
+    },
+    {
+      "case": "IN_CFS_Ex8",
+      "issued": {
+        "previous_handoff_sha256": "548475f2a172f88d7d2cc9a4d0b17459e73ab5f7d003696b38df3ad7d43bdc73",
+        "reissued_handoff_sha256": "e3a987828fd3da226c10b57e2ef2f902ede583474d04088bce7e678519f3a326",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "53932e3a4641b5d6b5a1cd1c5d613be1a19d0d6b01f14009c2b2ad98de60caf8",
+        "reissued_handoff_sha256": "c59c974772a88b3f56e76b4f682b0c34fea4d21697ea5e23e49cbf4fe114afbe",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "12a1bf8a23011e4ff289f44114d4d37f5b075afe493d1e65ff07024d5b7b26d7"
+    },
+    {
+      "case": "IN_CFS_Ex9",
+      "issued": {
+        "previous_handoff_sha256": "0a239ad02676d4234c92f56f536e156c3d22fbd7d5a7cfe9738386329fb7b515",
+        "reissued_handoff_sha256": "c4d82fc722812797f64f0943fd4d9e23f96b3045a0479c718357bb8aa3e39e4c",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "c658975f2271735b091bba1f9782ca203ac3d53e796e551b1a181d5f1842c930",
+        "reissued_handoff_sha256": "9c257eee505182cd55475a72319bdbc9a727a0d709717a5b120fba3a66868c6f",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "23c3c84fc9b54e9067286e1262e5fad90a7e1fa1712bf3628dacd5ed6ced7836"
+    },
+    {
+      "case": "IN_CFS_Ex10",
+      "issued": {
+        "previous_handoff_sha256": "c9553463ce281ea8e23df51eec85e935e8757863e3ff542cbcfe7669c96e768a",
+        "reissued_handoff_sha256": "f81567bc1e77aec8693c61f35c9cd9c9fb3209694747bc7a68844321b97a6b2c",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "68062363cbc566639e575fe6c1215fe4b66328b2735e521bef9f0321319b0bdf",
+        "reissued_handoff_sha256": "297dfd3ab0a9384d2c8dd43571ca7641563a1b4df625827b5fbad84751a58d62",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "d9525f15aff7c88b31f8fbf8011a9e3d543380986e49c5076acb0bc511bb0c45"
+    },
+    {
+      "case": "IN_CFS_Ex11",
+      "issued": {
+        "previous_handoff_sha256": "e303473b526fef8ac2dea04d49d91dad2ca3abcac637c347668166e6d6a10a4c",
+        "reissued_handoff_sha256": "ae1261798a3e3233624e164bf11a2243cc161994ec1ad079f2fa92cb0b1e496f",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "9dd9d2b426934e253d7905f196f6b5321615bf6c579a8a6f3b267dafc28a874e",
+        "reissued_handoff_sha256": "d612631b6ce9c4b269f89ef3e7c29c91dd4f4ecf47edc5b9a5ddd49e3075be00",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "5082e5b7bd610a9cb35c98939f22858e4f41efa16bb214e0052148981917e1db"
+    },
+    {
+      "case": "IN_CFS_Ex12",
+      "issued": {
+        "previous_handoff_sha256": "b791e0faf5cd0e8989ceb4f145257f5092adbae78ed7e82fd4522fee5164f89a",
+        "reissued_handoff_sha256": "41ed1eed60d9b065a382eda8a8e54dd5204434b9173bec0ae427adb75ee7f2f7",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "fd6f47c0cffb1cef9386a51af76fd92b4cd687ae85ba0fead75d1ecc34110571",
+        "reissued_handoff_sha256": "7896f524c22afd5efd5a01f2068357c89e5882a6c5027e6dd53657799dd77cf2",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "29978896ec8cb64fc309a590c7b585c2b6aefc460a0ac419efb5155730e7d3ee"
+    },
+    {
+      "case": "IN_CFS_Ex13",
+      "issued": {
+        "previous_handoff_sha256": "e0850a42377b6ffcd9af9b6941c75cab44844c1e778ba5611980d04f16712661",
+        "reissued_handoff_sha256": "21a3011eaf4e69861314d856ca666e1a8f9ae51a9a17346f6e54b6cbee623e9f",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "3eab457fdec877e0b378efb45a384f33c0541c53ce45713feafb1e8a1c481f78",
+        "reissued_handoff_sha256": "242d94e1aaba29a0e469f81677973c148189ad3d79a45ffcfc2ea3c31b795efb",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "83b3a51878fefb632588c7357dc9aaa009695fcb1db77add643f67594f802679"
+    },
+    {
+      "case": "IN_CFS_Ex14",
+      "issued": {
+        "previous_handoff_sha256": "0a7490b223fba001da5be82ffcbbded70debdad9f95366c39f9df723f60136ea",
+        "reissued_handoff_sha256": "6a1726ca271997a248f10c4b29f4974a7d670549910f19250596c88ed965ea3a",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "2ab34adb2d548858ca90048060948c6a4f25061f1e43ebcf8a36ce75741d9f2e",
+        "reissued_handoff_sha256": "8a2c3fd33bedd7e51a474aabe667f31a95a1fcb1702d720350f47d198c3f12cc",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "7968975d6a1fff006cf5d52baf91fee9d996f1473fd9b9fd244f085647603a87"
+    },
+    {
+      "case": "IN_CFS_Ex15",
+      "issued": {
+        "previous_handoff_sha256": "efefbd0a12abdb5ec0436dcc2dc4c91c4535062e3879f4884d37b46f18ef6501",
+        "reissued_handoff_sha256": "9131f0bdd7a8a62341b24e412a653620063ff7c7aeecfcde33813aa532dfb6bb",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "replay": {
+        "previous_handoff_sha256": "47972dd1d1f672385806787210817ffc284f830ba33e70e4c1d40638c7b1075a",
+        "reissued_handoff_sha256": "f7f9d31784b2dec26565d1f25169ad0f6309f372908dfbbeeda140f9f01b7d6a",
+        "one_assumption_replaced": true,
+        "all_other_handoff_bytes_identical": true,
+        "all_other_result_fields_identical": true,
+        "bearing_and_connection_schedules_identical": true,
+        "real_native_sidecar_rehashed": true
+      },
+      "contradictory_blanket_preparation_statements": [],
+      "permanent_load_application_and_capacity_identical": true,
+      "native_weight_package_sha256": "75d03e1987b9b31b0f4304107ce12844eb03bb4b104f9c4c6e7459b8de888294"
+    }
+  ]
+}

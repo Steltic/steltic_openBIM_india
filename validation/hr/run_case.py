@@ -88,7 +88,11 @@ def main():
         print(f'{name} {args.phase}',flush=True)
         configs={}; failures={}
         for u in case.units:
-            try: configs[u.name]=make(case,u,args.corpus)
+            try:
+                configs[u.name]=make(case,u,args.corpus)
+                if number==5 and args.phase in ('all','native','preflight'):
+                    from solar_native import records as prepare_purlin_records
+                    prepare_purlin_records(configs[u.name],args.cfs,jobdir)
             except Exception:
                 failures[u.name]=traceback.format_exc()
         summary={'case':name,'brief_file':'test_buildings/'+src.name,'brief_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),
@@ -118,7 +122,11 @@ def main():
                                 for a,b in zip(names,names[1:])]
                         result=pipeline.design_units(name,configs,joints=joints)
                     else:
-                        result=pipeline.design_and_report(name,configs['Main'])
+                        if number==5:
+                            from solar_native import calculate as calculate_retrofit
+                            result=calculate_retrofit(pipeline,name,configs['Main'],jobdir)
+                        else:
+                            result=pipeline.design_and_report(name,configs['Main'])
                         if number==15:
                             from pune_ebf import verify_full_imposed
                             verify_full_imposed(name,configs['Main'],jobdir)

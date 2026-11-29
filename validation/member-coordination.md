@@ -1,4 +1,6 @@
-# India IFC member coordination
+# India IFC member coordination before the coordinated design reissue
+
+This review records the original geometry corrections through commit `f18e3566b7f5395fcf059b30e3cd9be2dfd6fda3`. The subsequent coordinated reissue compares both revisions for every building. [Current building-by-building changes](coordination-reissue.md)
 
 The baseline at `e5a9cb09a9ec2b91ec9f0e56632448d32281db67` contained 322,562 intersecting member pairs across all 36 issued IFC4 files. The 21 hot-rolled buildings accounted for 95,753 pairs and the 15 cold-formed buildings for 226,809. The audit covered 103,203 placed beams, columns and structural members.
 
