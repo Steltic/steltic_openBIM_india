@@ -66,6 +66,10 @@ def test_saved_body_fits_twin_fins_and_audit_catches_replaced_body(tmp_path):
     assert cert["artifact_status"] == "pass", cert["findings"]
     assert cert["member_coordination"] == "clear"
     assert cert["readback"]["ifc"]["plate_fitted_ends"] == 1
+    register = json.loads((folder/"drawing_register.json").read_bytes())
+    end, = register["fitted_end_planes"]
+    assert (end["member"], end["end"], end["plates"]) == ("B", 0, ["P1", "P2"])
+    assert end["station_mm"] == pytest.approx(50) and end["fitted_axis_mm"] == pytest.approx(950)
     path = folder/"model.ifc"
     model = ifcopenshell.open(str(path))
     beam, = model.by_type("IfcBeam")

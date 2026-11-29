@@ -72,6 +72,17 @@ def test_issued_solid_instances_keep_panel_voids_and_source_identity(tmp_path):
         volumes[o["name"]] = abs(np.sum(tri[:, 0] * np.cross(tri[:, 1], tri[:, 2])) / 6)
     assert volumes["W2"] == pytest.approx(6 * 3.8 * 0.004, rel=1e-5)
     assert volumes["W1"] == pytest.approx((6 * 3.8 - 1.2 * 1.95) * 0.004, rel=1e-5)
+    # Reversing one triangle preserves the bounding box, profile and recorded IFC hash.
+    prim = doc["meshes"][0]["primitives"][0]
+    faces = doc["accessors"][prim["indices"]]
+    fmt = {5123: "<HH", 5125: "<II"}[faces["componentType"]]
+    offset = bin_offset + doc["bufferViews"][faces["bufferView"]]["byteOffset"]
+    tampered = bytearray(glb)
+    first, second = struct.unpack_from(fmt, glb, offset)
+    struct.pack_into(fmt, tampered, offset, second, first)
+    (tmp_path / f"{case['id']}-Main.glb").write_bytes(tampered)
+    with pytest.raises(AssertionError, match="viewer surface differs from the saved IFC Body"):
+        verify(tmp_path, tmp_path)
     case["archive_sha256"] = "0" * 64
     with pytest.raises(ValueError, match="digest mismatch"):
         export(tmp_path, case, tmp_path)

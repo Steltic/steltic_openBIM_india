@@ -7,6 +7,8 @@ import numpy as np
 import pymupdf
 
 from .audit_details import check_detail
+from .end_fits import connection_fits
+from .geometry import frame
 
 
 POINT_TOL = .12
@@ -22,7 +24,9 @@ def schedule_rows(page, kind):
     headings = {s["text"]:s["origin"][0] for s in spans if 130 < s["origin"][1] < 160}
     titles = {"checks":["Check ID","Calculation or open item","Status","Utilization","Source reference"],
               "members":["Mark","Role","Start section","End section if tapered","Material","Count","Min length (mm)","Max length (mm)"],
-              "preparation":["Member occurrence","Start cutback (mm)","End cutback (mm)","Physical length (mm)","Operations","Set-out"],
+              "preparation":["Member occurrence","Start cutback (mm)","End cutback (mm)",
+                             "Stock length (mm)" if "Stock length (mm)" in headings else "Physical length (mm)","Operations","Set-out"],
+              "fits":["Member occurrence","End","Joint","Receiving plates","Inward normal X, Y, Z","Axis station (mm)","Fitted axis length (mm)"],
               "machining":["Set-out","Operation","Tool","Diameter or depth (mm)","Local X, Y, Z (mm)"]}[kind]
     starts = [headings[t] for t in titles] + [page.rect.width-45]
     cols = [[] for _ in titles]
@@ -33,12 +37,13 @@ def schedule_rows(page, kind):
                 if a-.5 <= x < b-.5:
                     cols[i].append((y,span["text"].strip()))
                     break
-    anchor = cols[2] if kind == "checks" else cols[1] if kind in ("preparation","machining") else cols[0]
+    anchor = cols[2] if kind == "checks" else cols[1] if kind in ("preparation","machining","fits") else cols[0]
     starts_y = sorted(y for y,t in anchor if kind != "checks" or normal(t) in ("pass","fail","review"))
     result = {}
     for lo, hi in zip(starts_y, starts_y[1:]+[page.rect.height-124]):
         cells = ["".join(t for y,t in sorted(column) if lo-.4 <= y < hi-.4) for column in cols]
-        result[(cells[0],cells[1]) if kind=="machining" else cells[0]] = cells
+        key = tuple(cells[:3]) if kind == "fits" else (cells[0],cells[1]) if kind=="machining" else cells[0]
+        result[key] = cells
     return result
 
 
@@ -111,7 +116,7 @@ def audit_pdf(source, path, register, expect):
     represented = [occ for d in details.values() for occ in d["occurrences"]]
     expect(Counter(represented)==Counter(joints.keys()),"connection detail occurrence coverage","register")
     detail_edges = 0
-    tables = {"checks": {}, "members": {}, "preparation":{}, "machining":{}}
+    tables = {"checks": {}, "members": {}, "preparation":{}, "machining":{}, "fits":{}}
     banner = {"pass":"source checks pass / design coordination", "review":"design review / coordination candidate",
               "fail":"design fail / coordination candidate"}[register["design_status"]]
     drawn_lines = measured = raster_pages = 0
@@ -211,6 +216,33 @@ def audit_pdf(source, path, register, expect):
         dc = check.get("utilization")
         expect(cells and cells[2].lower() == check["status"] and
                (cells[3]=="-" if dc is None else abs(float(cells[3])-dc)<=.000051), "printed calculation decision and value",check["id"])
+    if register.get("schema_version") == "1.1" or "fitted_end_planes" in register:
+        expected = set()
+        recorded = {(row["member"], row["end"], row["joint"]):row for row in register.get("fitted_end_planes", [])}
+        for member_id, fits in connection_fits(source).items():
+            member = members[member_id]
+            axes = np.array(frame(member["start"], member["end"], member.get("ref_direction")))
+            origin = np.array(member["start"])
+            length = np.linalg.norm(np.subtract(member["end"], origin))
+            start, finish = member.get("end_cutbacks_mm", (0.,0.))
+            stations = [np.dot(f.inward, np.subtract(f.point, origin)) / np.dot(f.inward, axes[2]) for f in fits]
+            axis_start = max([start] + [s for f,s in zip(fits,stations) if f.end == 0])
+            axis_finish = min([length-finish] + [s for f,s in zip(fits,stations) if f.end == 1])
+            for f,station in zip(fits,stations):
+                end = "Start" if f.end == 0 else "Finish"
+                keys = (member_id,end,f.joint)
+                expected.add(keys)
+                row = recorded.get((member_id,f.end,f.joint))
+                cells = tables["fits"].get(keys)
+                values = [*(axes @ f.inward), station, axis_finish-axis_start]
+                expect(row and row["plates"] == list(f.plates) and
+                       np.allclose([*row["inward_local"],row["station_mm"],row["fitted_axis_mm"]],values,rtol=0,atol=1e-7),
+                       "fitted drawing register against connection plane", keys)
+                expect(cells and cells[3].replace(" ","") == ",".join(f.plates) and
+                       np.allclose([float(v) for v in [*cells[4].split(","),*cells[5:7]]], values,rtol=0,atol=.00006),
+                       "printed receiving plate, end plane and fitted axis length", keys)
+        expect(expected == set(tables["fits"]) and len(recorded) == len(expected),
+               "complete fitted end schedule","M-004")
     for m in members.values():
         if not (m.get("member_voids") or m.get("end_cutbacks_mm")):
             continue

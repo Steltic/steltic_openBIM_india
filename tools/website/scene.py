@@ -7,6 +7,7 @@ separate. Fabrication hardware is available in the linked full IFC download.
 
 import argparse
 from collections import defaultdict
+from contextlib import contextmanager
 import gzip
 import hashlib
 import json
@@ -83,6 +84,7 @@ def geometry(model, representatives):
     settings = ifcopenshell.geom.settings()
     settings.set("mesher-linear-deflection", 0.001)
     settings.set("use-world-coords", False)
+    settings.set("context-identifiers", ["Body"])
     iterator = ifcopenshell.geom.iterator(settings, model, 2, include=representatives)
     result = {}
     if iterator.initialize():
@@ -208,8 +210,8 @@ class Glb:
         scratch.replace(target)
 
 
-def export(root, case, out):
-    handoff = read_handoff(root, case)
+@contextmanager
+def issued_ifc(root, case):
     archive = root / case["archive"]
     if digest(archive) != case["archive_sha256"]:
         raise ValueError(f"Issued archive digest mismatch for {case['id']}")
@@ -219,7 +221,12 @@ def export(root, case, out):
             shutil.copyfileobj(source, target)
         if digest(model_path) != case["sha256"]["model.ifc"]:
             raise ValueError("Issued IFC digest mismatch")
-        model = ifcopenshell.open(str(model_path))
+        yield ifcopenshell.open(str(model_path))
+
+
+def export(root, case, out):
+    handoff = read_handoff(root, case)
+    with issued_ifc(root, case) as model:
         records = defaultdict(list)
         representatives = {}
         parents = {}
