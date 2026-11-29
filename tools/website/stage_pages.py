@@ -226,6 +226,8 @@ def report_header(case, row, destination, directory, val, companion, revision, b
     delta = case.get("coordination_delta")
     if delta:
         sections.append(f"Compared with the previous IFC, {delta['cleared']:,} member pairs cleared and {delta['added']:,} new pairs intersect. {delta['held_for_bearing']:,} proposed end cuts were withheld to preserve bearing and {delta['held_for_fin_support']:,} lack a verified fin receiving face.")
+        if delta["larger"]:
+            sections.append(f"{delta['larger']:,} previously intersecting pairs now share more steel volume. These interfaces require redetailing before installation.")
         if delta["outstanding_role_pairs"]:
             group = delta["outstanding_role_pairs"][0]
             a,b = group["example"]["members"]
