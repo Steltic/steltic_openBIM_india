@@ -153,7 +153,7 @@ def test_beam_stop_preserves_a_direct_joist_bearing():
     assert len(connection_fits(data)["B"]) == 1
 
 
-def test_delivery_exit_signals_unresolved_pairs_and_preserves_review_evidence(tmp_path):
+def test_delivery_exit_signals_unresolved_pairs_and_preserves_review_evidence(tmp_path, monkeypatch):
     from steltic_openbim_india.__main__ import main
 
     data = fin_joint()
@@ -164,3 +164,12 @@ def test_delivery_exit_signals_unresolved_pairs_and_preserves_review_evidence(tm
     assert main(["deliver",str(source),"--output",str(tmp_path/"review"),"--for-review"]) == 0
     report = json.loads((tmp_path/"review/certificate.json").read_bytes())
     assert report["member_issue_hold"] and report["member_coordination"] == "hold"
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1]/"tools"))
+    from inspect_issued_model import inspect
+    model = tmp_path/"review/model.ifc"
+    cert = tmp_path/"review/certificate.json"
+    assert inspect(source,model,cert)["member_pairs"] == 1
+    report["readback"]["ifc"]["member_intersections"]["pairs"][0][-1] *= .5
+    cert.write_text(json.dumps(report))
+    with pytest.raises(ValueError,match="overlap .* differs"):
+        inspect(source,model,cert)
