@@ -1,6 +1,6 @@
 {
   "native_design_baseline": "Steltic/steltic_CFS_india@6e43e5839a84358a6a23356b2de4d59ab914a38b",
-  "procedure": "Independent local jobs reconstructed by run_native.py, bound and fitted by export_case.py, checked by verify_replay.py.",
+  "procedure": "The frozen native job documents were exported using the revised wall detailing. Separate private native jobs were rebuilt with run_native.py, exported with export_case.py and compared by verify_replay.py. The additional comparisons checked retained analytical workpoints, profiles, old joints, physical pin paths, physical receiver sections and new clip clearance.",
   "compared": [
     "schema_version",
     "project",
@@ -29,7 +29,10 @@
     "installed_bearings",
     "bearing-samples.json",
     "native file SHA-256 bindings",
-    "portable handoff / native sidecar SHA-256"
+    "portable handoff / native sidecar SHA-256",
+    "wall-guides.json",
+    "girt-clips.json",
+    "wall interface receiver/core and through-bore geometry"
   ],
   "numeric_tolerance": {
     "relative": 1e-08,
@@ -42,180 +45,810 @@
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "357a284684ff0933e21bbfd52d1b9b074013cf150327eb52a6a0b1043e43895f",
-      "independent_replay_handoff_sha256": "b8aef7f2972e40488a8eb2c238a51e181bf418cd48df9fca50f710e5f99b2547",
+      "issued_handoff_sha256": "ef6782f94ebcb30dcbc490b75f7dc7942c70142b87f0ec6ceae5fe10983383f2",
+      "independent_replay_handoff_sha256": "754c073c9266c37596ce44cd4182326ff4f891788483774a06ee967b3fa11141",
       "issued_native_calc_sha256": "bb223747117093818b29ef7a0c64c17efe40c3467a6d72b571888042ec92e2d8",
-      "independent_native_calc_sha256": "a49b73a542fdc8de112e75b11a34ef694fedf9a21ac5b4a3d563a56fa668a9f2",
+      "independent_native_calc_sha256": "6116ed180082858d57884aa6ea31b9e9dba6f4378ace30604c079f651057ac9d",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 556,
+      "revised_physical_members": {
+        "girt": 48
+      },
+      "fitted_wall_interfaces": 96,
+      "checked_coaxial_web_bores": 192,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 384,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 159.735,
+        "max_clip_steel_kg": 1.716,
+        "new_clip_steel_weight_kN": 1.567
+      },
+      "stud_end_disposition": {
+        "stud_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "girt_end_disposition": {
+        "girt_ends": 96,
+        "fitted": 96,
+        "holds": {}
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex2",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "69a1dde85134f43465a7b9a9b5b0004196460b9fcdadcb1ba1902c542df76af8",
-      "independent_replay_handoff_sha256": "381d0643e57820de01981d00855dc21c437666781f0d02778472546562307fa2",
+      "issued_handoff_sha256": "be4c81162db0387fe525cacad3f2870f0f82e7042c1f0118af6f3255b11e5d6a",
+      "independent_replay_handoff_sha256": "f1510a8e055ee9f385b5788ab5cc74032b868c55fab61d5fc18e8db68c0c6f77",
       "issued_native_calc_sha256": "785cbdd7ab17e1090f2e5c22f736169cbb6684fa63dca01d9bed3bf4f0783b4b",
-      "independent_native_calc_sha256": "da24e4ae8b20abefa5d9933f67d819fc7f80d5cded90d16bfde062ddc296f8cc",
+      "independent_native_calc_sha256": "e47a379678ac8906a67493c9160c0e7eefd705bc81ba37452a87c38e813474d4",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 1924,
+      "revised_physical_members": {
+        "girt": 190
+      },
+      "fitted_wall_interfaces": 380,
+      "checked_coaxial_web_bores": 760,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 1520,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 253.268,
+        "max_clip_steel_kg": 0.695,
+        "new_clip_steel_weight_kN": 2.485
+      },
+      "stud_end_disposition": {
+        "stud_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "girt_end_disposition": {
+        "girt_ends": 380,
+        "fitted": 380,
+        "holds": {}
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex3",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "35ef6390ac08ef995f132f2085d2893b9747c58849af3960a2f94197a3f77611",
-      "independent_replay_handoff_sha256": "35ef6390ac08ef995f132f2085d2893b9747c58849af3960a2f94197a3f77611",
+      "issued_handoff_sha256": "717721a25d5220dc42456635ae952077dd6c896a94329c2ca60b68d5c69b58a6",
+      "independent_replay_handoff_sha256": "f5a25ece236813f2ded82cc6d7ef5df47041752b26d16c72fa4e0b4bc46754e8",
       "issued_native_calc_sha256": "694637997ce0c86f88e824b0573b4ff2855e497650136609deac6f2f8171769c",
-      "independent_native_calc_sha256": "694637997ce0c86f88e824b0573b4ff2855e497650136609deac6f2f8171769c",
+      "independent_native_calc_sha256": "5d433077a008841c2423cc06bef3fde59140eae05754ffd8d7ac2b081d401478",
       "native_source_files_rehashed": 7,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 813,
+      "revised_physical_members": {
+        "girt": 15
+      },
+      "fitted_wall_interfaces": 25,
+      "checked_coaxial_web_bores": 50,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 100,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 17.802,
+        "max_clip_steel_kg": 0.734,
+        "new_clip_steel_weight_kN": 0.175
+      },
+      "stud_end_disposition": {
+        "stud_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "girt_end_disposition": {
+        "girt_ends": 120,
+        "fitted": 25,
+        "holds": {
+          "another member, hardware or envelope at the cleat": 95
+        }
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex4",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "16325fdfd1a1351ce613a13544015333a832a147825bb65e429434e75b745f5c",
-      "independent_replay_handoff_sha256": "bd695c767a322083b950e2dd93569ac86c4a1d29cdc3b247074ccb2d00dad012",
+      "issued_handoff_sha256": "5a003866f077d027a579a993a00fd7204598f58a75f9aec29fda33d0e6557081",
+      "independent_replay_handoff_sha256": "69928d9aef9637ef44c6650dc5e53e6e04254be9c7cfa327aaa5d8281a7765b5",
       "issued_native_calc_sha256": "ccbbd2f436b0a2958f1cc7b5585b9fbc794c67046eda5230b6ba9998a36088b9",
-      "independent_native_calc_sha256": "58f98593b91ab3c68031429069f0f2777b5d6737c3296ae3cc05324494d1650d",
+      "independent_native_calc_sha256": "2d6982ef8eb39a101301bdbd9c012a8809403088db330edbbfcbb08500931534",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 1062,
+      "revised_physical_members": {
+        "stud": 224,
+        "girt": 76
+      },
+      "fitted_wall_interfaces": 399,
+      "checked_coaxial_web_bores": 798,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 1596,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 326.765,
+        "max_clip_steel_kg": 1.277,
+        "new_clip_steel_weight_kN": 3.206
+      },
+      "stud_end_disposition": {
+        "stud_ends": 602,
+        "fitted": 272,
+        "ends": {
+          "head": 224,
+          "foot": 48
+        },
+        "holds": {
+          "full single receiving flange unavailable": 210,
+          "another member, part or panel in clip envelope": 120
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 152,
+        "fitted": 127,
+        "holds": {
+          "another member, hardware or envelope at the cleat": 25
+        }
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex5",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "643008ad33a1d7a52c23387cb7043d80d8b9aa0de9fa92978877f40ea05f9baa",
-      "independent_replay_handoff_sha256": "f7340cb39db06731594ab85ebced1c6efea52ddfcf8ecc15ebdcdee58d4f0b4e",
+      "issued_handoff_sha256": "299ff8fa8b0d49c1311f939bc9597a7738e0c3a32972760ef65a832c3ab7c76d",
+      "independent_replay_handoff_sha256": "e5336900a9a4419d3450ccdcfd9b6fd845fceed08f32371d8a2fe32835b193b3",
       "issued_native_calc_sha256": "fc53a993a3cd0f21fb3f4710b197bb46a0ac4602684d9c45291c3352f03a8a83",
-      "independent_native_calc_sha256": "9d9d287a15e7915c990c8dc0f75dd1626d8db2e602a57accc170e387bfd914e6",
+      "independent_native_calc_sha256": "35ec3d9d94d26e1f0377b9af623e19d696e1fc736b006046f189d465a9b5d13e",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 3036,
+      "revised_physical_members": {
+        "stud": 369,
+        "girt": 231
+      },
+      "fitted_wall_interfaces": 732,
+      "checked_coaxial_web_bores": 1464,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 2928,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 326.802,
+        "max_clip_steel_kg": 0.6,
+        "new_clip_steel_weight_kN": 3.206
+      },
+      "stud_end_disposition": {
+        "stud_ends": 2388,
+        "fitted": 371,
+        "ends": {
+          "head": 165,
+          "foot": 206
+        },
+        "holds": {
+          "full single receiving flange unavailable": 1265,
+          "another member, part or panel in clip envelope": 752
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 1204,
+        "fitted": 361,
+        "holds": {
+          "full clip root on an accessible column face unavailable": 518,
+          "another member, hardware or envelope at the cleat": 325
+        }
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex6",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "92d71a4d9c41fb69c79fabd4833314e4c8a22dc32be7fdb19293628b6ff449b9",
-      "independent_replay_handoff_sha256": "8bb9706397fa42ffcb917b38ea304d70ab92f39773131aadcf563c53d3542fca",
+      "issued_handoff_sha256": "c2ce8bc0e4ac672e0f7004f83a002ba74f6ff7e069252886e98080364338b430",
+      "independent_replay_handoff_sha256": "e7d6dc5eb1cf033da80872f249703b7bd00800280c2891f2635bc48ded3d6c50",
       "issued_native_calc_sha256": "495670fc12650a706e70244a0eea15297e0c130b7f7a6d1e245ca999bb76f6ac",
-      "independent_native_calc_sha256": "441d10524fe54ff6dbed6f1e2dd7b03d8238954f8f271f6478dc9f0e17133399",
+      "independent_native_calc_sha256": "577b54db21251170ef25b35795528d6e680ee56128924314134e4c745b28d8a8",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 2652,
+      "revised_physical_members": {
+        "stud": 944
+      },
+      "fitted_wall_interfaces": 1354,
+      "checked_coaxial_web_bores": 2708,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 5416,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 588.767,
+        "max_clip_steel_kg": 0.6,
+        "new_clip_steel_weight_kN": 5.776
+      },
+      "stud_end_disposition": {
+        "stud_ends": 2320,
+        "fitted": 1354,
+        "ends": {
+          "head": 944,
+          "foot": 410
+        },
+        "holds": {
+          "full single receiving flange unavailable": 526,
+          "another member, part or panel in clip envelope": 440
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex7",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "a0a641235de6381c66ef8d389627d5f90880bb63a46d95af3d38eb099334b188",
-      "independent_replay_handoff_sha256": "8040572a50e88dda7a7c2c3d7f4124a24e6dd3310b6f49948c168e2639937296",
+      "issued_handoff_sha256": "5baa980f8576053ffc1c82cdab2d09a8808d16244d7c030ceb08c7a285a92dec",
+      "independent_replay_handoff_sha256": "6156db165be8bfda8590e96379f686ca3836ee2e6eb68d984d25460ba70721d5",
       "issued_native_calc_sha256": "7dbfa695e9e7fd04571c38a2fbe79ec7308a80cd8c7680e256703a1270005b9a",
-      "independent_native_calc_sha256": "94e05c019bc6db682ba7abbc0c6e381dc5a9658b51cfc34be987ffc27ea6a511",
+      "independent_native_calc_sha256": "031cb0c270288ad15f2d2047bc0bbff088461a338a97f48f91561483d6c9e3fe",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 748,
+      "revised_physical_members": {
+        "stud": 272
+      },
+      "fitted_wall_interfaces": 416,
+      "checked_coaxial_web_bores": 832,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 1664,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 182.851,
+        "max_clip_steel_kg": 0.589,
+        "new_clip_steel_weight_kN": 1.794
+      },
+      "stud_end_disposition": {
+        "stud_ends": 800,
+        "fitted": 416,
+        "ends": {
+          "head": 272,
+          "foot": 144
+        },
+        "holds": {
+          "full single receiving flange unavailable": 156,
+          "another member, part or panel in clip envelope": 228
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex8",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "8e2c8c3059d86cd2728d26dd6b7492020bfb9db7233305f3e8bf5b8d80fe0fc9",
-      "independent_replay_handoff_sha256": "5ccaa452bdf70fa42b69f36642c35c5ed47208130918c539e93a24ee647684f5",
+      "issued_handoff_sha256": "548475f2a172f88d7d2cc9a4d0b17459e73ab5f7d003696b38df3ad7d43bdc73",
+      "independent_replay_handoff_sha256": "53932e3a4641b5d6b5a1cd1c5d613be1a19d0d6b01f14009c2b2ad98de60caf8",
       "issued_native_calc_sha256": "32f3e01e08285885803e1375fd93258b5c9c383a147878dffda2b54c96bc8345",
-      "independent_native_calc_sha256": "5b84c40c4c796a4e6ebf7fba99b5f6e21e4ae20b7e18112ec125c842d5d883f5",
+      "independent_native_calc_sha256": "cd8f381961eacb73551197568f745ca36cf80d1e707efaf1d06762cdeaf704b6",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 4719,
+      "revised_physical_members": {
+        "stud": 1328
+      },
+      "fitted_wall_interfaces": 1862,
+      "checked_coaxial_web_bores": 3724,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 7448,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 866.147,
+        "max_clip_steel_kg": 0.589,
+        "new_clip_steel_weight_kN": 8.497
+      },
+      "stud_end_disposition": {
+        "stud_ends": 3440,
+        "fitted": 1862,
+        "ends": {
+          "head": 1328,
+          "foot": 534
+        },
+        "holds": {
+          "full single receiving flange unavailable": 668,
+          "another member, part or panel in clip envelope": 910
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex9",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "fd5fd43b7d754a1134604aa5e87b41b43bee2dcf1338827b4e18c9ddc4b82c05",
-      "independent_replay_handoff_sha256": "9cc7adbfbb5ab72b8cb98b279e85e6855e156752c6a5b6ac20e9746f64600a38",
+      "issued_handoff_sha256": "0a239ad02676d4234c92f56f536e156c3d22fbd7d5a7cfe9738386329fb7b515",
+      "independent_replay_handoff_sha256": "c658975f2271735b091bba1f9782ca203ac3d53e796e551b1a181d5f1842c930",
       "issued_native_calc_sha256": "b6602c471e9122d740e2242e165304ad0d4e253591fdf9199bd1ffc8f5874ba9",
-      "independent_native_calc_sha256": "1f7e618f871c748ccd2908c95778723078823fe47f0b3a891832da1c04486842",
+      "independent_native_calc_sha256": "6ecd1ddb7cdea79084c3fe624a47459c5ab3ef7b1bcf405740450496b308ad79",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 5411,
+      "revised_physical_members": {
+        "stud": 1396
+      },
+      "fitted_wall_interfaces": 1844,
+      "checked_coaxial_web_bores": 3688,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 7376,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 798.288,
+        "max_clip_steel_kg": 0.589,
+        "new_clip_steel_weight_kN": 7.831
+      },
+      "stud_end_disposition": {
+        "stud_ends": 4312,
+        "fitted": 1844,
+        "ends": {
+          "head": 1176,
+          "foot": 668
+        },
+        "holds": {
+          "full single receiving flange unavailable": 1616,
+          "another member, part or panel in clip envelope": 852
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex10",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "b4cb606ba80e4d0828861cec67e36ce3b8cecb9b79297f287f57fad39c417e8e",
-      "independent_replay_handoff_sha256": "af9b595351009b31af82829e7424a43976396645fe67b4f6d99d3673469c27a4",
+      "issued_handoff_sha256": "c9553463ce281ea8e23df51eec85e935e8757863e3ff542cbcfe7669c96e768a",
+      "independent_replay_handoff_sha256": "68062363cbc566639e575fe6c1215fe4b66328b2735e521bef9f0321319b0bdf",
       "issued_native_calc_sha256": "26f5733b3e6a96d6944bafae8f8846e7048cba09745127be49a7a68fced62097",
-      "independent_native_calc_sha256": "ba2194882dd03e6b83af791efa388cec5e5559bd22761380a96f89c9840a7a80",
+      "independent_native_calc_sha256": "09a85cee9b8d920f21504d56ab84caac3c230ccbd06c984ea0e8a8e3017a3c58",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 2061,
+      "revised_physical_members": {
+        "stud": 680
+      },
+      "fitted_wall_interfaces": 1064,
+      "checked_coaxial_web_bores": 2128,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 4256,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 460.903,
+        "max_clip_steel_kg": 0.589,
+        "new_clip_steel_weight_kN": 4.521
+      },
+      "stud_end_disposition": {
+        "stud_ends": 1820,
+        "fitted": 1064,
+        "ends": {
+          "head": 680,
+          "foot": 384
+        },
+        "holds": {
+          "full single receiving flange unavailable": 308,
+          "another member, part or panel in clip envelope": 448
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex11",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "96d46fca06117a84fa8ae28f9c628d80f57bfdce7714b9573799ff56a2005551",
-      "independent_replay_handoff_sha256": "dbadafb49a9fa25633acb258df81514308d362c0a82099ecdadacef0907a7d90",
+      "issued_handoff_sha256": "e303473b526fef8ac2dea04d49d91dad2ca3abcac637c347668166e6d6a10a4c",
+      "independent_replay_handoff_sha256": "9dd9d2b426934e253d7905f196f6b5321615bf6c579a8a6f3b267dafc28a874e",
       "issued_native_calc_sha256": "7ccf285d62f592c5849642b1ddd338c62e2adea415988ff9b64db8c18f03ba27",
-      "independent_native_calc_sha256": "b50d7bc52141968cde906fac0972fdf3267dce972494ec1ab347a4f705a85ed7",
+      "independent_native_calc_sha256": "b0596bc513af9540a6fb7fcd54476beb474002b0ea3023c674baff8ac219f7f5",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 7458,
+      "revised_physical_members": {
+        "stud": 2140
+      },
+      "fitted_wall_interfaces": 3076,
+      "checked_coaxial_web_bores": 6152,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 12304,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 1407.624,
+        "max_clip_steel_kg": 0.589,
+        "new_clip_steel_weight_kN": 13.809
+      },
+      "stud_end_disposition": {
+        "stud_ends": 5120,
+        "fitted": 3076,
+        "ends": {
+          "head": 2140,
+          "foot": 936
+        },
+        "holds": {
+          "full single receiving flange unavailable": 836,
+          "another member, part or panel in clip envelope": 1208
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex12",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "7d8157ca4451faf70b7e10272ac1baa3545adc349d9519c3bd6082900c507650",
-      "independent_replay_handoff_sha256": "1da128cfcbbe2c7c6a3da4a2f7a8e65256f6c25eb071bd89c78e8bd467d32332",
+      "issued_handoff_sha256": "b791e0faf5cd0e8989ceb4f145257f5092adbae78ed7e82fd4522fee5164f89a",
+      "independent_replay_handoff_sha256": "fd6f47c0cffb1cef9386a51af76fd92b4cd687ae85ba0fead75d1ecc34110571",
       "issued_native_calc_sha256": "a754b25b10c0555960ba8cd37a72cd10fc85b1f0840097d1281babbbe2681674",
-      "independent_native_calc_sha256": "75434bb55bad45c90e16de73fe31719edeaef398c84d15ad71761ea6606a7be7",
+      "independent_native_calc_sha256": "7a9ff285ddc2a77971b56ebac0e662e7296c3a4d14303711907acae5c691fc97",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 3465,
+      "revised_physical_members": {
+        "stud": 1152
+      },
+      "fitted_wall_interfaces": 1912,
+      "checked_coaxial_web_bores": 3824,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 7648,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 694.688,
+        "max_clip_steel_kg": 0.483,
+        "new_clip_steel_weight_kN": 6.815
+      },
+      "stud_end_disposition": {
+        "stud_ends": 2904,
+        "fitted": 1912,
+        "ends": {
+          "head": 1152,
+          "foot": 760
+        },
+        "holds": {
+          "full single receiving flange unavailable": 440,
+          "another member, part or panel in clip envelope": 552
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex13",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "4127ef28da081978e896d2213e5525f1fad84a25db03daaf6e2fa811a896833e",
-      "independent_replay_handoff_sha256": "f56eb00a996fefe43b6d18c45a11687ca9810d1278bd151c88c9ce19ea952d36",
+      "issued_handoff_sha256": "e0850a42377b6ffcd9af9b6941c75cab44844c1e778ba5611980d04f16712661",
+      "independent_replay_handoff_sha256": "3eab457fdec877e0b378efb45a384f33c0541c53ce45713feafb1e8a1c481f78",
       "issued_native_calc_sha256": "d9e8420c6ae458a5bbf46eb3bf38d9e8515e3dc3f9c8e5660879d1028b23fb29",
-      "independent_native_calc_sha256": "ac815d31339dda5dfb155af2a36d9bcc64f1b485271bfbb25c5a3c8794186822",
+      "independent_native_calc_sha256": "7d6546117f04ae1d3581bc6811675b0cc9822c02c4edea3781de933da6ca059b",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 14138,
+      "revised_physical_members": {
+        "girt": 1638,
+        "stud": 1840
+      },
+      "fitted_wall_interfaces": 4668,
+      "checked_coaxial_web_bores": 9336,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 18672,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 1516.605,
+        "max_clip_steel_kg": 0.373,
+        "new_clip_steel_weight_kN": 14.878
+      },
+      "stud_end_disposition": {
+        "stud_ends": 8640,
+        "fitted": 1840,
+        "ends": {
+          "foot": 1840
+        },
+        "holds": {
+          "full single receiving flange unavailable": 1336,
+          "another member, part or panel in clip envelope": 5464
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 4816,
+        "fitted": 2828,
+        "holds": {
+          "another member, hardware or envelope at the cleat": 1988
+        }
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex14",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "c77716d6c7b5925b6180e215d2218445732ac871cf5c0b8ac2236bde1991aa84",
-      "independent_replay_handoff_sha256": "e5f149345f1ed5030d79f8aa48d96147e774297abebaf92f5e39865f78dd59dc",
+      "issued_handoff_sha256": "0a7490b223fba001da5be82ffcbbded70debdad9f95366c39f9df723f60136ea",
+      "independent_replay_handoff_sha256": "2ab34adb2d548858ca90048060948c6a4f25061f1e43ebcf8a36ce75741d9f2e",
       "issued_native_calc_sha256": "26f4f9ea9ec69bd873e5c4275d4a18fc494f4197118a8a2daaaa1614a3a56ad3",
-      "independent_native_calc_sha256": "4f25dc6d09805ecc302841104ec42bd4710d2902104cfe49ad153bee03521bf3",
+      "independent_native_calc_sha256": "7f88ba931afaafb150a336b7969e6601946e213704306446cb5defe141a2a414",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 9223,
+      "revised_physical_members": {
+        "stud": 2028
+      },
+      "fitted_wall_interfaces": 2976,
+      "checked_coaxial_web_bores": 5952,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 11904,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 1495.909,
+        "max_clip_steel_kg": 0.696,
+        "new_clip_steel_weight_kN": 14.675
+      },
+      "stud_end_disposition": {
+        "stud_ends": 6840,
+        "fitted": 2976,
+        "ends": {
+          "foot": 1116,
+          "head": 1860
+        },
+        "holds": {
+          "full single receiving flange unavailable": 440,
+          "another member, part or panel in clip envelope": 3424
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     },
     {
       "case": "IN_CFS_Ex15",
       "native_status": "complete",
       "gate_reasons": 0,
       "native_warnings": 0,
-      "issued_handoff_sha256": "52e933049c13fc9a008002d6a26dd9471084dfac83fc1a702d1025f33314927a",
-      "independent_replay_handoff_sha256": "a645295305fc17b9a4e53c4c860fcb6c2852986040940f385f6202eb90dba1d9",
+      "issued_handoff_sha256": "efefbd0a12abdb5ec0436dcc2dc4c91c4535062e3879f4884d37b46f18ef6501",
+      "independent_replay_handoff_sha256": "47972dd1d1f672385806787210817ffc284f830ba33e70e4c1d40638c7b1075a",
       "issued_native_calc_sha256": "2638c4fc1b6118997c44cbddb7fd5e97575110533bd249f8f0c719b30b195901",
-      "independent_native_calc_sha256": "be646f72bcb17c0a968f5d542976de48f14babbf0dbf8a658cba55c22d3a315e",
+      "independent_native_calc_sha256": "0bee962f0e742c0b28defd287945bd9befb33d724ecb223d6e4fa8a5064df98c",
       "native_source_files_rehashed": 12,
-      "passed": true
+      "passed": true,
+      "retained_source_members": 11097,
+      "revised_physical_members": {
+        "stud": 2736
+      },
+      "fitted_wall_interfaces": 3828,
+      "checked_coaxial_web_bores": 7656,
+      "overlap_between_new_clip_envelopes": 0,
+      "checked_receiving_weld_roots": 15312,
+      "modeled_added_attachment_mass": {
+        "new_clip_steel_kg": 2132.93,
+        "max_clip_steel_kg": 0.731,
+        "new_clip_steel_weight_kN": 20.924
+      },
+      "stud_end_disposition": {
+        "stud_ends": 7584,
+        "fitted": 3828,
+        "ends": {
+          "head": 2624,
+          "foot": 1204
+        },
+        "holds": {
+          "full single receiving flange unavailable": 984,
+          "another member, part or panel in clip envelope": 2772
+        }
+      },
+      "girt_end_disposition": {
+        "girt_ends": 0,
+        "fitted": 0,
+        "holds": {}
+      },
+      "native_fields_and_existing_joint_comparison": {
+        "member_ids": true,
+        "members_only_new_fits_and_holes": true,
+        "previous_joints": true,
+        "native_file_bindings": true,
+        "project": true,
+        "levels": true,
+        "grids": true,
+        "materials": true,
+        "profiles": true,
+        "panels": true
+      }
     }
-  ]
+  ],
+  "replay_native_checkout": "Steltic/steltic_CFS_india@80fb8ce41463069ba14630a2aae1fd7971723c40",
+  "totals": {
+    "retained_source_members": 68363,
+    "native_source_files_rehashed": 175,
+    "fitted_wall_interfaces": 24632,
+    "checked_coaxial_web_bores": 49264,
+    "checked_receiving_weld_roots": 98528,
+    "fitted_stud_ends": 20815,
+    "fitted_girt_ends": 3817
+  }
 }
