@@ -191,6 +191,33 @@ def test_undrilled_anchor_fails_on_paper_and_in_reopened_ifc(tmp_path):
     assert any(s["kind"]=="bolt_fit" for s in sheets)
 
 
+def test_saved_fillet_profiles_preserve_weld_preparation(tmp_path):
+    from shapely.geometry import Polygon
+    from steltic_openbim_india.audit_ifc import audit_ifc
+    from steltic_openbim_india.delivery import coordination_inputs
+    from steltic_openbim_india.ifc import write_ifc
+
+    data=fixture()
+    parts=data["connections"][0]["parts"]
+    fillet=next(p for p in parts if p["id"]=="WELD1")
+    parts.append(dict(fillet,id="WELD-SKEW",second_leg_x_mm=2.,second_leg_y_mm=5.))
+    parts.append(dict(fillet,id="WELD-FITTED",section_outline_mm=[[0.,0.],[6.,0.],[0.1,5.9],[0.,5.8]]))
+    validate(data)
+    target=tmp_path/"fillets.ifc"
+    write_ifc(data,"1"*64,target,*coordination_inputs(data))
+    model=ifcopenshell.open(str(target))
+    def outline(mark):
+        element=next(e for e in model.by_type("IfcFastener") if e.Tag==mark)
+        curve=element.Representation.Representations[0].Items[0].SweptArea.OuterCurve
+        return Polygon([p.Coordinates for p in curve.Points])
+    assert outline("WELD1").area==pytest.approx(18.)
+    assert outline("WELD-SKEW").area==pytest.approx(15.)
+    assert outline("WELD-FITTED").equals(Polygon(parts[-1]["section_outline_mm"]))
+    findings=[]
+    audit_ifc(data,target,"1"*64,lambda good,label,detail: None if good else findings.append((label,detail)))
+    assert not any(label=="fillet weld size" for label,detail in findings)
+
+
 def test_fingerprint_verification(tmp_path):
     (tmp_path/"report.html").write_bytes(b"native report")
     data={"source_evidence":{"files":{"report.html":hashlib.sha256(b"native report").hexdigest()}}}
@@ -257,3 +284,80 @@ def test_section_outside_dimensions(family,dims,width,depth):
     shape=section_polygons({"family":family,"dimensions_mm":dims})[0]
     x0,y0,x1,y1=shape.bounds
     assert (x1-x0,y1-y0)==pytest.approx((width,depth))
+
+
+def test_annular_shop_weld_has_a_clear_bore_in_ifc_and_on_paper(tmp_path):
+    from steltic_openbim_india.audit_ifc import audit_ifc
+    from steltic_openbim_india.audit_details import ends
+    from steltic_openbim_india.ifc import write_ifc
+    from steltic_openbim_india.member_clashes import read_members
+    import numpy as np
+
+    data=fixture()
+    ring=dict(id="RING",kind="weld",weld_type="annular_cjp",start=[500,0,100],end=[500,13,100],
+              ref_direction=[1,0,0],material=data["members"][0]["material"],
+              inner_diameter_mm=48.,outer_diameter_mm=56.,throat_mm=13.)
+    data["connections"].append(dict(id="J-ring",type="Through-sleeve weld",at=ring["start"],
+                                    members=[data["members"][0]["id"]],parts=[ring]))
+    validate(data)
+    sha="1"*64
+    path=tmp_path/"ring.ifc"
+    write_ifc(data,sha,path)
+    saved=ifcopenshell.open(str(path))
+    weld=next(x for x in saved.by_type("IfcFastener") if x.Tag=="RING")
+    assert weld.PredefinedType=="WELD"
+    steel,=read_members(saved,[weld])
+    volume=96*np.sin(2*np.pi/96)*(56**2-48**2)/8*13
+    assert steel.solid.volume()==pytest.approx(volume,rel=1e-7)
+    contours=list(ends(ring))
+    assert len(contours)==2
+    vs=[np.linalg.norm(a[0]-ring["start"]) for a,b in contours]
+    assert vs==pytest.approx([28.,24.])
+
+    readback=[]
+    audit_ifc(data,path,sha,lambda ok,check,subject: readback.append(bool(ok)) if subject=="RING" else None)
+    assert len(readback)>1 and all(readback)
+    area=weld.Representation.Representations[0].Items[0].SweptArea
+    # Change the actual hole in the written profile while retaining its nominal dimensions.
+    for point in {p.id():p for p in area.InnerCurves[0].Points}.values():
+        point.Coordinates=tuple(float(v)*.8 for v in point.Coordinates)
+    saved.write(str(path))
+    failed=[]
+    audit_ifc(data,path,sha,lambda ok,check,subject: failed.append(check) if not ok and subject=="RING" else None)
+    assert "annular groove includes the clear central opening" in failed
+
+
+def test_blind_counterbores_leave_the_specified_bearing_land(tmp_path):
+    import math
+    from steltic_openbim_india.audit_details import ends
+    from steltic_openbim_india.audit_ifc import audit_ifc
+    from steltic_openbim_india.geometry import counterbore_tools
+    from steltic_openbim_india.ifc import write_ifc
+    from steltic_openbim_india.member_clashes import read_members
+
+    data=fixture()
+    def ring(r):
+        return [[500+r*math.cos(i*math.tau/96),r*math.sin(i*math.tau/96),100.] for i in range(96)]
+    part=dict(id='MACHINED-SLEEVE',kind='plate',material=data['members'][0]['material'],
+              outline=ring(40),openings=[ring(20)],thickness_mm=120.,
+              counterbores=[dict(opening=1,diameter_mm=48.,near_depth_mm=43.,far_depth_mm=52.)])
+    data['connections'].append(dict(id='J-machined-sleeve',type='Machined sleeve',at=[500,0,160],
+                                   members=[data['members'][0]['id']],parts=[part]))
+    validate(data);path=tmp_path/'machined.ifc';source='d'*64;write_ifc(data,source,path)
+    model=ifcopenshell.open(str(path));host=next(x for x in model.by_type('IfcPlate') if x.Tag==part['id'])
+    m,=read_members(model,[host]);solid=m.solid.transform(m.matrix[:3])
+    hits=solid.ray_cast([522.,0.,90.],[522.,0.,230.]);assert [v.position[2] for v in hits]==pytest.approx([143.,168.],abs=.01)
+    boundaries=list(ends(part));assert len(boundaries)==4
+    expected_elevations = [(100., 220.), (143., 168.), (100., 143.), (220., 168.)]
+    for (start, end), expected in zip(boundaries, expected_elevations, strict=True):
+        assert (start[0][2], end[0][2]) == pytest.approx(expected)
+    failures=[]
+    audit_ifc(data,path,source,lambda ok,msg,mark:failures.append(msg) if not ok and mark.startswith(part['id']) else None)
+    assert not failures
+    cut=next(r.RelatedOpeningElement for r in host.HasOpenings if r.RelatedOpeningElement.Name.endswith('-far'))
+    cut.Representation.Representations[0].Items[0].Depth=25.;model.write(str(path))
+    audit_ifc(data,path,source,lambda ok,msg,mark:failures.append(msg) if not ok and mark.startswith(part['id']) else None)
+    assert 'member bore size and position' in failures
+    part['counterbores'][0]['far_depth_mm']=80.
+    with pytest.raises(ValueError,match='positive uncut land'):
+        counterbore_tools(part)

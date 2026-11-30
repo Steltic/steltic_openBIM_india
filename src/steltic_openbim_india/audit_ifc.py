@@ -398,7 +398,13 @@ def audit_ifc(source, path, source_hash, expect):
         expect(actual.symmetric_difference(required).area < max(.01,required.length*1e-6) and near(solid.Depth,row["thickness_mm"]), "plate outline, thickness and voids", key)
         relations = tuple(getattr(obj,"HasOpenings",()))
         openings = {e.Name:e for e in (r.RelatedOpeningElement for r in relations)}
-        expect(len(relations)==len(openings)==len(row.get("openings",[])), "hosted opening count",key)
+        if row.get('counterbores'):
+            from .geometry import counterbore_tools
+            recesses=counterbore_tools(row)
+            check_member_openings(row,obj,body,settings,matrix,expect,drilled_cache,plate_tools=recesses)
+        else:
+            recesses=[]
+        expect(len(relations)==len(openings)==len(row.get("openings",[]))+len(recesses), "hosted opening count",key)
         for index, opening in enumerate(row.get("openings",[]),1):
             occurrence = openings.get(f"{key}/opening/{index}")
             if occurrence is None:
@@ -454,15 +460,27 @@ def audit_ifc(source, path, source_hash, expect):
                 expect(near(solid.SweptArea.Radius*2,part["diameter_mm"]), "bolt diameter",part["id"])
                 tip=world(trans,np.array(solid.ExtrudedDirection.DirectionRatios)*solid.Depth)
                 bolts.append((product.Tag,trans[:3,3],tip,solid.SweptArea.Radius*2))
+            elif part.get("weld_type")=="annular_cjp":
+                angles=np.arange(96)*math.tau/96
+                unit=np.column_stack((np.cos(angles),np.sin(angles)))
+                outside,inside=part["outer_diameter_mm"],part["inner_diameter_mm"]
+                wanted=Polygon(unit*outside/2,[unit*inside/2])
+                expect(areas(solid.SweptArea).symmetric_difference(wanted).area<.01,
+                       "annular groove includes the clear central opening",part["id"])
+                expect(product.is_a("IfcFastener") and product.PredefinedType=="WELD"
+                       and metadata.get("WeldType")=="ANNULAR_CJP" and near(metadata.get("OuterDiameterMm",0),outside)
+                       and near(metadata.get("InnerDiameterMm",0),inside) and near(metadata.get("EffectiveThroatMm",0),part["throat_mm"]),
+                       "annular groove weld and dimensions",part["id"])
             elif part.get("weld_type")=="cjp":
                 half_y=part["throat_mm"]/2
                 half_x=part.get("width_mm",part["throat_mm"])/2
-                expected=Polygon([(-half_x,-half_y),(half_x,-half_y),(half_x,half_y),(-half_x,half_y)])
+                expected=Polygon(part.get("section_outline_mm",[(-half_x,-half_y),(half_x,-half_y),(half_x,half_y),(-half_x,half_y)]))
                 expect(areas(solid.SweptArea).symmetric_difference(expected).area<.01,"CJP effective groove section",part["id"])
                 expect(metadata.get("WeldType")=="CJP" and metadata.get("EffectiveThroatMm")==2*half_y and
                        metadata.get("EffectiveWidthMm")==2*half_x,"CJP effective groove properties",part["id"])
             else:
-                expected = Polygon([(0,0),(part["leg_mm"],0),(0,part["leg_mm"])])
+                leg=part["leg_mm"]
+                expected=Polygon(part.get("section_outline_mm",[(0,0),(leg,0),(part.get("second_leg_x_mm",0),part.get("second_leg_y_mm",leg))]))
                 expect(areas(solid.SweptArea).symmetric_difference(expected).area < .01, "fillet weld size",part["id"])
         hits,errors_fit=measure_bolts(plates,bolts)
         fit_counts.update(hits)

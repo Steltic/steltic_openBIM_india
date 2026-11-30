@@ -60,14 +60,16 @@ def slot_probes(shell):
     return samples
 
 
-def check(row,obj,body,settings,matrix,expect,cache):
+def check(row,obj,body,settings,matrix,expect,cache,plate_tools=None):
     local_to_world=matrix(obj.ObjectPlacement)
     to_host=np.linalg.inv(local_to_world)
     def xyz(mat,p):
         return (mat @ [*p,1.])[:3]
     relations=obj.HasOpenings
+    if plate_tools is not None:
+        relations=[r for r in relations if r.RelatedOpeningElement.Name.startswith(row['id']+'/void/')]
     openings={r.RelatedOpeningElement.Name:r.RelatedOpeningElement for r in relations}
-    declared=row.get("member_voids",[])
+    declared=row.get("member_voids",[]) if plate_tools is None else plate_tools
     expect(len(openings)==len(relations)==len(declared),"member opening inventory",row["id"])
     if not declared:
         return

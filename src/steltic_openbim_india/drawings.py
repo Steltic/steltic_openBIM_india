@@ -23,7 +23,7 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 from .end_fits import connection_fits
-from .geometry import dot, frame, member_body_ends, plane, sub, weld_outline
+from .geometry import annular_weld_boundaries, dot, frame, machined_plate_rings, member_body_ends, plane, sub, weld_outline
 from .model import design_status, unit_levels
 from .profiles import section_polygons
 
@@ -632,21 +632,22 @@ class Sheets:
         outlines=[]
         for part in parts:
             if part["kind"]=="plate":
-                ring=part["outline"]; normal=plane(ring)[3]; h=part["thickness_mm"]
-                for ring in [ring,*part.get("openings",[])]:
-                    top=[[p[i]+normal[i]*h for i in range(3)] for p in ring]
+                for ring,top in machined_plate_rings(part):
                     outlines.extend([(ring,True),(top,True)])
                     outlines.extend([([a,b],False) for a,b in zip(ring,top)])
             else:
                 a,b=part["start"],part["end"]; xvec,yvec,_=frame(a,b,part.get("ref_direction"))
                 if part["kind"]=="bolt":
                     r=part["diameter_mm"]/2
-                    points=[(r*math.cos(i*math.tau/24),r*math.sin(i*math.tau/24)) for i in range(24)]
+                    profiles=[[(r*math.cos(i*math.tau/24),r*math.sin(i*math.tau/24)) for i in range(24)]]
+                elif part.get("weld_type")=="annular_cjp":
+                    profiles=annular_weld_boundaries(part)
                 else:
-                    points=weld_outline(part)
-                rings=[[[p[i]+x*xvec[i]+v*yvec[i] for i in range(3)] for x,v in points] for p in (a,b)]
-                outlines.extend([(ring,True) for ring in rings])
-                outlines.extend([([a_,b_],False) for a_,b_ in zip(*rings)])
+                    profiles=[weld_outline(part)]
+                for points in profiles:
+                    rings=[[[p[i]+x*xvec[i]+v*yvec[i] for i in range(3)] for x,v in points] for p in (a,b)]
+                    outlines.extend([(ring,True) for ring in rings])
+                    outlines.extend([([a_,b_],False) for a_,b_ in zip(*rings)])
         if not outlines:
             lines=[]
             for mid in c["members"]:
@@ -701,8 +702,14 @@ class Sheets:
             for p in parts:
                 if p["kind"]=="plate":
                     dims=f"thickness {printed(p['thickness_mm'])} mm"
+                    for recess in p.get('counterbores',[]):
+                        dims+=(f". Bore {recess['opening']}: diameter {printed(recess['diameter_mm'])} mm, "
+                               f"near depth {printed(recess.get('near_depth_mm',0.))} mm, far depth {printed(recess.get('far_depth_mm',0.))} mm")
                 elif p["kind"]=="bolt":
                     dims=f"diameter {printed(p['diameter_mm'])} mm"
+                elif p.get("weld_type")=="annular_cjp":
+                    dims=(f"Annular CJP OD {printed(p['outer_diameter_mm'])}, ID {printed(p['inner_diameter_mm'])}, "
+                          f"throat {printed(p['throat_mm'])} mm")
                 elif p.get("weld_type")=="cjp":
                     dims=f"CJP throat {printed(p['throat_mm'])} x width {printed(p.get('width_mm',p['throat_mm']))} mm"
                 else:

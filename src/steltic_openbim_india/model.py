@@ -8,7 +8,7 @@ from numbers import Real
 from pathlib import Path
 from pathlib import PureWindowsPath
 
-from .geometry import frame, plane, project
+from .geometry import counterbore_tools, frame, plane, project
 from .profiles import polygon, positive, section_polygons
 
 
@@ -228,6 +228,7 @@ def validate(data):
             require_ref(part, "material", materials)
             if part.get("kind") == "plate":
                 validate_panel(part)
+                counterbore_tools(part)
             elif part.get("kind") in {"bolt", "weld"}:
                 vector(part.get("start"), "part start")
                 vector(part.get("end"), "part end")
@@ -238,12 +239,34 @@ def validate(data):
                     positive(part.get("diameter_mm"), "diameter_mm")
                 elif part.get("weld_type", "fillet") == "fillet":
                     positive(part.get("leg_mm"), "leg_mm")
+                    if "section_outline_mm" in part:
+                        section=polygon(part["section_outline_mm"])
+                        positive(section.area,"prepared fillet section area")
+                        if "prepared_section_factor" in part and not 0 < part["prepared_section_factor"] <= 1.000001:
+                            raise ValueError(f"{part['id']}: invalid effective fillet section factor")
+                    if "second_leg_x_mm" in part or "second_leg_y_mm" in part:
+                        if not number(part.get("second_leg_x_mm")):
+                            raise ValueError(f"{part['id']}: invalid second fillet leg offset")
+                        positive(part.get("second_leg_y_mm"), "second_leg_y_mm")
                     if "throat_mm" in part or "width_mm" in part:
                         raise ValueError(f"{part['id']}: a fillet weld requires leg_mm")
+                elif part["weld_type"] == "annular_cjp":
+                    for key in ("outer_diameter_mm","inner_diameter_mm","throat_mm"):
+                        positive(part.get(key),key)
+                    if part["inner_diameter_mm"]>=part["outer_diameter_mm"]:
+                        raise ValueError(f"{part['id']}: annular weld requires a positive radial width")
+                    if abs(math.dist(part["start"],part["end"])-part["throat_mm"])>.01:
+                        raise ValueError(f"{part['id']}: annular weld throat must span the wall")
+                    if any(k in part for k in ("leg_mm","width_mm","section_outline_mm")):
+                        raise ValueError(f"{part['id']}: annular profile is defined by its two diameters")
                 elif part["weld_type"] == "cjp":
                     positive(part.get("throat_mm"), "throat_mm")
                     if "width_mm" in part:
                         positive(part["width_mm"], "width_mm")
+                    if "section_outline_mm" in part:
+                        section = polygon(part["section_outline_mm"])
+                        if len(part["section_outline_mm"]) != 4 or section.area + 1e-5 < part["throat_mm"] * part.get("width_mm", part["throat_mm"]):
+                            raise ValueError(f"{part['id']}: prepared groove is smaller than the declared effective weld section")
                     if "leg_mm" in part:
                         raise ValueError(f"{part['id']}: a CJP weld requires throat_mm and optional width_mm")
                 else:
