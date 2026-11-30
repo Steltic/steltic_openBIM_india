@@ -2,6 +2,9 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const layers = {
+  'Connection plates': [.43,.47,.52],
+  'Bolts and pins': [.68,.49,.19],
+  'Welds': [.71,.38,.23],
   'Columns': [.17, .36, .40],
   'Other framing': [.24, .40, .54],
   'Bracing': [.70, .35, .17],
@@ -371,8 +374,9 @@ function inspect(scene) {
     }
   }
 
-  function fit() {
-    center = bounds[0].map((v, i) => (v + bounds[1][i]) / 2);
+  function fit(frame=bounds) {
+    center = frame[0].map((v, i) => (v + frame[1][i]) / 2);
+    const frameSize=frame[1].map((v,i)=>v-frame[0][i]);
     const cy = Math.cos(yaw),
       sy = Math.sin(yaw),
       cp = Math.cos(pitch),
@@ -380,7 +384,7 @@ function inspect(scene) {
     const right = [-sy, cy, 0],
       up = [-cy * sp, -sy * sp, cp],
       aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-    const halfExtent = axis => boxSize.reduce((sum, side, i) => sum + side * Math.abs(axis[i]) / 2, 0);
+    const halfExtent = axis => frameSize.reduce((sum, side, i) => sum + side * Math.abs(axis[i]) / 2, 0);
     scale = .91 * Math.min(Math.max(1, aspect) / Math.max(.01, halfExtent(right)), Math.max(1, 1 /
       aspect) / Math.max(.01, halfExtent(up)));
     redraw();
@@ -422,9 +426,16 @@ function inspect(scene) {
       entry(dl, 'Material', d.material);
       entry(dl, 'Level', d.level);
       entry(dl, 'Workline length', d.length_mm === undefined ? null : fmt(d.length_mm) + ' mm');
-      entry(dl, 'Panel thickness', d.thickness_mm === undefined ? null : fmt(d.thickness_mm) + ' mm');
+      entry(dl, d.assembly ? 'Plate thickness' : 'Panel thickness', d.thickness_mm === undefined ? null : fmt(d.thickness_mm) + ' mm');
       entry(dl, 'Openings in issued solid', d.openings);
       entry(dl, 'End cutbacks', d.end_cutbacks_mm?.map(v => fmt(v) + ' mm').join(' / '));
+      if (d.assembly) {
+        entry(dl, 'Joint', d.assembly);
+        entry(dl, 'Detail', d.connection_type);
+        if (d.diameter_mm) entry(dl, 'Diameter', fmt(d.diameter_mm) + ' mm');
+        if (d.leg_mm) entry(dl, 'Weld leg', fmt(d.leg_mm) + ' mm');
+        if (d.throat_mm) entry(dl, 'Effective throat', fmt(d.throat_mm) + ' mm');
+      }
       entry(dl, 'IFC GlobalId', d.guid);
       for (const k of d.checks) {
         const c = meta.checks[k];
@@ -445,12 +456,14 @@ function inspect(scene) {
     redraw();
   }
 
+  const hardware=byId('hardware');
+  let focus=false;
   function filter() {
     const query = search.value.trim().toLowerCase();
     visible = objects.filter(o => (!level.value || o.extras.level === level.value) && (!layer.value || o
-      .extras.layer === layer.value) && (panels.checked || o.extras.layer !== 'Panels'));
+      .extras.layer === layer.value) && (panels.checked || o.extras.layer !== 'Panels') && (!hardware || hardware.checked || !o.extras.assembly));
     const matches = visible.filter(o => !query || [o.name, o.extras.profile, o.extras.end_profile, o
-      .extras.role, o.extras.guid
+      .extras.role, o.extras.guid, o.extras.assembly, o.extras.connection_type
     ].some(x => (x || '').toLowerCase().includes(query)));
     list.replaceChildren(new Option('Select an object', ''));
     for (const o of matches.slice(0, 150)) list.add(new Option(
@@ -458,6 +471,14 @@ function inspect(scene) {
     byId('matches').textContent = matches.length > 150 ?
       `Showing 150 of ${fmt(matches.length)} matches. Refine the search to see more.` :
       `${fmt(matches.length)} matching objects`;
+    if (focus && query) {
+      visible=matches;
+      if (matches.length) {
+        const frame=extent();
+        for (const o of matches) {grow(frame,o.box[0]);grow(frame,o.box[1]);}
+        fit(frame);
+      }
+    }
     renderer.filter(visible);
     select(visible.some(o => o.id === selected) ? selected : 0);
   }
@@ -473,15 +494,23 @@ function inspect(scene) {
     center = center.map((v, i) => v - dx * right[i] * factor + dy * up[i] * factor);
   }
   byId('summary').textContent =
-    `${fmt(meta.members)} members · ${fmt(meta.panels)} panels · ${renderer.mode}`;
+    `${fmt(meta.members)} members · ${fmt(meta.panels)} panels${meta.connection_parts ? ' · ' + fmt(meta.connection_parts) + ' connection parts' : ''} · ${renderer.mode}`;
   for (const c of [level, panels]) c.addEventListener('change', filter);
   layer.addEventListener('change', () => {
     if (layer.value === 'Panels') panels.checked = true;
+    if (hardware && ['Connection plates','Bolts and pins','Welds'].includes(layer.value)) hardware.checked=true;
     filter();
   });
   search.addEventListener('input', filter);
   list.addEventListener('change', () => select(Number(list.value)));
-  byId('fit').onclick = fit;
+  byId('fit').onclick = () => {focus=false; filter(); fit();};
+  if (hardware) hardware.addEventListener('change',filter);
+  if (byId('focus-joint')) byId('focus-joint').onclick=()=>{
+    if (!search.value.trim()) return;
+    focus=true;
+    if (hardware) hardware.checked=true;
+    filter();
+  };
   byId('camera').onchange = preset;
   const pointers = new Map();
   let moved = 0,

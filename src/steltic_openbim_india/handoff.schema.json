@@ -44,7 +44,8 @@
         {"allOf":[{"$ref":"#/$defs/linearPart"},{"required":["diameter_mm"],"properties":{"kind":{"const":"bolt"},"diameter_mm":{"$ref":"#/$defs/thickness"}}}]},
         {"allOf":[{"$ref":"#/$defs/linearPart"},{"properties":{"kind":{"const":"weld"}},"oneOf":[
           {"required":["leg_mm"],"properties":{"weld_type":{"const":"fillet"},"leg_mm":{"$ref":"#/$defs/thickness"}},"not":{"anyOf":[{"required":["throat_mm"]},{"required":["width_mm"]}]}},
-          {"required":["weld_type","throat_mm"],"properties":{"weld_type":{"const":"cjp"},"throat_mm":{"$ref":"#/$defs/thickness"},"width_mm":{"$ref":"#/$defs/thickness"}},"not":{"required":["leg_mm"]}}
+          {"required":["weld_type","throat_mm"],"properties":{"weld_type":{"const":"cjp"},"throat_mm":{"$ref":"#/$defs/thickness"},"width_mm":{"$ref":"#/$defs/thickness"}},"not":{"required":["leg_mm"]}},
+          {"required":["weld_type","throat_mm","outer_diameter_mm","inner_diameter_mm"],"properties":{"weld_type":{"const":"annular_cjp"},"throat_mm":{"$ref":"#/$defs/thickness"},"outer_diameter_mm":{"$ref":"#/$defs/thickness"},"inner_diameter_mm":{"$ref":"#/$defs/thickness"}},"not":{"anyOf":[{"required":["leg_mm"]},{"required":["width_mm"]},{"required":["section_outline_mm"]}]}}
         ]}]}
       ]}}}}},
     "assumptions":{"$ref":"#/$defs/strings"},
@@ -67,7 +68,10 @@
     "ring3":{"type":"array","minItems":3,"items":{"$ref":"#/$defs/p3"}},
     "grids":{"type":"array","minItems":1,"items":{"type":"object","required":["id","coordinate_mm"],"properties":{"id":{"$ref":"#/$defs/id"},"coordinate_mm":{"type":"number"}}}},
     "plate":{"type":"object","required":["id","material","outline","thickness_mm"],"properties":{"id":{"$ref":"#/$defs/id"},"material":{"$ref":"#/$defs/id"},
-      "outline":{"$ref":"#/$defs/ring3"},"thickness_mm":{"$ref":"#/$defs/thickness"},"openings":{"type":"array","items":{"$ref":"#/$defs/ring3"}}}},
+      "outline":{"$ref":"#/$defs/ring3"},"thickness_mm":{"$ref":"#/$defs/thickness"},"openings":{"type":"array","items":{"$ref":"#/$defs/ring3"}},
+      "counterbores":{"type":"array","items":{"type":"object","required":["opening","diameter_mm"],"properties":{
+        "opening":{"type":"integer","minimum":1},"diameter_mm":{"$ref":"#/$defs/thickness"},
+        "near_depth_mm":{"type":"number","minimum":0},"far_depth_mm":{"type":"number","minimum":0}}}}}},
     "linearPart":{"type":"object","required":["id","kind","material","start","end"],"properties":{"id":{"$ref":"#/$defs/id"},"material":{"$ref":"#/$defs/id"},
       "kind":{"enum":["bolt","weld"]},"start":{"$ref":"#/$defs/p3"},"end":{"$ref":"#/$defs/p3"},"ref_direction":{"$ref":"#/$defs/p3"}}}
   }

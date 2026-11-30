@@ -45,6 +45,8 @@ def read_handoff(root, case):
 def layer(row, panel):
     if panel:
         return "Panels"
+    if row.get("assembly"):
+        return {"bolt":"Bolts and pins","plate":"Connection plates","weld":"Welds"}[row["kind"]]
     role = row["role"].casefold()
     if any(word in role for word in ("brace", "bracing", "stay", "tie", "strap")):
         return "Bracing"
@@ -180,6 +182,13 @@ class Glb:
         }
         if panel:
             details.update(thickness_mm=row["thickness_mm"], openings=len(row.get("openings", [])))
+        elif row.get("assembly"):
+            details.update(assembly=row["assembly"],connection_type=row["connection_type"])
+            for key in ("diameter_mm","thickness_mm","leg_mm","throat_mm"):
+                if key in row:
+                    details[key] = row[key]
+            if row.get("openings"):
+                details["openings"] = len(row["openings"])
         else:
             details.update(
                 profile=row["profile"],
@@ -224,14 +233,19 @@ def issued_ifc(root, case):
         yield ifcopenshell.open(str(model_path))
 
 
-def export(root, case, out):
+def export(root, case, out, *, include_connections=False):
     handoff = read_handoff(root, case)
     with issued_ifc(root, case) as model:
         records = defaultdict(list)
         representatives = {}
         parents = {}
-        for listname in ("members", "panels"):
-            for row in handoff.get(listname, []):
+        groups=[("members",handoff["members"]),("panels",handoff.get("panels",[]))]
+        if include_connections:
+            groups.append(("details",(dict(p,role=p["kind"],assembly=j["id"],connection_type=j["type"],
+                 unit=j.get("unit","Main"),level=j.get("level",""),checks=j.get("checks",[]))
+                 for j in handoff["connections"] for p in j["parts"])))
+        for listname,group_rows in groups:
+            for row in group_rows:
                 name = "steltic:india:" + handoff["project"]["id"] + ":product:" + row["id"]
                 guid = ifcopenshell.guid.compress(uuid.uuid5(uuid.NAMESPACE_URL, name).hex)
                 item = model.by_guid(guid)
@@ -258,8 +272,9 @@ def export(root, case, out):
                     "case": case["id"],
                     "unit": unit,
                     "ifc_sha256": case["sha256"]["model.ifc"],
-                    "members": sum(not r[1] for r in rows),
+                    "members": sum(not r[1] and not r[0].get("assembly") for r in rows),
                     "panels": sum(r[1] for r in rows),
+                    "connection_parts": sum(bool(r[0].get("assembly")) for r in rows),
                     "checks": {c["id"]: c for c in handoff["checks"] if c["id"] in checks},
                 }
             )

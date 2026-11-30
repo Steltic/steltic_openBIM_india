@@ -14,7 +14,7 @@ import ifcopenshell
 import ifcopenshell.api.context
 from shapely import set_precision, to_wkb
 
-from .geometry import dot, frame, member_body_ends, project, sub, weld_outline
+from .geometry import annular_weld_boundaries, counterbore_tools, dot, frame, member_body_ends, project, sub, weld_outline
 from .model import at_level, design_status, panel_shape, unit_levels
 from .profiles import polygon, section_polygons
 from .end_fits import connection_fits, local_planes
@@ -331,12 +331,15 @@ class Exchange:
         return self.panel_bodies[key]
 
     def plate(self, row, kind, role, parent=None, level=None):
-        basis, shape = panel_shape(row)
+        try:
+            basis, shape = panel_shape(row)
+        except ValueError as exc:
+            raise ValueError(f"{row['id']}: {exc}") from exc
         origin, x, _, z = basis
         depth = row["thickness_mm"]
         rep = self.panel_body(shape,depth)
         obj = self.product(kind, row, role, origin, x, z, [rep], parent, level)
-        self.props(obj, row["id"], self.source_props(row, role, ThicknessMm=depth))
+        self.props(obj, row["id"], self.source_props(row, role, ThicknessMm=depth, Counterbores=row.get('counterbores')))
         for i, hole in enumerate(row.get("openings", []), 1):
             oid = f"{row['id']}/opening/{i}"
             rep = self.panel_body(polygon(project(hole,basis)),depth)
@@ -344,6 +347,8 @@ class Exchange:
                                 PredefinedType="OPENING", ObjectPlacement=obj.ObjectPlacement,
                                 Representation=self.product_shape([rep]))
             self.root("IfcRelVoidsElement", "void:" + oid, RelatingBuildingElement=obj, RelatedOpeningElement=opening)
+        for tool in counterbore_tools(row):
+            self.member_void(obj,tool,origin,basis[1:])
         return obj
 
     def panel(self, row):
@@ -375,7 +380,13 @@ class Exchange:
                     metadata = {"NominalDiameterMm": diameter}
                 else:
                     cls, subtype = "IfcFastener", "WELD"
-                    if part.get("weld_type") == "cjp":
+                    if part.get("weld_type") == "annular_cjp":
+                        outside,inside=part["outer_diameter_mm"],part["inner_diameter_mm"]
+                        sizes=("annular_cjp",outside,inside,part["throat_mm"])
+                        label=f"CJP-RING-{outside:g}x{inside:g}"
+                        metadata={"WeldType":"ANNULAR_CJP","EffectiveThroatMm":part["throat_mm"],
+                                  "OuterDiameterMm":outside,"InnerDiameterMm":inside}
+                    elif part.get("weld_type") == "cjp":
                         throat = part["throat_mm"]
                         width = part.get("width_mm", throat)
                         sizes = ("cjp", throat, width)
@@ -387,10 +398,18 @@ class Exchange:
                         label = f"FILLET-{leg:g}"
                         metadata = {"WeldType": "FILLET", "FilletLegMm": leg}
                 length=math.dist(a,b)
+                if kind == "weld" and part.get("weld_type")!="annular_cjp":
+                    # A pair of equally sized welds can meet different flange slopes.
+                    sizes += (tuple(tuple(float(v) for v in p) for p in weld_outline(part)),)
                 shape_key=(kind,sizes,round(length,7))
                 if shape_key not in self.fastener_bodies:
-                    area=(self.m.create_entity("IfcCircleProfileDef",ProfileType="AREA",ProfileName=label,Radius=diameter/2)
-                          if kind=="bolt" else self.area(label,polygon(weld_outline(part))))
+                    if kind=="bolt":
+                        area=self.m.create_entity("IfcCircleProfileDef",ProfileType="AREA",ProfileName=label,Radius=diameter/2)
+                    elif part.get("weld_type")=="annular_cjp":
+                        outside,inside=annular_weld_boundaries(part)
+                        area=self.area(label,polygon(outside,[inside]))
+                    else:
+                        area=self.area(label,polygon(weld_outline(part)))
                     self.fastener_bodies[shape_key]=self.sweep(label,[area],length)
                 rep=self.fastener_bodies[shape_key]
                 p = self.product(cls, part, kind, a, x, z, [rep], obj, level, PredefinedType=subtype)
