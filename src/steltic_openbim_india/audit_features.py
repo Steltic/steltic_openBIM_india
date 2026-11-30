@@ -2,7 +2,9 @@
 import ifcopenshell.geom
 import ifcopenshell.util.placement as placement
 import numpy as np
+import manifold3d as manifold
 from shapely.geometry import Point, Polygon, box
+from .member_clashes import closed_solid, VOLUME_TOLERANCE_MM3
 
 
 def mesh(settings,entity):
@@ -104,7 +106,8 @@ def check(row,obj,body,settings,matrix,expect,cache):
                    np.linalg.norm((mat[:3,:3]@z)-normal*feature["thickness_mm"])<.02,
                    "member slot set-out and thickness",key)
             xy=slot_probes(shell)
-        samples.append((key,[(xyz(rel,[x,y,0.]),xyz(rel,np.array([x,y,0.])+z)) for x,y in xy]))
+        samples.append((key,[(xyz(rel,[x,y,0.]),xyz(rel,np.array([x,y,0.])+z)) for x,y in xy],
+                        cut,to_host @ matrix(op.ObjectPlacement)))
     token=(body.id(),tuple(signature))
     if token not in cache:
         if len(cache)>=40:
@@ -113,7 +116,25 @@ def check(row,obj,body,settings,matrix,expect,cache):
         drilled=mesh(settings,obj)
         cache[token]=(raw[0][raw[1]],drilled[0][drilled[1]])
     before,after=cache[token]
-    for key,probes in samples:
+    parent_solids=None
+    for key,probes,cut,opening_to_host in samples:
         along=[(stock_length(before,p,q),stock_length(after,p,q)) for p,q in probes]
-        expect(any(a>.05 for a,_ in along) and all(b<.05 for a,b in along if a>.05),
-               "specified cut removes actual parent steel",key)
+        stock_probes=[b for a,b in along if a>.05]
+        if stock_probes:
+            removed=all(b<.05 for b in stock_probes)
+        else:
+            # A mitre saw's centreline can pass through the hollow part of an
+            # RHS while all corner probes miss its outside walls. Compare the
+            # entire saved tool with both the blank and the finished occurrence.
+            if parent_solids is None:
+                parent_solids=[]
+                for triangles in (before,after):
+                    vertices,indices=np.unique(triangles.reshape(-1,3),axis=0,return_inverse=True)
+                    parent_solids.append(closed_solid(vertices,indices.reshape(-1,3),row['id']))
+            cutter=closed_solid(*mesh(settings,cut),key).transform(opening_to_host[:3])
+            intersections=[s^cutter for s in parent_solids]
+            if any(s.status()!=manifold.Error.NoError for s in intersections):
+                raise ValueError(f"{key}: the saved cutter and its parent could not be intersected")
+            volumes=[s.volume() for s in intersections]
+            removed=volumes[0]>VOLUME_TOLERANCE_MM3 and abs(volumes[1])<=VOLUME_TOLERANCE_MM3
+        expect(removed,"specified cut removes actual parent steel",key)

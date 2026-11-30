@@ -28,13 +28,31 @@ def body_of(product):
     return next(rep for rep in product.Representation.Representations if rep.RepresentationIdentifier == "Body")
 
 
-def read_members(model):
+def closed_solid(verts, faces, label):
+    faces = np.asarray(faces, dtype=np.uint64).reshape(-1, 3)
+    mesh = manifold.Mesh64(verts, faces)
+    mesh.merge()
+    solid = manifold.Manifold(mesh)
+    if solid.status() == manifold.Error.NotManifold:
+        # The IFC kernel can duplicate a tapered sweep's cap triangles.
+        _, unique = np.unique(np.sort(faces, axis=1), axis=0, return_index=True)
+        if len(unique) < len(faces):
+            mesh = manifold.Mesh64(verts, faces[np.sort(unique)])
+            mesh.merge()
+            solid = manifold.Manifold(mesh)
+    if solid.status() != manifold.Error.NoError or not solid.volume() > 0:
+        raise ValueError(f"{label}: invalid closed solid ({solid.status()})")
+    return solid
+
+
+def read_members(model, products=None):
     """Read placed bodies with the IFC kernel, including occurrence-specific openings."""
     settings = ifcopenshell.geom.settings()
     settings.set("weld-vertices", True)
     settings.set("context-identifiers", ["Body"])
     scale = ifcopenshell.util.unit.calculate_unit_scale(model) * 1000
-    products = [obj for cls in ("IfcBeam", "IfcColumn", "IfcMember") for obj in model.by_type(cls)]
+    if products is None:
+        products = [obj for cls in ("IfcBeam", "IfcColumn", "IfcMember") for obj in model.by_type(cls)]
     geometries = {}
 
     @lru_cache(maxsize=None)
@@ -59,19 +77,7 @@ def read_members(model):
             shape = ifcopenshell.geom.create_shape(settings, product)
             verts = np.asarray(shape.geometry.verts).reshape(-1, 3) * 1000
             faces = np.asarray(shape.geometry.faces, dtype=np.uint64).reshape(-1, 3)
-            mesh = manifold.Mesh64(verts, faces)
-            mesh.merge()
-            solid = manifold.Manifold(mesh)
-            if solid.status() == manifold.Error.NotManifold:
-                # Some IFC kernels emit the cap triangles of tapered sweeps twice.
-                # Keep one copy of each face; still require a positively oriented closed solid.
-                _, unique = np.unique(np.sort(faces, axis=1), axis=0, return_index=True)
-                if len(unique) < len(faces):
-                    mesh = manifold.Mesh64(verts, faces[np.sort(unique)])
-                    mesh.merge()
-                    solid = manifold.Manifold(mesh)
-            if solid.status() != manifold.Error.NoError or not solid.volume() > 0:
-                raise ValueError(f"{product.Tag}: invalid closed member solid ({solid.status()})")
+            solid = closed_solid(verts, faces, product.Tag)
             geometries[signature] = (len(geometries), solid, verts)
         key, solid, verts = geometries[signature]
         placed = verts @ matrix[:3, :3].T + matrix[:3, 3]
