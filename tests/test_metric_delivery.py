@@ -348,7 +348,9 @@ def test_blind_counterbores_leave_the_specified_bearing_land(tmp_path):
     m,=read_members(model,[host]);solid=m.solid.transform(m.matrix[:3])
     hits=solid.ray_cast([522.,0.,90.],[522.,0.,230.]);assert [v.position[2] for v in hits]==pytest.approx([143.,168.],abs=.01)
     boundaries=list(ends(part));assert len(boundaries)==4
-    assert [(a[0][2],b[0][2])for a,b in boundaries]==pytest.approx([(100.,220.),(143.,168.),(100.,143.),(220.,168.)])
+    expected_elevations = [(100., 220.), (143., 168.), (100., 143.), (220., 168.)]
+    for (start, end), expected in zip(boundaries, expected_elevations, strict=True):
+        assert (start[0][2], end[0][2]) == pytest.approx(expected)
     failures=[]
     audit_ifc(data,path,source,lambda ok,msg,mark:failures.append(msg) if not ok and mark.startswith(part['id']) else None)
     assert not failures
