@@ -21,9 +21,9 @@ def case_id(family, number):
     return f"IN_{'CFS_' if family=='cfs' else ''}Ex{number}"
 
 
-def pipeline_fingerprint():
+def pipeline_fingerprint(source_root=None):
     digest = hashlib.sha256()
-    package = ROOT/"src/steltic_openbim_india"
+    package = (source_root or ROOT)/"src/steltic_openbim_india"
     for p in sorted([*package.glob("*.py"),package/"handoff.schema.json"]):
         digest.update(p.name.encode())
         digest.update(p.read_bytes().replace(b"\r\n",b"\n"))

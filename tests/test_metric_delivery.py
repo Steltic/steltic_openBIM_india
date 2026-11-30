@@ -41,6 +41,24 @@ def test_locked_rebuild_hashes_the_actual_model(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="rebuilt IFC bytes differ"):
         verify_rebuild(tmp_path, manifest, require_ifc_bytes=True)
 
+    issued = tmp_path/"old-generator"
+    old_package = issued/"src/steltic_openbim_india"
+    old_package.mkdir(parents=True)
+    (old_package/"handoff.schema.json").write_text("{}")
+    acceptance = tmp_path/"acceptance.json"
+    locked = json.loads(acceptance.read_text())
+    locked["pipeline_sha256"] = pipeline_fingerprint(issued)
+    acceptance.write_text(json.dumps(locked))
+    with pytest.raises(ValueError, match="different openBIM implementation"):
+        verify_rebuild(tmp_path, manifest, require_ifc_bytes=True)
+    with pytest.raises(ValueError, match="byte-for-byte"):
+        verify_rebuild(tmp_path, manifest, issued_source=issued)
+    with pytest.raises(ValueError, match="rebuilt IFC bytes differ"):
+        verify_rebuild(tmp_path, manifest, require_ifc_bytes=True, issued_source=issued)
+    (old_package/"handoff.schema.json").write_text('{"changed":true}')
+    with pytest.raises(ValueError, match="different openBIM implementation"):
+        verify_rebuild(tmp_path, manifest, require_ifc_bytes=True, issued_source=issued)
+
 
 def test_complete_penetration_groove_on_paper_and_in_step(tmp_path):
     import pymupdf
