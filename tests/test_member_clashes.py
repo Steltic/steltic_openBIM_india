@@ -77,6 +77,36 @@ def test_contacts_hollow_sections_containment_and_coincident_steel(tmp_path):
     assert report["status"] == "hold" and report["members_checked"] == 6
 
 
+def test_wide_saw_cut_through_hollow_stock_with_no_sampled_wall(tmp_path):
+    from steltic_openbim_india.audit_ifc import audit_ifc
+
+    data=frame()
+    post=member("B","column",[0,0,0],[0,0,1000],"box")
+    post["member_voids"]=[dict(id="saw",kind="slot",connection="J",
+        outline=[[-150,-150,490],[150,-150,490],[150,150,490],[-150,150,490]],thickness_mm=20)]
+    data["members"]=[post]
+    data["connections"]=[dict(id="J",type="Saw preparation",members=["B"],at=[0,0,500],parts=[])]
+    path=tmp_path/"hollow.ifc"
+    digest="b"*64
+    write_ifc(data,digest,path)
+
+    def actual_removal():
+        results=[]
+        def record(ok,check,subject):
+            if check=="specified cut removes actual parent steel":
+                results.append((subject,bool(ok)))
+        audit_ifc(data,path,digest,record)
+        return results
+
+    assert actual_removal()==[("B/void/saw",True)]
+    saved=ifcopenshell.open(str(path))
+    position=saved.by_type("IfcOpeningElement")[0].ObjectPlacement.RelativePlacement.Location
+    x,y,z=position.Coordinates
+    position.Coordinates=(x+2000,y,z)
+    saved.write(str(path))
+    assert actual_removal()==[("B/void/saw",False)]
+
+
 def fin_joint():
     data = frame()
     data["members"] = [member("C","column",[0,0,0],[0,0,1000]),

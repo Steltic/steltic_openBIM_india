@@ -18,6 +18,10 @@ on:
         type: boolean
         default: false
 
+env:
+  # Generator that issued the independently reviewed 36-building archive.
+  ISSUED_GENERATOR_REVISION: c603e4a5c0cf24d5ebe1fed22e0a785f01772c56
+
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -31,7 +35,15 @@ jobs:
       - run: python -m pytest -q
       - name: Check the published building archives and visual review
         if: github.event_name != 'workflow_dispatch' || (!inputs.prepare_review_issue && !inputs.prepare_coordinated_issue)
-        run: python tools/verify_release.py
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ISSUED_GENERATOR_REVISION }}
+          path: .issued-generator
+          sparse-checkout: src/steltic_openbim_india
+          persist-credentials: false
+      - name: Verify issued archives against their locked generator
+        if: github.event_name != 'workflow_dispatch' || (!inputs.prepare_review_issue && !inputs.prepare_coordinated_issue)
+        run: python tools/verify_release.py --issued-source .issued-generator
 
   examples:
     runs-on: ubuntu-latest
@@ -58,6 +70,14 @@ jobs:
             tools
             validation/${{ matrix.module }}
             validation/deliveries
+      - name: Read the generator for the published reference IFCs
+        if: github.event_name != 'workflow_dispatch' || (!inputs.prepare_review_issue && !inputs.prepare_coordinated_issue)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ISSUED_GENERATOR_REVISION }}
+          path: .issued-generator
+          sparse-checkout: src/steltic_openbim_india
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12.16'
@@ -87,7 +107,7 @@ jobs:
           fi
           python tools/validate_examples.py --output "$RUNNER_TEMP/deliveries" "${cases[@]}"
           if [[ "$PREPARE_REVIEW" != "true" && "$COORDINATED" != "true" ]]; then
-            python tools/verify_release.py --rebuild "$RUNNER_TEMP/deliveries"/validation*.json --require-ifc-bytes
+            python tools/verify_release.py --issued-source .issued-generator --rebuild "$RUNNER_TEMP/deliveries"/validation*.json --require-ifc-bytes
           fi
       - uses: actions/upload-artifact@v4
         if: always()
