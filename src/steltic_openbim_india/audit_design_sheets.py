@@ -91,6 +91,15 @@ def audit_design_sheets(source, path, register, expect):
     seen = set()
     measured = 0
     printed_sections = ""
+    runways = register.get("runway_views", [])
+    gantry = {
+        m["id"]: m for m in source["members"]
+        if m["role"].strip().casefold() in {"gantry girder", "runway girder", "crane runway girder"}
+        and math.dist(m["start"][:2], m["end"][:2]) >= .02
+    }
+    if "runway_views" in register:
+        expect(Counter(k for g in runways for k in g["girders"]) == Counter(gantry.keys()), "runway girder coverage", path)
+    runway_pages = {g[k]: (k, g) for g in runways for k in ("plan", "section")}
     with pymupdf.open(path) as pdf:
         expect(len(pdf) == len(sheets), "A1 sheet count", len(pdf))
         for p, s in zip(pdf, sheets):
@@ -117,6 +126,23 @@ def audit_design_sheets(source, path, register, expect):
             expect(ink > 60 and len(p.get_drawings()) >= 4, "printed graphical sheet", number)
             if s["kind"] == "sections":
                 printed_sections += " " + text
+            if number in runway_pages:
+                kind, g = runway_pages[number]
+                axis = np.asarray(g["along"], float)
+                stations = sorted({round(float(np.asarray(gantry[k][end]) @ axis), 3) for k in g["girders"] if k in gantry for end in ("start", "end")})
+                expect(stations == g["stations_mm"] and len(stations) >= 2, "runway set-out workpoints", number)
+                if kind == "plan" and len(stations) >= 2:
+                    expect(f"{stations[-1] - stations[0]:,.0f} mm" in text and g["section"] in text and "Longitudinal runway elevation" in text,
+                           "dimensioned runway plan and elevation", number)
+                    for level in g["rail_head_el_mm"]:
+                        expect(f"{level:,.1f}" in text, "printed running surface elevation", number)
+                elif kind == "section":
+                    expect(all(v in text for v in ("Transverse cut through support", "Girder and rail in span", "Assembled support", g["span_member"], g["support_member"])),
+                           "runway sections and support marks", number)
+                    expect(g["span_cut_areas_mm2"].get(g["span_member"], 0) > 0,
+                           "transverse cut through the saved girder", number)
+                    expect(g["support_cut_areas_mm2"].get(g["support_member"], 0) > 0,
+                           "transverse cut through the saved support", number)
             if number not in witnesses:
                 continue
             g = witnesses[number]
@@ -193,6 +219,7 @@ def audit_design_sheets(source, path, register, expect):
                 measured += actual
     if groups:
         expect(set(witnesses) <= seen, "printed joint families", path)
+    expect(set(runway_pages) <= seen, "printed runway sheets", path)
     for m in source["members"]:
         expect(
             m["profile"] in printed_sections
@@ -208,4 +235,5 @@ def audit_design_sheets(source, path, register, expect):
         "joint_details": len(groups),
         "matched_plate_edges": measured,
         "rendered_pages": len(seen),
+        "runway_views": len(runways),
     }

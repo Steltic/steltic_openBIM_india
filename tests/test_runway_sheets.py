@@ -1,0 +1,88 @@
+import json
+from pathlib import Path
+
+import pymupdf
+
+from steltic_openbim_india.delivery import deliver
+from steltic_openbim_india.design_sheets import representatives
+
+
+def test_runway_running_surface_is_measured_on_placed_steel(tmp_path):
+    data = json.loads((Path(__file__).parent / "fixtures/metric_frame.json").read_bytes())
+    data["profiles"]["Head"] = {"family": "PLATE", "dimensions_mm": {"b": 45, "d": 30}}
+    for side, x in enumerate((350, 5650)):
+        for bay in range(2):
+            start, end = (bay * 2000, (bay + 1) * 2000)
+            if side:
+                start, end = end, start
+            data["members"].append(
+                dict(
+                    id=f"G{side}-{bay}",
+                    role="gantry girder",
+                    profile="I300",
+                    material="E250",
+                    start=[x, start, 2450],
+                    end=[x, end, 2450],
+                )
+            )
+        data["members"].append(
+            dict(
+                id=f"R{side}",
+                role="crane rail",
+                profile="Head",
+                material="E250",
+                start=[x, 100, 2620],
+                end=[x, 3900, 2620],
+            )
+        )
+        data["members"].append(
+            dict(
+                id=f"B{side}",
+                role="crane bracket",
+                profile="I300",
+                material="E250",
+                start=[x - 300, 2000, 2150],
+                end=[x + 100, 2000, 2150],
+            )
+        )
+    source = tmp_path / "source.json"
+    source.write_text(json.dumps(data))
+    out = tmp_path / "review"
+    cert = deliver(source, out, compact=True)
+    assert cert["artifact_status"] == "pass", cert["findings"]
+    details = json.loads((out / "drawing_register.json").read_bytes())["runway_views"]
+    assert len(details) == 1
+    r = details[0]
+    assert len(r["girders"]) == 4 and len(r["brackets"]) == len(r["rails"]) == 2
+    assert r["rail_head_el_mm"] == [2635.0]
+    assert r["stations_mm"] == [0, 2000, 4000]
+    assert [line["steel_length_mm"] for line in r["running_surfaces"]] == [3800, 3800]
+    assert [line["head_center_mm"] for line in r["running_surfaces"]] == [-5650, -350]
+    assert r["span_cut_areas_mm2"][r["span_member"]] > 0 and r["support_cut_areas_mm2"][r["support_member"]] > 0
+    assert set(r["rails"]).intersection(r["span_cut_areas_mm2"])
+    with pymupdf.open(out / "drawings.pdf") as pdf:
+        page = next(p for p in pdf if "Runway girder and rail set-out" in p.get_text())
+        text = " ".join(page.get_text().split())
+        assert "Rail head centre spacing 5,300 mm" in text and "3,800 / 3,800 mm" in text
+
+
+def test_primary_bearings_separate_end_restraints_and_share_translated_repeats():
+    joints = []
+    for mark, x, modes in (
+        ("E1", 100, ["guided"]),
+        ("E2", 200, ["guided"]),
+        ("I1", 100, ["guided", "fixed"]),
+        ("I2", 100, ["fixed", "fixed"]),
+    ):
+        joints.append(
+            dict(
+                id=mark,
+                type="runway bracket and bearing",
+                parameters={
+                    "rail_centre_x_mm": x,
+                    "connections": [dict(end=i, fixing=mode) for i, mode in enumerate(modes)],
+                },
+            )
+        )
+    groups = representatives(dict(connections=joints))
+    assert sorted(sorted(r["id"] for r in group) for _, group in groups) == [["E1", "E2"], ["I1"], ["I2"]]

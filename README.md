@@ -17,6 +17,8 @@ Open `hyderabad/drawings.pdf` or `hyderabad/model.ifc`. The PDF title block give
 
 Add `--compact` to `deliver` or `deliver-job` for a graphical design set. It includes the primary framing axonometric, dimensioned grid and roof plans, representative frame elevations and actual member sections. Connection sheets show an assembled isometric, an elevation and a cut through the placed IFC bodies. Separate sheets cover distinct primary connection dimensions and hardware patterns. Secondary bearing packings share a representative sheet for each unit and bearing family. The accompanying `connection_locations.csv` links every workpoint and receiving member to its sheet and illustrated occurrence. The detached audit checks the CSV, the printed source identifiers and the machined plate boundaries on the saved PDF. A verified compact delivery also includes `member_intersections.csv`, with the names, roles and measured overlap of every intersecting member pair.
 
+Where the source includes runway girders, the compact set also locates the crane supports and draws a transverse section through the bearing and another in the girder span. Physical rail head elevations, centre spacing and running lengths come from the saved IFC. The joint details identify fixed and guided girder ends where the handoff specifies their restraints.
+
 ## Use a native India job
 
 1. Design the building in [Steltic India HR](https://github.com/Steltic/steltic_india) or [Steltic India CFS](https://github.com/Steltic/steltic_CFS_india). Record the building layout, datums, openings, connection locations and actual shop parts as the design proceeds. The [physical exchange guide](contracts/INDIA_HANDOFF.md) and [JSON schema](src/steltic_openbim_india/handoff.schema.json) describe the fields.
