@@ -13,8 +13,10 @@ from reportlab.pdfgen.canvas import Canvas
 from .drawings import W, H, MM, fit, printed, wrap
 from .drawing_solids import ISO, Scene, Surface, polygon_rings, section, surfaces, unit, view_axes
 from .geometry import plane
+from .interface_sheets import draw_interfaces
 from .model import design_status
 from .profiles import section_polygons
+from .runway_sheets import GIRDERS, draw_runways, runway_inventory
 
 
 INK = HexColor("#152e39")
@@ -32,6 +34,7 @@ COLORS = {
     "weld": "#a95f48",
     "foundation": "#c9c6bf",
     "grout": "#c7bb93",
+    "rail": "#a46b3b",
 }
 PAPER = HexColor("#ffffff")
 
@@ -52,7 +55,8 @@ def representatives(data):
         # Bearer packings are continuously variable. Each IFC placement and
         # occurrence index retains its own thickness. Main joints are divided
         # by design dimensions, stock, principal face openings and bolt layout.
-        variant = () if "bearing" in category and "base" not in category else joint_variant(row)
+        secondary_packing = category in {"purlin bearing", "canopy purlin bearing", "girt bearing", "gable girt bearing"}
+        variant = () if secondary_packing else joint_variant(row)
         groups[(row.get("unit", ""), row["type"], variant)].append(row)
     priority = [
         "base plate",
@@ -84,12 +88,21 @@ def representatives(data):
     return result
 
 
+def prescribed_bearing_ends(parameters):
+    ends = parameters.get("connections")
+    if not isinstance(ends, list):
+        return []
+    return [e for e in ends if isinstance(e, dict) and isinstance(e.get("fixing"), str) and e["fixing"]]
+
+
 def joint_variant(row):
+    params = row.get("parameters", {})
     pars = tuple(
         sorted(
             (k, str(v))
-            for k, v in row.get("parameters", {}).items()
+            for k, v in params.items()
             if (k.endswith(("_mm", "_count", "_grade", "_lines")) or k.startswith("pedestal_"))
+            and k not in {"rail_centre_x_mm", "rail_centre_y_mm"}
             and not any(
                 term in k.lower() for term in ("clear_to", "calculated", "wrench", "required", "demand")
             )
@@ -113,7 +126,8 @@ def joint_variant(row):
             stock[kind, p["material"], round(p["diameter_mm"], 1)] += 1
         else:
             stock[kind, p["material"], p.get("weld_type", "fillet"), p.get("leg_mm", p.get("throat_mm"))] += 1
-    return pars, tuple(sorted(stock.items())), tuple(sorted(hole_patterns))
+    end_restraints = tuple(sorted((str(v.get("end", "")), v["fixing"]) for v in prescribed_bearing_ends(params)))
+    return pars, tuple(sorted(stock.items())), tuple(sorted(hole_patterns)), end_restraints
 
 
 def base_panel(row):
@@ -157,11 +171,14 @@ class DesignSheets:
         self.foundations = [p for p in data.get("panels", []) if base_panel(p)]
         selected = set(self.primary)
         selected.update(p["id"] for p in self.foundations)
+        if any(m["role"].casefold() in GIRDERS for m in self.members.values()):
+            selected.update(runway_inventory(data))
         for c, _ in self.groups:
             selected.update(c["members"])
             selected.update(p["id"] for p in c.get("parts", []))
         self.scene = Scene(model_path, selected)
         self.sheets, self.details, self.dimensions = [], [], []
+        self.runways = []
 
     def text(self, x, y, value, size=16, color=INK, bold=False, align="left"):
         c = self.c
@@ -726,7 +743,9 @@ class DesignSheets:
             if plate:
                 labels.append(plate["id"])
             for kind in ("bolt", "weld"):
-                match = next((p["id"] for p in parts if p["kind"] == kind), None)
+                options = [p for p in parts if p["kind"] == kind]
+                choice = max(options, key=lambda p: p.get("weld_type") in {"cjp", "annular_cjp"}, default=None)
+                match = choice["id"] if choice else None
                 if match:
                     labels.append(match)
             second = next((p["id"] for p in plate_rows if p["id"] not in labels), None)
@@ -862,6 +881,10 @@ class DesignSheets:
                     x, y, W - x - 88, f"{ref['sheet']}   {ref['id']}   |   Hardware at this workpoint", 14, BLUE
                 )
         params = connection.get("parameters", {})
+        for ending in prescribed_bearing_ends(params):
+            values = [str(ending.get("member", "Girder")), ending["fixing"].capitalize()]
+            values += [str(ending[k]) for k in ("seat_bolts", "top_tie_bolts") if ending.get(k)]
+            y = self.paragraph(x, y, W - x - 88, "   |   ".join(values), 15)
         if not count["weld"]:
             name = connection["type"].lower()
             interface = None
@@ -926,9 +949,12 @@ class DesignSheets:
             grids = group.get("grids", self.data.get("grids", {}))
             if members and grids.get("x") and grids.get("y"):
                 self.framing(name, members, grids, i)
+            if members:
+                self.runways.extend(draw_runways(self, name, members, grids, i))
         self.member_sections()
         for i, (chosen, family) in enumerate(self.groups, 1):
             self.connection(i, chosen, family)
+        interfaces = draw_interfaces(self)
         self.c.save()
         return dict(
             drawing_set="compact",
@@ -937,6 +963,8 @@ class DesignSheets:
             sheets=self.sheets,
             dimensions=self.dimensions,
             connection_details=self.details,
+            runway_views=self.runways,
+            interface_details=interfaces,
             design_status=self.status,
             separation_joints=self.gaps,
             interunit_plate_clashes=self.clashes,
@@ -947,6 +975,10 @@ class DesignSheets:
 def write_design_drawings(data, digest, target, gaps, clashes, bolt_fit, *, model_path):
     register = DesignSheets(data, digest, target, model_path, gaps, clashes, bolt_fit).render()
     lookup = {key: detail for detail in register["connection_details"] for key in detail["occurrences"]}
+    interface_sheets = defaultdict(list)
+    for row in register["interface_details"]:
+        for key in row["occurrences"]:
+            interface_sheets[key].append(row["sheet"])
     name = "connection_locations.csv"
     with (Path(target).parent / name).open("w", encoding="utf-8", newline="") as stream:
         out = csv.writer(stream)
@@ -962,6 +994,7 @@ def write_design_drawings(data, digest, target, gaps, clashes, bolt_fit, *, mode
                 "z_mm",
                 "receivers",
                 "located_parts",
+                "interface_sheets",
             ]
         )
         for c in data.get("connections", []):
@@ -976,6 +1009,7 @@ def write_design_drawings(data, digest, target, gaps, clashes, bolt_fit, *, mode
                     *c["at"],
                     "|".join(c["members"]),
                     len(c.get("parts", [])),
+                    "|".join(interface_sheets[c["id"]]),
                 ]
             )
     register["connection_index"] = name
