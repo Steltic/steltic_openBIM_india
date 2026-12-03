@@ -249,6 +249,7 @@ class Exchange:
         return dict(SourceId=row["id"], Role=role, Profile=row.get("profile"), EndProfile=row.get("end_profile"),
                     Material=row.get("material"), Grade=mat.get("grade"), Standard=mat.get("standard"), FyMPa=mat.get("fy_mpa"),
                     SourceDensityKgM3=mat.get("density_kg_m3"), SourceDensityBasis=mat.get("density_basis"),
+                    ConstructionStatus=row.get("construction_status"),
                     CheckIds=row.get("checks", []), Unit=row.get("unit"), **other)
 
     def member(self, row):
@@ -355,6 +356,15 @@ class Exchange:
     def panel(self, row):
         role = row["role"]
         lower = role.lower()
+        equipment = {"pv module": ("IfcSolarDevice", "SOLARPANEL"),
+                     "photovoltaic module": ("IfcSolarDevice", "SOLARPANEL"),
+                     "pv mounting rail": ("IfcDiscreteAccessory", "USERDEFINED"),
+                     "pv rib clamp": ("IfcDiscreteAccessory", "USERDEFINED")}
+        if lower.strip() in equipment:
+            kind, subtype = equipment[lower.strip()]
+            obj = self.plate(row, kind, role)
+            obj.PredefinedType = subtype
+            return obj
         if is_insulation_panel(role):
             obj = self.plate(row, "IfcCovering", role)
             obj.PredefinedType = "INSULATION"
@@ -488,6 +498,10 @@ class Exchange:
             self.member(row)
         for row in self.data.get("panels", []):
             self.panel(row)
+        for row in self.data.get("panels", []):
+            for host in row.get("connected_panels", []):
+                self.root("IfcRelConnectsElements", f"mount:{host}:{row['id']}",
+                          RelatingElement=self.elements[host], RelatedElement=self.elements[row["id"]])
         for row in self.data.get("connections", []):
             self.connection(row)
         for (uid,name), products in self.contained.items():

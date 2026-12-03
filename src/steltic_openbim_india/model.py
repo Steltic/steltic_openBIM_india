@@ -154,6 +154,8 @@ def validate(data):
     connections = index(data.get("connections", []), "connection")
     for category in (members, panels, connections):
         for row in category.values():
+            if "construction_status" in row:
+                text(row["construction_status"], "construction status")
             if units:
                 require_ref(row,"unit",units)
                 declared=units[row["unit"]].get("levels")
@@ -223,6 +225,9 @@ def validate(data):
             require_ref(row, "level", levels)
         validate_panel(row)
         ref_list(row, "checks", checks)
+        ref_list(row, "connected_panels", panels)
+        if row["id"] in row.get("connected_panels", []):
+            raise ValueError(f"{row['id']}: panel cannot connect to itself")
     for row in connections.values():
         unique(row["id"])
         text(row.get("type"), "connection type")
@@ -237,6 +242,8 @@ def validate(data):
             require_ref(row, "level", levels)
         for part in index(row.get("parts", []), "connection part").values():
             unique(part["id"])
+            if "construction_status" in part:
+                text(part["construction_status"], "construction status")
             require_ref(part, "material", materials)
             if part.get("kind") == "plate":
                 validate_panel(part)
