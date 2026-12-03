@@ -22,6 +22,31 @@ def fixture():
     return load(FIXTURE)[0]
 
 
+def test_declared_roof_and_floor_decks_keep_supports_and_ifc_function(tmp_path):
+    data = fixture()
+    member = data["members"][0]["id"]
+    plate = data["connections"][0]["parts"][0]["id"]
+    template = data["panels"][0]
+    for usage, support in (("roof", member), ("floor", plate)):
+        data["panels"].append({**template, "id": usage, "role": usage + " deck",
+                               "slab_usage": usage, "deck_span_direction": "Y", "bearing_members": [support]})
+    source = tmp_path / "building.json"
+    source.write_text(json.dumps(data), encoding="utf8")
+    result = deliver(source, tmp_path / "issued")
+    assert result["artifact_status"] == "pass", result["findings"]
+    model = ifcopenshell.open(str(tmp_path / "issued/model.ifc"))
+    slabs = {s.Tag: s for s in model.by_type("IfcSlab")}
+    for usage, support in (("roof", member), ("floor", plate)):
+        slab = slabs[usage]
+        assert slab.PredefinedType == usage.upper()
+        assert [r.RelatingElement.Tag for r in slab.ConnectedFrom] == [support]
+        props = ifcopenshell.util.element.get_psets(slab)["Steltic_India_Source"]
+        assert props["SpanDirection"] == "Y" and json.loads(props["BearingMembers"]) == [support]
+    data["panels"][-1]["bearing_members"] = ["no-such-member"]
+    with pytest.raises(ValueError, match="invalid bearing_members"):
+        validate(data)
+
+
 def test_photovoltaic_equipment_and_existing_roof_keep_phases_and_host_links(tmp_path):
     data = fixture()
     host = data["panels"][0]

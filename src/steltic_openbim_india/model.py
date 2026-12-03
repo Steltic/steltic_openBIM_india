@@ -152,6 +152,7 @@ def validate(data):
     members = index(data["members"], "member")
     panels = index(data.get("panels", []), "panel")
     connections = index(data.get("connections", []), "connection")
+    support_ids = set(members) | {p["id"] for j in connections.values() for p in j.get("parts", []) if "id" in p}
     for category in (members, panels, connections):
         for row in category.values():
             if "construction_status" in row:
@@ -226,6 +227,12 @@ def validate(data):
         validate_panel(row)
         ref_list(row, "checks", checks)
         ref_list(row, "connected_panels", panels)
+        if "slab_usage" in row:
+            if row["slab_usage"] not in ("floor", "roof"):
+                raise ValueError(f"{row['id']}: slab usage must be floor or roof")
+            ref_list(row, "bearing_members", support_ids)
+            if "deck_span_direction" in row:
+                text(row["deck_span_direction"], "deck span direction")
         if row["id"] in row.get("connected_panels", []):
             raise ValueError(f"{row['id']}: panel cannot connect to itself")
     for row in connections.values():

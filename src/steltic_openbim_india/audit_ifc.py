@@ -417,6 +417,11 @@ def audit_ifc(source, path, source_hash, expect):
         required = Polygon(local(row["outline"]), [local(h) for h in row.get("openings",[])])
         actual = areas(solid.SweptArea)
         role = str(obj.ObjectType or "").lower()
+        if building_surface and "slab_usage" in row:
+            props = element.get_psets(obj)["Steltic_India_Source"]
+            expect(obj.is_a("IfcSlab") and obj.PredefinedType == row["slab_usage"].upper(), "slab class and function", key)
+            expect(props.get("SpanDirection") == row.get("deck_span_direction") and
+                   json.loads(props.get("BearingMembers", "null")) == row.get("bearing_members"), "slab span and bearings", key)
         if building_surface and row["role"].strip().casefold() in ("pv module", "photovoltaic module"):
             expect(obj.is_a("IfcSolarDevice") and obj.PredefinedType == "SOLARPANEL", "solar equipment class and type", key)
         if building_surface and row["role"].strip().casefold() in ("pv mounting rail", "pv rib clamp"):
@@ -456,7 +461,10 @@ def audit_ifc(source, path, source_hash, expect):
         check_panel(panel, building_surface=True)
         obj = products.get(panel["id"])
         if obj:
-            expect({r.RelatingElement.Tag for r in obj.ConnectedFrom} == set(panel.get("connected_panels", [])),
+            connected = set(panel.get("connected_panels", []))
+            if "slab_usage" in panel:
+                connected.update(panel.get("bearing_members", []))
+            expect({r.RelatingElement.Tag for r in obj.ConnectedFrom} == connected,
                    "declared panel connections", panel["id"])
     horizontal_plates=[]
     fit_counts=Counter()
