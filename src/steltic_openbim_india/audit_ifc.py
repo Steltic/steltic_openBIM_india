@@ -236,6 +236,7 @@ def audit_ifc(source, path, source_hash, expect):
             expect(False,"missing product",key)
             return None
         props = element.get_psets(obj).get("Steltic_India_Source", {})
+        expect(props.get("ConstructionStatus") == row.get("construction_status"), "construction status", key)
         expect(obj.Name == key and props.get("SourceId") == key and json.loads(props.get("CheckIds","null")) == row.get("checks", []),
                "occurrence identity and calculation links",key)
         if declared_units and row.get("unit"):
@@ -416,6 +417,10 @@ def audit_ifc(source, path, source_hash, expect):
         required = Polygon(local(row["outline"]), [local(h) for h in row.get("openings",[])])
         actual = areas(solid.SweptArea)
         role = str(obj.ObjectType or "").lower()
+        if building_surface and row["role"].strip().casefold() in ("pv module", "photovoltaic module"):
+            expect(obj.is_a("IfcSolarDevice") and obj.PredefinedType == "SOLARPANEL", "solar equipment class and type", key)
+        if building_surface and row["role"].strip().casefold() in ("pv mounting rail", "pv rib clamp"):
+            expect(obj.is_a("IfcDiscreteAccessory") and obj.PredefinedType == "USERDEFINED", "mounting accessory class and type", key)
         if building_surface and is_insulation_panel(row["role"]):
             expect(obj.is_a("IfcCovering") and obj.PredefinedType == "INSULATION", "thermal covering class and type", key)
         elif building_surface and ("roof" in role or "floor" in role or role=="amenity deck") and not any(t in role for t in ("airlock","canopy")):
@@ -449,6 +454,10 @@ def audit_ifc(source, path, source_hash, expect):
 
     for panel in source.get("panels",[]):
         check_panel(panel, building_surface=True)
+        obj = products.get(panel["id"])
+        if obj:
+            expect({r.RelatingElement.Tag for r in obj.ConnectedFrom} == set(panel.get("connected_panels", [])),
+                   "declared panel connections", panel["id"])
     horizontal_plates=[]
     fit_counts=Counter()
     fit_issues=[]

@@ -22,6 +22,38 @@ def fixture():
     return load(FIXTURE)[0]
 
 
+def test_photovoltaic_equipment_and_existing_roof_keep_phases_and_host_links(tmp_path):
+    data = fixture()
+    host = data["panels"][0]
+    host["construction_status"] = "EXISTING"
+    for tag, role, receiver in (("PV1", "PV module", None), ("Rail1", "PV mounting rail", "PV1"),
+                                 ("Clamp1", "PV rib clamp", "Rail1")):
+        equipment = {**host, "id": tag, "role": role, "construction_status": "PROPOSED"}
+        if receiver:
+            equipment["connected_panels"] = [receiver]
+        data["panels"].append(equipment)
+    source = tmp_path / "retrofit.json"
+    source.write_text(json.dumps(data), encoding="utf8")
+    result = deliver(source, tmp_path / "issued")
+    assert result["artifact_status"] == "pass", result["findings"]
+    model = ifcopenshell.open(str(tmp_path / "issued/model.ifc"))
+    module, = model.by_type("IfcSolarDevice")
+    assert (module.Tag, module.PredefinedType) == ("PV1", "SOLARPANEL")
+    rail, clamp = sorted(model.by_type("IfcDiscreteAccessory"), key=lambda p: p.Tag, reverse=True)
+    assert (rail.PredefinedType, clamp.PredefinedType) == ("USERDEFINED", "USERDEFINED")
+    assert rail.ConnectedFrom[0].RelatingElement == module
+    assert clamp.ConnectedFrom[0].RelatingElement == rail
+    wall, = model.by_type("IfcWall")
+    for obj, status in ((wall, "EXISTING"), (module, "PROPOSED"), (rail, "PROPOSED"), (clamp, "PROPOSED")):
+        assert ifcopenshell.util.element.get_psets(obj)["Steltic_India_Source"]["ConstructionStatus"] == status
+    data["panels"][-1]["connected_panels"] = ["Clamp1"]
+    with pytest.raises(ValueError, match="cannot connect to itself"):
+        validate(data)
+    data["panels"][-1]["connected_panels"] = ["absent"]
+    with pytest.raises(ValueError, match="invalid connected_panels"):
+        validate(data)
+
+
 def test_thermal_infill_is_a_covering_with_its_own_opening(tmp_path):
     data = fixture()
     panel = copy.deepcopy(data["panels"][0])
