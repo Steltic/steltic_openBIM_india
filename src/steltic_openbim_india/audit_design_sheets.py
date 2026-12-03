@@ -132,7 +132,17 @@ def audit_design_sheets(source, path, register, expect):
                 key,
             )
             if not c.get("parts"):
-                expect("OPEN" in text, "open hardware attribution", key)
+                expect("No parts are assigned to this record" in text, "source hardware attribution", key)
+                for ref in g.get("related_at_workpoint", [])[:4]:
+                    other = parts[ref["id"]]
+                    expect(
+                        ref["sheet"] in text
+                        and other["id"] in text
+                        and other.get("parts")
+                        and math.dist(c["at"], other["at"]) <= 0.02,
+                        "related hardware at workpoint",
+                        other["id"],
+                    )
                 continue
             counts = Counter(part["kind"] for part in c["parts"])
             expect(

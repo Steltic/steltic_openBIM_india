@@ -627,8 +627,8 @@ class DesignSheets:
             solids.update(self.scene.selected([p["id"] for p in parts if p["kind"] == kind], kind))
         plate_rows = [p for p in parts if p["kind"] == "plate"]
 
-        # Select the broadest physical plate, so the section witnesses bolt holes
-        # and counterbores through a bearing or end plate when those are authored.
+        # A drilled eye, lug or bolt plate gives a useful physical cut even when
+        # an unperforated cap or a stiffener in the same group is larger.
         def face_area(p):
             ring = np.asarray(p["outline"])
             return (
@@ -636,7 +636,7 @@ class DesignSheets:
                 * 0.5
             )
 
-        plate = max(plate_rows, key=face_area, default=None)
+        plate = max(plate_rows, key=lambda p: (len(p.get("openings", [])), face_area(p)), default=None)
         if plate:
             outline = np.asarray(plate["outline"])
             normal = np.asarray(plane(plate["outline"])[3])
@@ -823,15 +823,29 @@ class DesignSheets:
             y -= 24
         if connection.get("description"):
             y = self.paragraph(x, y - 4, W - x - 88, connection["description"], 15, SOFT)
+        references = []
         if not parts:
+            for n, (_, rows) in enumerate(self.groups, 1):
+                for other in rows:
+                    if (
+                        other.get("parts")
+                        and connection.get("unit") == other.get("unit")
+                        and set(connection["members"]).intersection(other["members"])
+                        and math.dist(connection["at"], other["at"]) <= 0.02
+                    ):
+                        references.append({"id": other["id"], "sheet": f"D-{n:03}"})
             y = self.paragraph(
                 x,
                 y - 2,
                 W - x - 88,
-                "OPEN   |   Connection hardware and its receiving interface await physical detailing.",
+                "No parts are assigned to this record. The source note identifies the interface and its engineering status.",
                 16,
                 HOLD,
             )
+            for ref in references[:4]:
+                y = self.paragraph(
+                    x, y, W - x - 88, f"{ref['sheet']}   {ref['id']}   |   Hardware at this workpoint", 14, BLUE
+                )
         params = connection.get("parameters", {})
         if not count["weld"]:
             name = connection["type"].lower()
@@ -846,6 +860,8 @@ class DesignSheets:
                 interface = "member to end or connection plate"
             elif "doubler" in name:
                 interface = "doubler perimeter to column web"
+            elif "cjp" in name or "moment" in name:
+                interface = "welded member-to-connection interface"
             if interface:
                 y = self.paragraph(
                     x,
@@ -877,6 +893,7 @@ class DesignSheets:
                 members=connection["members"],
                 part_ids=sorted(component_ids),
                 support_ids=sorted(foundation),
+                related_at_workpoint=references,
                 cut_plate=plate["id"] if plate else None,
                 section_origin_mm=cut_origin.tolist(),
                 section_normal=normal.tolist(),

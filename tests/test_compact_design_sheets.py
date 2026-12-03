@@ -65,6 +65,24 @@ def test_same_family_different_anchor_sizes_retains_both_representatives():
     assert {row["id"] for row, _ in representatives(data)} == {"K1", "K2", "K3"}
 
 
+def test_reference_node_links_to_the_physical_joint_at_its_workpoint(tmp_path):
+    data = json.loads(FIXTURE.read_bytes())
+    # A retained analysis node and the separately detailed anchor group share
+    # the column endpoint. The node's sheet must identify who owns the hardware.
+    data["connections"].append(dict(id="BASE-NODE", type="workpoint", members=["COL-1"], at=[0, 0, 0]))
+    source = tmp_path / "workpoint.json"
+    source.write_text(json.dumps(data), encoding="utf8")
+    folder = tmp_path / "drawings"
+    cert = deliver(source, folder, compact=True)
+    assert cert["artifact_status"] == "pass", cert["findings"]
+    reg = json.loads((folder / "drawing_register.json").read_bytes())
+    entry = next(g for g in reg["connection_details"] if g["representative"] == "BASE-NODE")
+    assert [o["id"] for o in entry["related_at_workpoint"]] == ["K1"]
+    with pymupdf.open(folder / "drawings.pdf") as doc:
+        page = next(p for p in doc if "Workpoint   /   BASE-NODE" in p.get_text())
+        assert "No parts are assigned to this record" in page.get_text() and "K1" in page.get_text()
+
+
 def test_declared_tapered_end_fit_preserves_workline_and_distinguishes_contact_from_gap(tmp_path):
     data = json.loads(FIXTURE.read_bytes())
     rafter = next(r for r in data["members"] if r["id"] == "RF-1")
