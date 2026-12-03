@@ -55,6 +55,14 @@ def ref_list(row, field, known):
         raise ValueError(f"{row['id']}: repeated {field} reference")
 
 
+def is_insulation_panel(role):
+    """Identify an authored insulation layer independently of an insulated roof or wall assembly."""
+    words = role.casefold().replace("-", " ").split()
+    if words and words[-1] in ("infill", "layer", "blanket", "board"):
+        words.pop()
+    return bool(words) and words[-1] == "insulation"
+
+
 def panel_shape(row):
     outer = row.get("outline", [])
     if not isinstance(outer, list) or len(outer) < 3:
@@ -119,6 +127,10 @@ def validate(data):
         text(material.get("standard"), "material standard or source")
         if "fy_mpa" in material:
             positive(material["fy_mpa"], "material yield strength")
+        if "density_kg_m3" in material:
+            positive(material["density_kg_m3"], "material density")
+        if "density_basis" in material:
+            text(material["density_basis"], "material density basis")
     shapes = {}
     for name, profile in profiles.items():
         text(name, "profile id")

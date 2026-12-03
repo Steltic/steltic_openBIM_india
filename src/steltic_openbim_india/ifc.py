@@ -15,7 +15,7 @@ import ifcopenshell.api.context
 from shapely import set_precision, to_wkb
 
 from .geometry import annular_weld_boundaries, counterbore_tools, dot, frame, member_body_ends, project, sub, weld_outline
-from .model import at_level, design_status, panel_shape, unit_levels
+from .model import at_level, design_status, is_insulation_panel, panel_shape, unit_levels
 from .profiles import polygon, section_polygons
 from .end_fits import connection_fits, local_planes
 
@@ -248,6 +248,7 @@ class Exchange:
         mat = self.data["materials"].get(row.get("material"), {})
         return dict(SourceId=row["id"], Role=role, Profile=row.get("profile"), EndProfile=row.get("end_profile"),
                     Material=row.get("material"), Grade=mat.get("grade"), Standard=mat.get("standard"), FyMPa=mat.get("fy_mpa"),
+                    SourceDensityKgM3=mat.get("density_kg_m3"), SourceDensityBasis=mat.get("density_basis"),
                     CheckIds=row.get("checks", []), Unit=row.get("unit"), **other)
 
     def member(self, row):
@@ -354,6 +355,10 @@ class Exchange:
     def panel(self, row):
         role = row["role"]
         lower = role.lower()
+        if is_insulation_panel(role):
+            obj = self.plate(row, "IfcCovering", role)
+            obj.PredefinedType = "INSULATION"
+            return obj
         if "pedestal" in lower or "footing" in lower:
             kind = "IfcFooting"
         elif "grout" in lower:

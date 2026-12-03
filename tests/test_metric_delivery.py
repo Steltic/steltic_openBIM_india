@@ -22,6 +22,31 @@ def fixture():
     return load(FIXTURE)[0]
 
 
+def test_thermal_infill_is_a_covering_with_its_own_opening(tmp_path):
+    data = fixture()
+    panel = copy.deepcopy(data["panels"][0])
+    panel.update(id="INS-1", role="Roof insulation infill", material="Wool", thickness_mm=50)
+    data["materials"]["Wool"] = {"grade": "Mineral wool", "standard": "Synthetic fixture",
+                                 "density_kg_m3": 40, "density_basis": "Design upper limit"}
+    data["panels"].append(panel)
+    source = tmp_path / "infill.json"
+    source.write_text(json.dumps(data), encoding="utf8")
+    folder = tmp_path / "delivery"
+    status = deliver(source, folder)
+    assert status["artifact_status"] == "pass", status["findings"]
+    model = ifcopenshell.open(str(folder / "model.ifc"))
+    covering, = model.by_type("IfcCovering")
+    assert (covering.Tag, covering.PredefinedType) == ("INS-1", "INSULATION")
+    assert covering.HasOpenings[0].RelatedOpeningElement.Tag == "INS-1/opening/1"
+    assert covering.Representation.Representations[0].Items[0].Depth == 50
+    assert ifcopenshell.util.element.get_material(covering).Name == "Wool"
+    source_properties = ifcopenshell.util.element.get_psets(covering)["Steltic_India_Source"]
+    assert source_properties["SourceDensityKgM3"] == 40
+    assert source_properties["SourceDensityBasis"] == "Design upper limit"
+    wall, = model.by_type("IfcWall")
+    assert wall.Tag == "W1"
+
+
 def test_locked_rebuild_hashes_the_actual_model(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1]/"tools"))
     from validate_examples import pipeline_fingerprint
