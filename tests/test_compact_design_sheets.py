@@ -7,7 +7,7 @@ import pymupdf
 
 from steltic_openbim_india.audit import audit
 from steltic_openbim_india.delivery import deliver
-from steltic_openbim_india.design_sheets import representatives
+from steltic_openbim_india.design_sheets import base_assemblies, representatives
 
 
 FIXTURE = Path(__file__).parent / "fixtures" / "metric_frame.json"
@@ -63,6 +63,17 @@ def test_same_family_different_anchor_sizes_retains_both_representatives():
     next(p for p in alternate["parts"] if p["kind"] == "bolt")["diameter_mm"] = 24
     data["connections"].append(alternate)
     assert {row["id"] for row, _ in representatives(data)} == {"K1", "K2", "K3"}
+
+
+def test_base_plan_counts_the_anchored_support_once():
+    base = {"id": "SUPPORT", "type": "base plate", "at": [0, 0, 0], "parameters": {"anchor_count": 8}}
+    assert base_assemblies(
+        [
+            {"id": "GUSSET", "type": "braced frame base gusset", "at": [0, 0, 0]},
+            {"id": "CAP", "type": "column base", "at": [0, 0, 0]},
+            base,
+        ]
+    ) == [base]
 
 
 def test_reference_node_links_to_the_physical_joint_at_its_workpoint(tmp_path):

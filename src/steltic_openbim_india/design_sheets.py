@@ -120,6 +120,21 @@ def base_panel(row):
     return any(word in row["role"].lower() for word in ("pedestal", "grout", "foundation"))
 
 
+def base_assemblies(connections):
+    """One foundation support per workpoint, identified by its base or anchors."""
+    at = {}
+    for c in connections:
+        family = c["type"].lower()
+        anchors = c.get("parameters", {}).get("anchor_count", 0)
+        if not (anchors or "base plate" in family or family in {"base", "column base", "base connection"}):
+            continue
+        key = tuple(round(float(v), 2) for v in c["at"])
+        rank = (bool(anchors), "base plate" in family, len(c.get("parts", [])))
+        if key not in at or rank > at[key][0]:
+            at[key] = (rank, c)
+    return [c for _, c in at.values()]
+
+
 def limits(points):
     p = np.asarray(points)
     return tuple(zip(p.min(axis=0), p.max(axis=0)))
@@ -327,7 +342,7 @@ class DesignSheets:
             return
         grid = [sorted(g, key=lambda p: p[1]) for g in grid]
         unit_parts = [c for c in self.data.get("connections", []) if (c.get("unit") or "") == unit_name]
-        bases = [c for c in unit_parts if "base" in c["type"].lower()]
+        bases = base_assemblies(unit_parts)
         for base in (True, False):
             no = f"S-{index}01" if base else f"S-{index}02"
             title = "Base and anchor set-out" if base else "Roof framing and bracing plan"
