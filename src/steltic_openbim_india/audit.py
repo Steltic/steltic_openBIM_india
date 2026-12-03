@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import gzip
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -52,6 +53,14 @@ def audit(handoff, delivery):
             details["separation_joints"]=register.get("separation_joints",[])
             details["interunit_plate_clashes"]=register.get("interunit_plate_clashes",[])
             details["bolt_plate_fit"]=register.get("bolt_plate_fit",{})
+            if register.get("drawing_set")=="compact":
+                from .audit_design_sheets import audit_design_sheets
+                index=folder/"connection_locations.csv"
+                expect(index.is_file(),"artifact exists",index.name)
+                if index.is_file():
+                    hashes[index.name]=digest(index)
+                    expect(register.get("connection_index_sha256")==hashes[index.name],"revision binding",index.name)
+                return audit_design_sheets(source,paths["drawings.pdf"],register,expect)
             return audit_pdf(source,paths["drawings.pdf"],register,expect)
         examine("pdf",pdf)
     checks = Counter(r.get("status","review") for r in source.get("checks", []))
@@ -70,6 +79,17 @@ def audit(handoff, delivery):
     member_fit=ifc.get("member_intersections",{}).get("status","unverified")
     if ifc.get("end_fits_held_for_bearings") or ifc.get("end_fits_held_for_fin_support"):
         member_fit="hold"
+    if any(row["status"]=="open" for row in ifc.get("declared_fit_contacts",[])):
+        member_fit="hold"
+    clash_index=folder/"member_intersections.csv"
+    if clash_index.exists() and ifc:
+        roles={r["id"]:r["role"] for r in source["members"]}
+        expected=ifc["member_intersections"]["pairs"]
+        with clash_index.open(encoding="utf8",newline="") as stream:
+            rows=list(csv.DictReader(stream))
+        actual=[(r.get("first_member"),r.get("first_role"),r.get("second_member"),r.get("second_role"),r.get("intersection_mm3")) for r in rows]
+        expect(actual==[(a,roles[a],b,roles[b],str(v)) for a,b,v in expected],"saved member intersections",clash_index.name)
+        hashes[clash_index.name]=digest(clash_index)
     return {"certificate_version":"1.1", "project":source["project"]["id"], "artifact_status":"fail" if counts else "pass",
             "member_coordination":member_fit, "member_issue_hold":bool(counts) or member_fit!="clear",
             "design_status":design, "source_check_counts":dict(checks), "located_joints_without_parts":unresolved_joints,

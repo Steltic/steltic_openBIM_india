@@ -8,7 +8,7 @@ from numbers import Real
 from pathlib import Path
 from pathlib import PureWindowsPath
 
-from .geometry import counterbore_tools, frame, plane, project
+from .geometry import counterbore_tools, dot, frame, member_body_ends, plane, project, sub, unit
 from .profiles import polygon, positive, section_polygons
 
 
@@ -273,6 +273,40 @@ def validate(data):
                     raise ValueError(f"{part['id']}: unsupported weld_type {part['weld_type']!r}")
             else:
                 raise ValueError(f"{part['id']}: unsupported connection part")
+    for m in members.values():
+        fits=m.get("end_fits",[])
+        if not isinstance(fits,list):
+            raise ValueError(f"{m['id']}: end_fits must be a list")
+        if not fits: continue
+        start,finish=member_body_ends(m)
+        direction=unit(sub(finish,start))
+        low,high=0.,math.dist(start,finish)
+        seen=set()
+        for f in fits:
+            end=f.get("end")
+            if type(end) is not int or end not in (0,1):
+                raise ValueError(f"{m['id']}: declared fit end must be 0 or 1")
+            joint=connections.get(f.get("connection"),{})
+            if m["id"] not in joint.get("members",[]):
+                raise ValueError(f"{m['id']}: declared fit must belong to a connected joint")
+            allowed=(set(joint["members"])-{m["id"]}) | {p["id"] for p in joint.get("parts",[])}
+            ref_list({**f,"id":m["id"]},"receivers",allowed)
+            if not f.get("receivers"):
+                raise ValueError(f"{m['id']}: declared fit must identify the receiving steel")
+            point=vector(f.get("point_mm"),"fit plane point")
+            normal=unit(vector(f.get("inward"),"inward fit normal"))
+            cosine=dot(direction,normal)
+            if (cosine if end==0 else -cosine)<1e-5:
+                raise ValueError(f"{m['id']}: fit normal must point into the kept member")
+            station=dot(normal,sub(point,start))/cosine
+            sig=(end,f["connection"],tuple(sorted(f["receivers"])),tuple(round(q,7) for q in normal),round(station,3))
+            if sig in seen:
+                raise ValueError(f"{m['id']}: duplicate physical fit plane")
+            seen.add(sig)
+            if end==0: low=max(low,station)
+            else: high=min(high,station)
+        if high-low<=.02:
+            raise ValueError(f"{m['id']}: declared end planes consume its centreline")
     return data
 
 

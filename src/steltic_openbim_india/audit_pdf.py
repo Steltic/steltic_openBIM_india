@@ -18,6 +18,10 @@ def normal(text):
     return " ".join(text.replace("\u2013", "-").replace("\u2212", "-").split()).casefold()
 
 
+def fit_key(member,end,joint,references,normal,station):
+    return member,end,joint,references,tuple(round(float(v),4) for v in normal),round(float(station),4)
+
+
 def schedule_rows(page, kind):
     """Read data by its printed row baseline and column positions in the PDF."""
     spans = [s for b in page.get_text("dict")["blocks"] for line in b.get("lines", []) for s in line["spans"]]
@@ -26,7 +30,7 @@ def schedule_rows(page, kind):
               "members":["Mark","Role","Start section","End section if tapered","Material","Count","Min length (mm)","Max length (mm)"],
               "preparation":["Member occurrence","Start cutback (mm)","End cutback (mm)",
                              "Stock length (mm)" if "Stock length (mm)" in headings else "Physical length (mm)","Operations","Set-out"],
-              "fits":["Member occurrence","End","Joint","Receiving plates","Inward normal X, Y, Z","Axis station (mm)","Fitted axis length (mm)"],
+              "fits":["Member occurrence","End","Joint","Receiving steel" if "Receiving steel" in headings else "Receiving plates","Inward normal X, Y, Z","Axis station (mm)","Fitted axis length (mm)"],
               "machining":["Set-out","Operation","Tool","Diameter or depth (mm)","Local X, Y, Z (mm)"]}[kind]
     starts = [headings[t] for t in titles] + [page.rect.width-45]
     cols = [[] for _ in titles]
@@ -42,7 +46,7 @@ def schedule_rows(page, kind):
     result = {}
     for lo, hi in zip(starts_y, starts_y[1:]+[page.rect.height-124]):
         cells = ["".join(t for y,t in sorted(column) if lo-.4 <= y < hi-.4) for column in cols]
-        key = tuple(cells[:3]) if kind == "fits" else (cells[0],cells[1]) if kind=="machining" else cells[0]
+        key = fit_key(*cells[:3],cells[3].replace(" ",""),cells[4].split(","),cells[5]) if kind == "fits" else (cells[0],cells[1]) if kind=="machining" else cells[0]
         result[key] = cells
     return result
 
@@ -218,7 +222,8 @@ def audit_pdf(source, path, register, expect):
                (cells[3]=="-" if dc is None else abs(float(cells[3])-dc)<=.000051), "printed calculation decision and value",check["id"])
     if register.get("schema_version") == "1.1" or "fitted_end_planes" in register:
         expected = set()
-        recorded = {(row["member"], row["end"], row["joint"]):row for row in register.get("fitted_end_planes", [])}
+        recorded = {fit_key(row["member"],"Start" if row["end"]==0 else "Finish",row["joint"],",".join(row["plates"]),
+                            row["inward_local"],row["station_mm"]):row for row in register.get("fitted_end_planes", [])}
         for member_id, fits in connection_fits(source).items():
             member = members[member_id]
             axes = np.array(frame(member["start"], member["end"], member.get("ref_direction")))
@@ -230,15 +235,15 @@ def audit_pdf(source, path, register, expect):
             axis_finish = min([length-finish] + [s for f,s in zip(fits,stations) if f.end == 1])
             for f,station in zip(fits,stations):
                 end = "Start" if f.end == 0 else "Finish"
-                keys = (member_id,end,f.joint)
+                keys = fit_key(member_id,end,f.joint,",".join(f.references),axes@f.inward,station)
                 expected.add(keys)
-                row = recorded.get((member_id,f.end,f.joint))
+                row = recorded.get(keys)
                 cells = tables["fits"].get(keys)
                 values = [*(axes @ f.inward), station, axis_finish-axis_start]
-                expect(row and row["plates"] == list(f.plates) and
+                expect(row and row["plates"] == list(f.references) and
                        np.allclose([*row["inward_local"],row["station_mm"],row["fitted_axis_mm"]],values,rtol=0,atol=1e-7),
                        "fitted drawing register against connection plane", keys)
-                expect(cells and cells[3].replace(" ","") == ",".join(f.plates) and
+                expect(cells and cells[3].replace(" ","") == ",".join(f.references) and
                        np.allclose([float(v) for v in [*cells[4].split(","),*cells[5:7]]], values,rtol=0,atol=.00006),
                        "printed receiving plate, end plane and fitted axis length", keys)
         expect(expected == set(tables["fits"]) and len(recorded) == len(expected),

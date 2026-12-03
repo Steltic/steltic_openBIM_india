@@ -6,7 +6,7 @@ import math
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from .geometry import dot, frame, member_body_ends, plane, project, sub
+from .geometry import dot, frame, member_body_ends, plane, project, sub, unit
 from .profiles import section_polygons
 from .top_bearing import TopBearings
 
@@ -18,6 +18,17 @@ class EndFit:
     end: int
     point: tuple
     inward: tuple
+    receivers: tuple = ()
+
+    @property
+    def references(self):
+        return self.receivers or self.plates
+
+    def identity(self):
+        result={"end":self.end,"joint":self.joint,"plates":list(self.plates)}
+        if self.receivers:
+            result["receivers"]=list(self.receivers)
+        return result
 
 
 def connection_fits(data, conflicts=None, unsupported_fins=None):
@@ -26,6 +37,10 @@ def connection_fits(data, conflicts=None, unsupported_fins=None):
     bearings = defaultdict(list)
     top_bearings = None
     profiles = {}
+    for m in members.values():
+        for f in m.get("end_fits",[]):
+            result[m["id"]].append(EndFit(f["connection"],(),f["end"],tuple(f["point_mm"]),
+                                          tuple(unit(f["inward"])),tuple(f["receivers"])))
     for joint in data.get("connections", []):
         if "bearing" in joint["type"].casefold() or joint["type"].casefold() == "purlin cleat":
             plates = [part for part in joint.get("parts", []) if part["kind"] == "plate"]
@@ -59,6 +74,8 @@ def connection_fits(data, conflicts=None, unsupported_fins=None):
         for row in group:
             fit = plate_stop(row, joint, plates, fin)
             if fit:
+                if any(f.receivers and f.end==fit.end and f.joint==fit.joint for f in result.get(row["id"],())):
+                    continue
                 if fin:
                     coverage = fin_support(row, fit, plates, receivers, data["profiles"], profiles)
                     if any(c["supported_mm"] < c["root_height_mm"]-.02 for c in coverage):
@@ -199,5 +216,8 @@ def plate_stop(member, joint, plates, fin):
 def local_planes(member, fits):
     origin = member_body_ends(member)[0]
     axes = frame(member["start"], member["end"], member.get("ref_direction"))
-    return tuple((tuple(round(dot(fit.inward, axis), 10) for axis in axes),
-                  round(dot(fit.inward, sub(fit.point, origin)), 6)) for fit in fits)
+    planes=((tuple(round(dot(fit.inward, axis), 10) for axis in axes),
+             round(dot(fit.inward, sub(fit.point, origin)), 6)) for fit in fits)
+    # One cut can bear on two different named seats. Preserve every source
+    # reference and contact measurement while cutting its physical plane once.
+    return tuple(dict.fromkeys(planes))
