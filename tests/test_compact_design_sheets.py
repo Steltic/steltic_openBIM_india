@@ -81,3 +81,28 @@ def test_declared_tapered_end_fit_preserves_workline_and_distinguishes_contact_f
         assert abs(rows[0]["receiver_gap_mm"]["COL-1"] - (pos - 150)) < 0.02
         if expected == "open":
             assert result["member_coordination"] == "hold"
+
+
+def test_coplanar_two_seat_receivers_remain_identified_in_exhaustive_set(tmp_path):
+    data = json.loads(FIXTURE.read_bytes())
+    joint = data["connections"][1]
+    joint["parts"] = [
+        dict(
+            id="SEAT",
+            kind="plate",
+            material="E250",
+            outline=[[150, 25, 3720], [150, 25, 3780], [150, 50, 3780], [150, 50, 3720]],
+            thickness_mm=10,
+        )
+    ]
+    rafter = next(m for m in data["members"] if m["id"] == "RF-1")
+    rafter["end_fits"] = [
+        dict(end=0, connection="K2", point_mm=[150, 0, 3800], inward=[1, 0, 0], receivers=[key])
+        for key in ("COL-1", "SEAT")
+    ]
+    handoff = tmp_path / "double-seat.json"
+    handoff.write_text(json.dumps(data), encoding="utf8")
+    result = deliver(handoff, tmp_path / "issue")
+    assert result["artifact_status"] == "pass", result["findings"]
+    contacts = result["readback"]["ifc"]["declared_fit_contacts"]
+    assert [list(r["receiver_gap_mm"]) for r in contacts] == [["COL-1"], ["SEAT"]]

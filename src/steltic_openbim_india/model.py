@@ -299,7 +299,7 @@ def validate(data):
             if (cosine if end==0 else -cosine)<1e-5:
                 raise ValueError(f"{m['id']}: fit normal must point into the kept member")
             station=dot(normal,sub(point,start))/cosine
-            sig=(end,tuple(round(q,7) for q in normal),round(station,3))
+            sig=(end,f["connection"],tuple(sorted(f["receivers"])),tuple(round(q,7) for q in normal),round(station,3))
             if sig in seen:
                 raise ValueError(f"{m['id']}: duplicate physical fit plane")
             seen.add(sig)

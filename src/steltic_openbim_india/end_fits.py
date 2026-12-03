@@ -216,5 +216,8 @@ def plate_stop(member, joint, plates, fin):
 def local_planes(member, fits):
     origin = member_body_ends(member)[0]
     axes = frame(member["start"], member["end"], member.get("ref_direction"))
-    return tuple((tuple(round(dot(fit.inward, axis), 10) for axis in axes),
-                  round(dot(fit.inward, sub(fit.point, origin)), 6)) for fit in fits)
+    planes=((tuple(round(dot(fit.inward, axis), 10) for axis in axes),
+             round(dot(fit.inward, sub(fit.point, origin)), 6)) for fit in fits)
+    # One cut can bear on two different named seats. Preserve every source
+    # reference and contact measurement while cutting its physical plane once.
+    return tuple(dict.fromkeys(planes))
