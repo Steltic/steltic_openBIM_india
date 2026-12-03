@@ -341,7 +341,8 @@ class Exchange:
         depth = row["thickness_mm"]
         rep = self.panel_body(shape,depth)
         obj = self.product(kind, row, role, origin, x, z, [rep], parent, level)
-        self.props(obj, row["id"], self.source_props(row, role, ThicknessMm=depth, Counterbores=row.get('counterbores')))
+        deck = {"SpanDirection": row.get("deck_span_direction"), "BearingMembers": row.get("bearing_members")} if "slab_usage" in row else {}
+        self.props(obj, row["id"], self.source_props(row, role, ThicknessMm=depth, Counterbores=row.get('counterbores'), **deck))
         for i, hole in enumerate(row.get("openings", []), 1):
             oid = f"{row['id']}/opening/{i}"
             rep = self.panel_body(polygon(project(hole,basis)),depth)
@@ -356,6 +357,10 @@ class Exchange:
     def panel(self, row):
         role = row["role"]
         lower = role.lower()
+        if "slab_usage" in row:
+            obj = self.plate(row, "IfcSlab", role)
+            obj.PredefinedType = row["slab_usage"].upper()
+            return obj
         equipment = {"pv module": ("IfcSolarDevice", "SOLARPANEL"),
                      "photovoltaic module": ("IfcSolarDevice", "SOLARPANEL"),
                      "pv mounting rail": ("IfcDiscreteAccessory", "USERDEFINED"),
@@ -435,6 +440,7 @@ class Exchange:
                 p = self.product(cls, part, kind, a, x, z, [rep], obj, level, PredefinedType=subtype)
                 self.props(p, part["id"], self.source_props(part, kind, **metadata))
             parts.append(p)
+            self.elements[part["id"]] = p
         self.aggregate(obj, parts, "parts:" + key)
         for target in row["members"]:
             self.root("IfcRelConnectsElements", f"receives:{key}:{target}",
@@ -504,6 +510,11 @@ class Exchange:
                           RelatingElement=self.elements[host], RelatedElement=self.elements[row["id"]])
         for row in self.data.get("connections", []):
             self.connection(row)
+        for row in self.data.get("panels", []):
+            if "slab_usage" in row:
+                for support in row.get("bearing_members", []):
+                    self.root("IfcRelConnectsElements", f"bearing:{support}:{row['id']}",
+                              RelatingElement=self.elements[support], RelatedElement=self.elements[row["id"]])
         for (uid,name), products in self.contained.items():
             self.root("IfcRelContainedInSpatialStructure", f"contain:{uid}:{name}", RelatedElements=products, RelatingStructure=self.storeys[uid,name][0])
         for key, products in self.materials.items():
