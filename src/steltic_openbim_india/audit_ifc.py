@@ -20,6 +20,7 @@ from .audit_features import check as check_member_openings, mesh as feature_mesh
 from .bolt_fit import assembly as measure_bolts
 from .end_fits import connection_fits, local_planes
 from .member_clashes import body_of, measure_members, read_members
+from .model import is_insulation_panel
 
 
 MM_TOL = 0.02
@@ -246,6 +247,8 @@ def audit_ifc(source, path, source_hash, expect):
             expect(material and material.Name == row["material"] and material.Description == f"{spec['standard']} | {spec['grade']}"
                    and props.get("Grade") == spec["grade"] and props.get("Standard") == spec["standard"]
                    and props.get("FyMPa") == spec.get("fy_mpa"), "material and grade", key)
+            expect(props.get("SourceDensityKgM3") == spec.get("density_kg_m3")
+                   and props.get("SourceDensityBasis") == spec.get("density_basis"), "source material density and basis", key)
         body = next((r for r in (obj.Representation.Representations if obj.Representation else ()) if r.RepresentationIdentifier=="Body"), None)
         if body and body.id() not in cached_shapes:
             cached_shapes.add(body.id())
@@ -413,7 +416,9 @@ def audit_ifc(source, path, source_hash, expect):
         required = Polygon(local(row["outline"]), [local(h) for h in row.get("openings",[])])
         actual = areas(solid.SweptArea)
         role = str(obj.ObjectType or "").lower()
-        if building_surface and ("roof" in role or "floor" in role or role=="amenity deck") and not any(t in role for t in ("airlock","canopy")):
+        if building_surface and is_insulation_panel(row["role"]):
+            expect(obj.is_a("IfcCovering") and obj.PredefinedType == "INSULATION", "thermal covering class and type", key)
+        elif building_surface and ("roof" in role or "floor" in role or role=="amenity deck") and not any(t in role for t in ("airlock","canopy")):
             unit = row.get("unit","Main")
             ring = [world(mat,[x,y,0.]) for x,y in actual.exterior.coords]
             holes = [[world(mat,[x,y,0.])[:2] for x,y in inner.coords] for inner in actual.interiors]
