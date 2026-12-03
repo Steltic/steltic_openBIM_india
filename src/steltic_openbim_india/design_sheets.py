@@ -13,6 +13,7 @@ from reportlab.pdfgen.canvas import Canvas
 from .drawings import W, H, MM, fit, printed, wrap
 from .drawing_solids import ISO, Scene, Surface, polygon_rings, section, surfaces, unit, view_axes
 from .geometry import plane
+from .interface_sheets import draw_interfaces
 from .model import design_status
 from .profiles import section_polygons
 from .runway_sheets import GIRDERS, draw_runways, runway_inventory
@@ -742,7 +743,9 @@ class DesignSheets:
             if plate:
                 labels.append(plate["id"])
             for kind in ("bolt", "weld"):
-                match = next((p["id"] for p in parts if p["kind"] == kind), None)
+                options = [p for p in parts if p["kind"] == kind]
+                choice = max(options, key=lambda p: p.get("weld_type") in {"cjp", "annular_cjp"}, default=None)
+                match = choice["id"] if choice else None
                 if match:
                     labels.append(match)
             second = next((p["id"] for p in plate_rows if p["id"] not in labels), None)
@@ -951,6 +954,7 @@ class DesignSheets:
         self.member_sections()
         for i, (chosen, family) in enumerate(self.groups, 1):
             self.connection(i, chosen, family)
+        interfaces = draw_interfaces(self)
         self.c.save()
         return dict(
             drawing_set="compact",
@@ -960,6 +964,7 @@ class DesignSheets:
             dimensions=self.dimensions,
             connection_details=self.details,
             runway_views=self.runways,
+            interface_details=interfaces,
             design_status=self.status,
             separation_joints=self.gaps,
             interunit_plate_clashes=self.clashes,

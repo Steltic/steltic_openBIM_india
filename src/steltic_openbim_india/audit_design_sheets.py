@@ -100,6 +100,7 @@ def audit_design_sheets(source, path, register, expect):
     if "runway_views" in register:
         expect(Counter(k for g in runways for k in g["girders"]) == Counter(gantry.keys()), "runway girder coverage", path)
     runway_pages = {g[k]: (k, g) for g in runways for k in ("plan", "section")}
+    interfaces = {g["sheet"]: g for g in register.get("interface_details", [])}
     with pymupdf.open(path) as pdf:
         expect(len(pdf) == len(sheets), "A1 sheet count", len(pdf))
         for p, s in zip(pdf, sheets):
@@ -126,6 +127,22 @@ def audit_design_sheets(source, path, register, expect):
             expect(ink > 60 and len(p.get_drawings()) >= 4, "printed graphical sheet", number)
             if s["kind"] == "sections":
                 printed_sections += " " + text
+            if number in interfaces:
+                entry = interfaces[number]
+                source_joint = parts.get(entry["joint"], {})
+                ids = {p["id"]: p for p in source_joint.get("parts", [])}
+                expect(entry["joint"] in parts and entry["joint"] in text and all(k in parts for k in entry["occurrences"]),
+                       "saved interface source", number)
+                for key in entry["part_ids"]:
+                    expect(key in ids and key in text and entry["section_areas_mm2"].get(key, 0) > 0.,
+                           "section through named interface component", key)
+                if entry["kind"] == "weld_interface":
+                    expect(all(ids.get(k, {}).get("weld_type") == "cjp" for k in entry["part_ids"])
+                           and entry["closeup_areas_mm2"].get(entry["closeup_weld"], 0.) > 0.,
+                           "cut through the deposited root metal", number)
+                else:
+                    expect(any(entry["elevation_areas_mm2"].get(k, 0) > 0. for k in entry["part_ids"]),
+                           "below-plate key elevation", number)
             if number in runway_pages:
                 kind, g = runway_pages[number]
                 axis = np.asarray(g["along"], float)
@@ -220,6 +237,7 @@ def audit_design_sheets(source, path, register, expect):
     if groups:
         expect(set(witnesses) <= seen, "printed joint families", path)
     expect(set(runway_pages) <= seen, "printed runway sheets", path)
+    expect(set(interfaces) <= seen, "printed interface sections", path)
     for m in source["members"]:
         expect(
             m["profile"] in printed_sections
@@ -236,4 +254,5 @@ def audit_design_sheets(source, path, register, expect):
         "matched_plate_edges": measured,
         "rendered_pages": len(seen),
         "runway_views": len(runways),
+        "interface_sections": len(interfaces),
     }

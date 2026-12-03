@@ -86,3 +86,70 @@ def test_primary_bearings_separate_end_restraints_and_share_translated_repeats()
         )
     groups = representatives(dict(connections=joints))
     assert sorted(sorted(r["id"] for r in group) for _, group in groups) == [["E1", "E2"], ["I1"], ["I2"]]
+
+
+def test_explicit_root_and_buried_key_receive_physical_sections(tmp_path):
+    data = json.loads((Path(__file__).parent / "fixtures/metric_frame.json").read_bytes())
+    base = data["connections"][0]
+    base["parameters"] = dict(shear_key_penetration_mm=70)
+    base["parts"].append(
+        dict(
+            id="K1-KEY",
+            kind="plate",
+            material="E250",
+            thickness_mm=12,
+            outline=[[-65, -6, -86], [-65, -6, -16], [65, -6, -16], [65, -6, -86]],
+        )
+    )
+    data["members"].append(
+        dict(
+            id="BR",
+            role="crane bracket",
+            profile="I300",
+            material="E250",
+            start=[154, 0, 1800],
+            end=[600, 0, 1800],
+        )
+    )
+    welds = []
+    for name, a, b, throat in [
+        ("HIGH", [152, -75, 1945], [152, 75, 1945], 10),
+        ("LOW", [152, -75, 1655], [152, 75, 1655], 10),
+        ("WEB", [152, 0, 1660], [152, 0, 1940], 7),
+    ]:
+        welds.append(
+            dict(
+                id="ROOT-" + name,
+                kind="weld",
+                weld_type="cjp",
+                material="E250",
+                throat_mm=throat,
+                width_mm=4.0,
+                start=a,
+                end=b,
+            )
+        )
+    data["connections"].append(
+        dict(
+            id="ROOT",
+            type="bracket root",
+            at=[150, 0, 1800],
+            members=["BR", "COL-1"],
+            parameters=dict(root_opening_mm=4),
+            parts=welds,
+        )
+    )
+    src = tmp_path / "root.json"
+    src.write_text(json.dumps(data))
+    out = tmp_path / "review"
+    cert = deliver(src, out, compact=True)
+    assert cert["artifact_status"] == "pass", cert["findings"]
+    assert cert["readback"]["pdf"]["interface_sections"] == 2
+    reg = json.loads((out / "drawing_register.json").read_bytes())
+    interfaces = {r["kind"]: r for r in reg["interface_details"]}
+    root = interfaces["weld_interface"]
+    key = interfaces["key_interface"]
+    assert root["section_areas_mm2"]["ROOT-HIGH"] == 1500
+    assert root["closeup_width_depth_mm"] == [4.0, 10.0]
+    assert key["section_areas_mm2"]["K1-KEY"] == 1560
+    assert key["physical_xyz_min_mm"][2] == -86 and key["physical_xyz_max_mm"][2] == -16

@@ -19,6 +19,8 @@ Add `--compact` to `deliver` or `deliver-job` for a graphical design set. It inc
 
 Where the source includes runway girders, the compact set also locates the crane supports and draws a transverse section through the bearing and another in the girder span. Physical rail head elevations, centre spacing and running lengths come from the saved IFC. The joint details identify fixed and guided girder ends where the handoff specifies their restraints.
 
+Bracket roots with declared full-penetration welds receive a section through the deposited metal and a close-up at the root opening. Bases with explicit below-plate keys receive sections through the key and anchor ring at depth, with the key steel elevations and specified pedestal penetration shown separately.
+
 ## Use a native India job
 
 1. Design the building in [Steltic India HR](https://github.com/Steltic/steltic_india) or [Steltic India CFS](https://github.com/Steltic/steltic_CFS_india). Record the building layout, datums, openings, connection locations and actual shop parts as the design proceeds. The [physical exchange guide](contracts/INDIA_HANDOFF.md) and [JSON schema](src/steltic_openbim_india/handoff.schema.json) describe the fields.
