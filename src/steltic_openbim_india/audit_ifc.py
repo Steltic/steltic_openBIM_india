@@ -74,6 +74,32 @@ def check_fin_faces(fits, joints, products, members, matrix, expect):
     return count
 
 
+def declared_fit_contacts(model, fits, products, members):
+    """Measure the nearest named material within a one-millimetre band at each fitted end."""
+    declared=[(k,f) for k,faces in fits.items() for f in faces if f.receivers]
+    if not declared: return []
+    known={m.product.Tag:m for m in members}
+    missing={k for _,f in declared for k in f.receivers if k not in known}
+    for m in read_members(model,[products[k] for k in missing]):
+        known[m.product.Tag]=m
+    @lru_cache(maxsize=None)
+    def shape(key):
+        m=known[key]
+        return m.solid.transform(m.matrix[:3,:])
+    rows=[]
+    for key,fit in declared:
+        inward=np.asarray(fit.inward)
+        tip=shape(key).trim_by_plane(-inward,-float(inward@fit.point)-1.)
+        distances={}
+        for receiver in fit.receivers:
+            distance=20. if tip.is_empty() else tip.min_gap(shape(receiver),20.)
+            distances[receiver]=round(distance,4)
+        best=min(distances.values())
+        rows.append(dict(member=key,end=fit.end,joint=fit.joint,receiver_gap_mm=distances,
+                         status="contact" if best<=MM_TOL else "open",search_limit_mm=20.))
+    return rows
+
+
 def check_section(profiles, name, spec, expect, key):
     expect(all(p.ProfileName == name for p in profiles), "profile identifier", key)
     dims = spec.get("dimensions_mm", {})
@@ -294,7 +320,7 @@ def audit_ifc(source, path, source_hash, expect):
         stock = list(body.Items)
         if key in fits:
             expected_planes = local_planes(row, fits[key])
-            expected_refs = [{"end": f.end, "joint": f.joint, "plates": list(f.plates)} for f in fits[key]]
+            expected_refs = [f.identity() for f in fits[key]]
             expect(json.loads(props.get("ConnectionEndFits", "null")) == expected_refs, "end fit connection identity", key)
             expect(body.RepresentationType == "CSG", "connection end fit physical body", key)
             for n, item in enumerate(stock):
@@ -551,10 +577,12 @@ def audit_ifc(source, path, source_hash, expect):
     physical = read_members(model)
     coordination = measure_members(model, {row["id"] for row in source["members"]}, physical)
     fin_probes = check_fin_faces(fits,{j["id"]:j for j in source.get("connections",[])},products,physical,matrix,expect)
+    contacts=declared_fit_contacts(model,fits,products,physical)
     return dict(schema=model.schema, length_unit="mm", members=len(source["members"]), panels=len(source.get("panels",[])),
                 member_intersections=coordination, plate_fitted_ends=sum(map(len, fits.values())),
                 end_fits_held_for_bearings=conflicting_fits,
                 end_fits_held_for_fin_support=unsupported_fins,
+                declared_fit_contacts=contacts,
                 fin_receiver_contact_probes=fin_probes,
                 member_voids=sum(len(m.get("member_voids",[])) for m in source["members"]),
                 cutback_members=sum(any(m.get("end_cutbacks_mm",[])) for m in source["members"]),

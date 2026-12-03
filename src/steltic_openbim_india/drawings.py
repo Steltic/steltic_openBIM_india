@@ -540,13 +540,14 @@ class Sheets:
                 raise ValueError(f"{member_id}: its fitted planes consume the entire centreline")
             for f,station in zip(fits,stations):
                 normal = [dot(f.inward, axis) for axis in axes]
-                self.fit_schedule.append(dict(member=member_id, end=f.end, joint=f.joint, plates=list(f.plates),
+                self.fit_schedule.append(dict(member=member_id, end=f.end, joint=f.joint, plates=list(f.references),
                                               inward_local=normal, station_mm=station, fitted_axis_mm=hi-lo))
-                rows.append((member_id, "Start" if f.end == 0 else "Finish", f.joint, ", ".join(f.plates),
+                rows.append((member_id, "Start" if f.end == 0 else "Finish", f.joint, ", ".join(f.references),
                              coord(normal), printed(station), printed(hi-lo)))
         if rows:
+            receiving_title="Receiving steel" if any(f.receivers for faces in self.fits.values() for f in faces) else "Receiving plates"
             self.table("M-004","Connection end planes in member axes from workline start","fits",
-                       [("Member occurrence",.16),("End",.055),("Joint",.16),("Receiving plates",.22),
+                       [("Member occurrence",.16),("End",.055),("Joint",.16),(receiving_title,.22),
                         ("Inward normal X, Y, Z",.145),("Axis station (mm)",.13),("Fitted axis length (mm)",.13)],rows)
 
     def sections(self):

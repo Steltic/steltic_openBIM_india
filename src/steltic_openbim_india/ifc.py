@@ -265,7 +265,7 @@ class Exchange:
         obj = self.product(member_class(row["role"]), row, row["role"], p, x, z, [self.axis_rep(length,cutback), body], container=(uid,level))
         self.props(obj, row["id"], self.source_props(row, row["role"], WorklineLengthMm=length,
                    EndCutbacksMm=row.get("end_cutbacks_mm"),DrilledFeatures=len(row["member_voids"]) if row.get("member_voids") else None,
-                   ConnectionEndFits=[{"end": f.end, "joint": f.joint, "plates": f.plates} for f in fits] or None))
+                   ConnectionEndFits=[f.identity() for f in fits] or None))
         for feature in row.get("member_voids",[]):
             self.member_void(obj,feature,p,(x,y,z))
 
@@ -354,7 +354,12 @@ class Exchange:
     def panel(self, row):
         role = row["role"]
         lower = role.lower()
-        kind = "IfcWall" if "wall" in lower else "IfcSlab" if any(v in lower for v in ("floor", "slab", "deck")) else "IfcRoof" if "roof" in lower else "IfcPlate"
+        if "pedestal" in lower or "footing" in lower:
+            kind = "IfcFooting"
+        elif "grout" in lower:
+            kind = "IfcBuildingElementPart"
+        else:
+            kind = "IfcWall" if "wall" in lower else "IfcSlab" if any(v in lower for v in ("floor", "slab", "deck")) else "IfcRoof" if "roof" in lower else "IfcPlate"
         return self.plate(row, kind, role)
 
     def connection(self, row):

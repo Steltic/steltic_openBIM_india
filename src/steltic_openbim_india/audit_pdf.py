@@ -26,7 +26,7 @@ def schedule_rows(page, kind):
               "members":["Mark","Role","Start section","End section if tapered","Material","Count","Min length (mm)","Max length (mm)"],
               "preparation":["Member occurrence","Start cutback (mm)","End cutback (mm)",
                              "Stock length (mm)" if "Stock length (mm)" in headings else "Physical length (mm)","Operations","Set-out"],
-              "fits":["Member occurrence","End","Joint","Receiving plates","Inward normal X, Y, Z","Axis station (mm)","Fitted axis length (mm)"],
+              "fits":["Member occurrence","End","Joint","Receiving steel" if "Receiving steel" in headings else "Receiving plates","Inward normal X, Y, Z","Axis station (mm)","Fitted axis length (mm)"],
               "machining":["Set-out","Operation","Tool","Diameter or depth (mm)","Local X, Y, Z (mm)"]}[kind]
     starts = [headings[t] for t in titles] + [page.rect.width-45]
     cols = [[] for _ in titles]
@@ -235,10 +235,10 @@ def audit_pdf(source, path, register, expect):
                 row = recorded.get((member_id,f.end,f.joint))
                 cells = tables["fits"].get(keys)
                 values = [*(axes @ f.inward), station, axis_finish-axis_start]
-                expect(row and row["plates"] == list(f.plates) and
+                expect(row and row["plates"] == list(f.references) and
                        np.allclose([*row["inward_local"],row["station_mm"],row["fitted_axis_mm"]],values,rtol=0,atol=1e-7),
                        "fitted drawing register against connection plane", keys)
-                expect(cells and cells[3].replace(" ","") == ",".join(f.plates) and
+                expect(cells and cells[3].replace(" ","") == ",".join(f.references) and
                        np.allclose([float(v) for v in [*cells[4].split(","),*cells[5:7]]], values,rtol=0,atol=.00006),
                        "printed receiving plate, end plane and fitted axis length", keys)
         expect(expected == set(tables["fits"]) and len(recorded) == len(expected),
