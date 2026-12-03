@@ -8,6 +8,7 @@ import numpy as np
 import pymupdf
 
 from .audit_pdf import Strokes, POINT_TOL
+from .drawings import printed
 
 
 def drawn_edge(strokes, a, b):
@@ -55,6 +56,10 @@ def audit_design_sheets(source, path, register, expect):
         path,
     )
     locations = {r["connection_id"]: r for r in rows}
+    if 'interface_details' in register:
+        for key, row in locations.items():
+            assigned=[g['sheet'] for g in register['interface_details'] if key in g['occurrences']]
+            expect(row.get('interface_sheets')=='|'.join(assigned),'indexed interface sections',key)
     for g in groups:
         c = parts.get(g["representative"])
         expect(c is not None and c["id"] in g["occurrences"], "detail source occurrence", g["sheet"])
@@ -140,6 +145,12 @@ def audit_design_sheets(source, path, register, expect):
                     expect(all(ids.get(k, {}).get("weld_type") == "cjp" for k in entry["part_ids"])
                            and entry["closeup_areas_mm2"].get(entry["closeup_weld"], 0.) > 0.,
                            "cut through the deposited root metal", number)
+                    if entry.get('engineering_review'):
+                        expect(' '.join(printed(entry['engineering_review']).split()) in text, 'bracket review status on detail', number)
+                    if entry.get('closure_parts'):
+                        expected=[entry['bracket_stock'],*entry['closure_parts']]
+                        expect('C-C' in text and all(entry['bracket_section_areas_mm2'].get(k,0)>0. for k in expected),
+                               'cut across bracket stock and both closing plates', number)
                 else:
                     expect(any(entry["elevation_areas_mm2"].get(k, 0) > 0. for k in entry["part_ids"]),
                            "below-plate key elevation", number)
@@ -153,6 +164,8 @@ def audit_design_sheets(source, path, register, expect):
                            "dimensioned runway plan and elevation", number)
                     for level in g["rail_head_el_mm"]:
                         expect(f"{level:,.1f}" in text, "printed running surface elevation", number)
+                    for note in g.get('engineering_review',[]):
+                        expect(' '.join(printed(note).split()) in text, 'runway engineering review on plan', number)
                 elif kind == "section":
                     expect(all(v in text for v in ("Transverse cut through support", "Girder and rail in span", "Assembled support", g["span_member"], g["support_member"])),
                            "runway sections and support marks", number)

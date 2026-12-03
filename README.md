@@ -19,7 +19,7 @@ Add `--compact` to `deliver` or `deliver-job` for a graphical design set. It inc
 
 Where the source includes runway girders, the compact set also locates the crane supports and draws a transverse section through the bearing and another in the girder span. Physical rail head elevations, centre spacing and running lengths come from the saved IFC. The joint details identify fixed and guided girder ends where the handoff specifies their restraints.
 
-Bracket roots with declared full-penetration welds receive a section through the deposited metal and a close-up at the root opening. Bases with explicit below-plate keys receive sections through the key and anchor ring at depth, with the key steel elevations and specified pedestal penetration shown separately.
+Bracket roots with declared full-penetration welds receive a section through the deposited metal and a close-up at the root opening. The optional joint parameters `root_weld_ids` and `closure_plate_ids` identify the root welds and any side plates for an additional cut through the bracket. `engineering_review` carries the producer's disposition onto the runway layout and root detail. Bases with explicit below-plate keys receive sections through the key and anchor ring at depth. The `interface_sheets` column of the location index links each supporting joint to these additional views.
 
 ## Use a native India job
 

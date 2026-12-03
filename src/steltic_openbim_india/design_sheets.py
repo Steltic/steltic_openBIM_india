@@ -975,6 +975,10 @@ class DesignSheets:
 def write_design_drawings(data, digest, target, gaps, clashes, bolt_fit, *, model_path):
     register = DesignSheets(data, digest, target, model_path, gaps, clashes, bolt_fit).render()
     lookup = {key: detail for detail in register["connection_details"] for key in detail["occurrences"]}
+    interface_sheets = defaultdict(list)
+    for row in register["interface_details"]:
+        for key in row["occurrences"]:
+            interface_sheets[key].append(row["sheet"])
     name = "connection_locations.csv"
     with (Path(target).parent / name).open("w", encoding="utf-8", newline="") as stream:
         out = csv.writer(stream)
@@ -990,6 +994,7 @@ def write_design_drawings(data, digest, target, gaps, clashes, bolt_fit, *, mode
                 "z_mm",
                 "receivers",
                 "located_parts",
+                "interface_sheets",
             ]
         )
         for c in data.get("connections", []):
@@ -1004,6 +1009,7 @@ def write_design_drawings(data, digest, target, gaps, clashes, bolt_fit, *, mode
                     *c["at"],
                     "|".join(c["members"]),
                     len(c.get("parts", [])),
+                    "|".join(interface_sheets[c["id"]]),
                 ]
             )
     register["connection_index"] = name

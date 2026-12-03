@@ -1,3 +1,4 @@
+import csv
 import json
 from pathlib import Path
 
@@ -45,6 +46,16 @@ def test_runway_running_surface_is_measured_on_placed_steel(tmp_path):
                 end=[x + 100, 2000, 2150],
             )
         )
+    note = "Review the wheel spectrum with the crane supplier."
+    data["connections"].append(
+        dict(
+            id="SUPPORT",
+            type="runway bracket",
+            members=["B0", "G0-0"],
+            at=[350, 2000, 2150],
+            parameters={"engineering_review": note},
+        )
+    )
     source = tmp_path / "source.json"
     source.write_text(json.dumps(data))
     out = tmp_path / "review"
@@ -64,6 +75,7 @@ def test_runway_running_surface_is_measured_on_placed_steel(tmp_path):
         page = next(p for p in pdf if "Runway girder and rail set-out" in p.get_text())
         text = " ".join(page.get_text().split())
         assert "Rail head centre spacing 5,300 mm" in text and "3,800 / 3,800 mm" in text
+        assert note in text
 
 
 def test_primary_bearings_separate_end_restraints_and_share_translated_repeats():
@@ -129,14 +141,35 @@ def test_explicit_root_and_buried_key_receive_physical_sections(tmp_path):
                 end=b,
             )
         )
+    extra = dict(
+        id="ROOT-LONG",
+        kind="weld",
+        weld_type="cjp",
+        material="E250",
+        throat_mm=5.0,
+        width_mm=3.0,
+        start=[154, 60, 1900],
+        end=[600, 60, 1900],
+    )
+    side = dict(
+        id="ROOT-CLOSURE",
+        kind="plate",
+        material="E250",
+        thickness_mm=6,
+        outline=[[154, 60, 1660], [154, 60, 1940], [600, 60, 1940], [600, 60, 1660]],
+    )
     data["connections"].append(
         dict(
             id="ROOT",
             type="bracket root",
             at=[150, 0, 1800],
             members=["BR", "COL-1"],
-            parameters=dict(root_opening_mm=4),
-            parts=welds,
+            parameters=dict(
+                root_opening_mm=4,
+                closure_plate_ids=["ROOT-CLOSURE"],
+                engineering_review="The supplied operating spectrum is under review.",
+            ),
+            parts=[*welds, extra, side],
         )
     )
     src = tmp_path / "root.json"
@@ -151,5 +184,10 @@ def test_explicit_root_and_buried_key_receive_physical_sections(tmp_path):
     key = interfaces["key_interface"]
     assert root["section_areas_mm2"]["ROOT-HIGH"] == 1500
     assert root["closeup_width_depth_mm"] == [4.0, 10.0]
+    assert "ROOT-LONG" not in root["part_ids"]
+    assert root["bracket_section_areas_mm2"]["ROOT-CLOSURE"] == 1680.0
     assert key["section_areas_mm2"]["K1-KEY"] == 1560
     assert key["physical_xyz_min_mm"][2] == -86 and key["physical_xyz_max_mm"][2] == -16
+    with (out / "connection_locations.csv").open(newline="", encoding="utf8") as stream:
+        indexed = {r["connection_id"]: r["interface_sheets"] for r in csv.DictReader(stream)}
+    assert indexed["K1"] == key["sheet"] and indexed["ROOT"] == root["sheet"]

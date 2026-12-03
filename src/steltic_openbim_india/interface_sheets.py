@@ -17,6 +17,26 @@ def extents(solids):
     return boxes[:, :3].min(axis=0), boxes[:, 3:].max(axis=0)
 
 
+def root_welds(joint, bracket):
+    """Keep the butt welds in the root plane separate from longitudinal seams."""
+    parts = [p for p in joint.get("parts", []) if p["kind"] == "weld" and p.get("weld_type") == "cjp"]
+    named = joint["parameters"].get("root_weld_ids")
+    if isinstance(named, list) and named:
+        return [p for p in parts if p["id"] in named]
+    start, end = np.array(bracket["start"]), np.array(bracket["end"])
+    axis = unit(end - start)
+    candidates = []
+    for p in parts:
+        a, b = np.array(p["start"]), np.array(p["end"])
+        if abs(unit(b - a) @ axis) <= 0.001:
+            station = float(((a + b) / 2) @ axis)
+            candidates.append((min(abs(station - start @ axis), abs(station - end @ axis)), station, p))
+    if not candidates:
+        return []
+    _, root, _ = min(candidates, key=lambda item: item[0])
+    return [p for _, station, p in candidates if abs(station - root) <= 0.02]
+
+
 def cut_view(paper, items, axes, origin, rect, dimension_id=None):
     cut = section(items, axes, origin)
     den = paper.diagram([p for _, _, p in cut], rect)
@@ -73,16 +93,31 @@ def bracket_weld_sheet(paper, number, joint, occurrences, bracket, welds, detail
         y = paper.paragraph(
             93,
             y,
-            W * 0.43,
+            W * 0.30,
             f"{p['id']}   |   {p['throat_mm']:g} mm throat   |   {areas.get(p['id'], 0):,.0f} mm² face",
             17,
         )
+    closures = joint["parameters"].get("closure_plate_ids") or []
+    closure_set = {p["id"] for p in joint.get("parts", []) if p["kind"] == "plate" and p["id"] in closures}
+    box_areas = {}
+    if closure_set:
+        stock = paper.scene.selected([bracket["id"]], "rafter")
+        stock.update(paper.scene.selected(sorted(closure_set), "plate"))
+        station = np.mean([bracket["start"], bracket["end"]], axis=0)
+        scale, box_areas, _ = cut_view(
+            paper, stock, axes, station, (W * 0.32, 185, W * 0.16, 262), dimension_id=""
+        )
+        paper.text(W * 0.31, 158, "C-C   /   Mid-bracket steel", 14, bold=True)
+        paper.text(W * 0.31, 134, f"1:{scale} at A1", 13)
     x = W * 0.53
     paper.label(x, 523, "Bracket root and qualification")
     y = paper.paragraph(x, 465, W * 0.42, joint.get("description") or bracket["id"], 16)
     note = joint["parameters"].get("weld_intervention")
     if note:
         y = paper.paragraph(x, y - 5, W * 0.42, note, 16)
+    review = joint["parameters"].get("engineering_review")
+    if isinstance(review, str) and review:
+        y = paper.paragraph(x, y - 5, W * 0.42, review, 16)
     paper.paragraph(
         x,
         y - 5,
@@ -100,6 +135,10 @@ def bracket_weld_sheet(paper, number, joint, occurrences, bracket, welds, detail
         closeup_areas_mm2=glance,
         closeup_weld=top["id"],
         closeup_width_depth_mm=sizes,
+        engineering_review=review,
+        closure_parts=sorted(closure_set),
+        bracket_stock=bracket["id"],
+        bracket_section_areas_mm2=box_areas,
     )
 
 
@@ -158,6 +197,15 @@ def key_sheet(paper, number, joint, occurrences, key_plates, detail):
         y = paper.paragraph(
             x, y, W * 0.42, f"{p['id']}   |   {p['thickness_mm']:g} mm steel   |   {p['material']}", 16
         )
+    params = joint["parameters"]
+    if "key_arm_span_mm" in params and "key_setting_angle_deg" in params:
+        y = paper.paragraph(
+            x,
+            y - 4,
+            W * 0.42,
+            f"Principal key span {params['key_arm_span_mm']:,.0f} mm, set {params['key_setting_angle_deg']:g} degrees to the project axes.",
+            16,
+        )
     shaft_count = sum(p["kind"] == "bolt" and p["id"] in plan_cut for p in joint["parts"])
     y = paper.paragraph(
         x,
@@ -210,7 +258,7 @@ def draw_interfaces(paper):
                 (paper.members[k] for k in joint["members"] if "bracket" in paper.members[k]["role"].lower()),
                 None,
             )
-            welds = [p for p in joint.get("parts", []) if p["kind"] == "weld" and p.get("weld_type") == "cjp"]
+            welds = root_welds(joint, bracket) if bracket else []
             if bracket and welds:
                 weld_stock = tuple(
                     sorted(
@@ -223,7 +271,9 @@ def draw_interfaces(paper):
                         for p in welds
                     )
                 )
-                roots[(joint.get("unit", ""), bracket["profile"], weld_stock)].append(
+                note = params.get("engineering_review")
+                note = note if isinstance(note, str) else ""
+                roots[(joint.get("unit", ""), bracket["profile"], weld_stock, note)].append(
                     (joint, group, bracket, welds, mark)
                 )
         if params.get("shear_key_penetration_mm"):

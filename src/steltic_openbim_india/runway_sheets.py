@@ -217,13 +217,28 @@ def draw_runways(paper, unit_name, members, grids, sheet_prefix):
             f"See {detail} for the transverse section and support steel. The connection index locates the individual joints.",
             16,
         )
-        paper.paragraph(
+        y = paper.paragraph(
             x,
             y - 18,
             width,
             "Equipment travel, wheel loads, buffers and hook headroom require the selected crane supplier's data.",
             16,
         )
+        notes = sorted(
+            {
+                c["parameters"]["engineering_review"]
+                for c in paper.data.get("connections", [])
+                if crane_item(c["type"])
+                and c.get("unit", "") == unit_name
+                and isinstance(c.get("parameters", {}).get("engineering_review"), str)
+                and c["parameters"]["engineering_review"].strip()
+            }
+        )
+        if notes:
+            paper.label(x, y - 13, "Engineering review")
+            y -= 54
+            for note in notes:
+                y = paper.paragraph(x, y, width, note, 16)
         # Use the actual saved bodies of one girder line, including its bracket bearings.
         near_line = [
             m
@@ -249,6 +264,7 @@ def draw_runways(paper, unit_name, members, grids, sheet_prefix):
             girder_centrelines_mm=lanes,
             rail_head_el_mm=levels,
             running_surfaces=runs,
+            engineering_review=notes,
         )
         draw_section(paper, result, run, rails, brackets, along, cross, inventory)
         details.append(result)
