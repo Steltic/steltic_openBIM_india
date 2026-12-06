@@ -7,7 +7,8 @@
     "schema_version":{"const":"1.0"},
     "project":{"type":"object","required":["id","name","module","units"],"properties":{
       "id":{"$ref":"#/$defs/id"},"name":{"$ref":"#/$defs/id"},"module":{"enum":["HR","CFS"]},"units":{"const":"mm"},
-      "design_basis":{"$ref":"#/$defs/strings"},"design_status":{"enum":["pass","review","fail"]}}},
+      "design_basis":{"$ref":"#/$defs/strings"},"design_status":{"enum":["pass","review","fail"]},
+      "require_connection_parts":{"type":"boolean"}}},
     "levels":{"type":"array","minItems":1,"items":{"type":"object","required":["id","elevation_mm"],
       "properties":{"id":{"$ref":"#/$defs/id"},"elevation_mm":{"type":"number"}}}},
     "grids":{"type":"object","required":["x","y"],"properties":{"x":{"$ref":"#/$defs/grids"},"y":{"$ref":"#/$defs/grids"}}},
@@ -47,6 +48,10 @@
       "id":{"$ref":"#/$defs/id"},"type":{"$ref":"#/$defs/id"},"at":{"$ref":"#/$defs/p3"},"members":{"allOf":[{"$ref":"#/$defs/ids"},{"minItems":1}]},
       "construction_status":{"$ref":"#/$defs/id"},
       "checks":{"$ref":"#/$defs/ids"},"parameters":{"type":"object"},"description":{"type":"string"},
+      "detailing":{"enum":["parts","delegated"]},
+      "selection":{"type":"array","items":{"type":"object","required":["role","field","value","unit","source"],"properties":{
+        "role":{"$ref":"#/$defs/id"},"field":{"$ref":"#/$defs/id"},"value":{"type":["number","string"]},"unit":{"$ref":"#/$defs/id"},
+        "source":{"type":"string","pattern":"^(/[^/]*)+$"},"derivation":{"type":"string"},"parts":{"$ref":"#/$defs/ids"}}}},
       "unit":{"$ref":"#/$defs/id"},"level":{"$ref":"#/$defs/id"},"parts":{"type":"array","items":{"oneOf":[
         {"allOf":[{"$ref":"#/$defs/plate"},{"required":["kind"],"properties":{"kind":{"const":"plate"}}}]},
         {"allOf":[{"$ref":"#/$defs/linearPart"},{"required":["diameter_mm"],"properties":{"kind":{"const":"bolt"},"diameter_mm":{"$ref":"#/$defs/thickness"}}}]},

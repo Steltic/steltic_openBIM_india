@@ -1,12 +1,14 @@
 """Revisioned drawing responses associated with one immutable India handoff."""
-from .model import panel_shape
+from .model import delegated, open_joint, panel_shape
 
 
 def register(data, answers):
     requests = [{"id": "check/" + row["id"], "description": row["description"], "status": row["status"]}
                 for row in data.get("checks", []) if row["status"] != "pass"]
     requests.extend({"id": "connection/" + row["id"], "description": row["type"], "status": "detail pending"}
-                    for row in data.get("connections", []) if not row.get("parts"))
+                    for row in data.get("connections", []) if open_joint(row))
+    requests.extend({"id": "connection/" + row["id"], "description": row["type"], "status": "delegated to fabricator"}
+                    for row in data.get("connections", []) if delegated(row))
     requests.extend({"id": f"assumption/{n}", "description": text, "status": "declared assumption"}
                     for n,text in enumerate(data.get("assumptions", []),1))
     return {"requests": requests, "panels": [p["id"] for p in data.get("panels", [])], "answers": answers}

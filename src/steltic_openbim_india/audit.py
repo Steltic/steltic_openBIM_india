@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .audit_ifc import audit_ifc
 from .audit_pdf import audit_pdf
+from .model import delegated, open_joint, selection_findings
 
 
 def digest(path):
@@ -64,7 +65,13 @@ def audit(handoff, delivery):
             return audit_pdf(source,paths["drawings.pdf"],register,expect)
         examine("pdf",pdf)
     checks = Counter(r.get("status","review") for r in source.get("checks", []))
-    unresolved_joints = sum(not c.get("parts") for c in source.get("connections",[]))
+    unresolved_joints = sum(open_joint(c) for c in source.get("connections",[]))
+    delegated_joints = sum(delegated(c) for c in source.get("connections",[]))
+    rows_checked, rows_bound, mismatches = selection_findings(source)
+    for row in mismatches:
+        expect(False, "connection parts agree with the typed selection", f"{row['connection']}/{row['role']}/{row['field']}")
+    selections = {"status": "fail" if mismatches else "pass" if rows_bound else "not supplied",
+                  "rows": rows_checked, "part_bound_rows": rows_bound, "mismatches": mismatches[:50]}
     ifc=details.get("ifc",{})
     gap_states={x.get("status","review") for x in ifc.get("separation_joints",[])}
     states=set(checks) | gap_states | {source["project"].get("design_status","pass")}
@@ -93,7 +100,9 @@ def audit(handoff, delivery):
     return {"certificate_version":"1.1", "project":source["project"]["id"], "artifact_status":"fail" if counts else "pass",
             "member_coordination":member_fit, "member_issue_hold":bool(counts) or member_fit!="clear",
             "design_status":design, "source_check_counts":dict(checks), "located_joints_without_parts":unresolved_joints,
-            "scope":"Source-to-output agreement. Design status summarizes supplied checks and outstanding connection geometry. "
+            "delegated_joints":delegated_joints, "connection_selections":selections,
+            "scope":"Source-to-output agreement. Design status summarizes supplied checks and outstanding connection geometry; "
+                    "joints the design delegates to the fabricator are not outstanding. "
                     "Acceptance against the building brief is recorded separately in the case validation.",
             "sha256":hashes, "readback":details, "finding_counts":dict(counts), "findings":findings}
 

@@ -14,7 +14,7 @@ from .drawings import W, H, MM, fit, printed, wrap
 from .drawing_solids import ISO, Scene, Surface, polygon_rings, section, surfaces, unit, view_axes
 from .geometry import plane
 from .interface_sheets import draw_interfaces
-from .model import design_status
+from .model import delegated, design_status, selection_text
 from .profiles import section_polygons
 from .runway_sheets import GIRDERS, draw_runways, runway_inventory
 
@@ -857,6 +857,8 @@ class DesignSheets:
             y -= 24
         if connection.get("description"):
             y = self.paragraph(x, y - 4, W - x - 88, connection["description"], 15, SOFT)
+        if connection.get("selection"):
+            y = self.paragraph(x, y - 4, W - x - 88, "Typed selection   |   " + "   ·   ".join(selection_text(connection)), 14, INK)
         references = []
         if not parts:
             for n, (_, rows) in enumerate(self.groups, 1):
@@ -872,9 +874,11 @@ class DesignSheets:
                 x,
                 y - 2,
                 W - x - 88,
-                "No parts are assigned to this record. The source note identifies the interface and its engineering status.",
+                "No parts are assigned to this record. "
+                + ("The design delegates its set-out to the fabricator; the typed selection and the listed checks apply."
+                   if delegated(connection) else "The source note identifies the interface and its engineering status."),
                 16,
-                HOLD,
+                BLUE if delegated(connection) else HOLD,
             )
             for ref in references[:4]:
                 y = self.paragraph(
