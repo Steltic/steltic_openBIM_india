@@ -18,7 +18,7 @@ python -m pip install ".[hub]"
 
 The design engine writes the handoff; openBIM India reads it and draws.
 
-1. Design the building in [Steltic India HR](https://github.com/Steltic/steltic_india) or [Steltic India CFS](https://github.com/Steltic/steltic_CFS_india). A finished HR job writes `JOB/design/openbim_handoff.json` with its physical members, located connections and the parts of each designed connection (plates, bolts, anchors). CFS writes the same file from its final cold-formed selections. The [exchange contract](contracts/INDIA_HANDOFF.md) and [JSON schema](src/steltic_openbim_india/handoff.schema.json) describe the fields.
+1. Design the building in [Steltic India HR](https://github.com/Steltic/steltic_india) or [Steltic India CFS](https://github.com/Steltic/steltic_CFS_india). A finished HR job writes `JOB/design/openbim_handoff.json` with its physical members, located connections and the parts of each designed connection (plates, bolts, anchors). Every connection carries the typed selection it was built from, with a pointer into the job's own record. Joints whose set-out the design leaves to the fabricator are marked `delegated`. CFS writes the same file from its final cold-formed selections. The [exchange contract](contracts/INDIA_HANDOFF.md) and [JSON schema](src/steltic_openbim_india/handoff.schema.json) describe the fields.
 2. Generate the drawings and the IFC. The job command rechecks the native file fingerprints immediately before publishing the output directory.
 
 ```shell
@@ -48,10 +48,10 @@ Under **Request register and drawing revisions**, choose a drawing set, name the
 | --- | --- |
 | Plans and elevations | Level framing plans, elevations of each occupied frame line and orthogonal off-grid projections. Independent structures have separate placements, levels and joint schedules. |
 | Schedules and details | Member marks, section shapes and orientation, workline and cut lengths, drilling and slot coordinates, panels and openings, selected grades, located connections, receiver IDs, three orthogonal detail views and part schedules for the supplied assemblies. |
-| IFC | Solid rolled and built-up sections, tapered members, sheets and slabs with openings, connection plates and fasteners, fillet and complete-penetration welds. The drawing identifies each connection delivered as a located specification without parts. |
+| IFC | Solid rolled and built-up sections, tapered members, sheets and slabs with openings, connection plates and fasteners, fillet and complete-penetration welds. The drawing identifies each connection delivered as a located specification without parts, and each delegated connection with its typed selection. |
 | Readback | IfcOpenShell independently parses the STEP, validates the schema and tessellates distinct bodies. The checker measures placements, sizes, profile walls, hosted holes, fasteners, welds, unit clearances and plate overlaps. PyMuPDF rasterizes every sheet and checks printed schedules, dimensions and projected linework. |
 
-`artifact_status` reports agreement between the saved delivery and the input handoff. `design_status` incorporates the supplied native and coordination checks, including open connection details and inter-unit clashes.
+`artifact_status` reports agreement between the saved delivery and the input handoff, including each connection's parts against its typed selection. `design_status` incorporates the supplied native and coordination checks, including open connection details and inter-unit clashes. Delegated connections are not open details.
 
 ### Member intersections
 

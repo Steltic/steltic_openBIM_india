@@ -24,7 +24,7 @@ from shapely.ops import unary_union
 
 from .end_fits import connection_fits
 from .geometry import annular_weld_boundaries, dot, frame, machined_plate_rings, member_body_ends, plane, sub, weld_outline
-from .model import design_status, unit_levels
+from .model import delegated, design_status, open_joint, selection_text, unit_levels
 from .profiles import section_polygons
 
 
@@ -225,9 +225,10 @@ class Sheets:
     def basis(self):
         data = self.data
         checks = Counter(c["status"] for c in data.get("checks",[]))
-        open_joints = sum(not c.get("parts") for c in data.get("connections",[]))
+        open_joints = sum(open_joint(c) for c in data.get("connections",[]))
+        delegated_joints = sum(delegated(c) for c in data.get("connections",[]))
         basis = [("Drawing scope", "The member schedule gives workline lengths. M-002 gives stock lengths before connection fitting. M-004 identifies fitted ends, the receiving plates, and the finished length on the member axis where fitted ends occur. Framing views retain the dimensioned design worklines."),
-                 ("Geometry",f"{len(data['members'])} members / {len(data.get('panels',[]))} panels / {len(data.get('connections',[]))} located connections. {open_joints} connection specifications await physical part geometry."),
+                 ("Geometry",f"{len(data['members'])} members / {len(data.get('panels',[]))} panels / {len(data.get('connections',[]))} located connections. {open_joints} connection specifications await physical part geometry. {delegated_joints} connections are delegated to the fabricator with their typed selections."),
                  ("Reported design checks",f"{checks['pass']} pass / {checks['review']} review / {checks['fail']} fail. See K-series for the calculation records and G-series assumptions."),
                  ("Drawing series","S - framing plans and frame elevations. M - member and section schedules. P - cross sections. A - panels and openings. C and D - connection schedules and details. K - reported design checks."),
                  ("Section basis","Sections use the dimensions in the source handoff. Undeclared rolling/bend radii and local fabrication fit are omitted; consult the component producer for those dimensions.")]
@@ -590,7 +591,7 @@ class Sheets:
                 if "outline" in p: item["outline"]=[normalize(v) for v in p["outline"]]
                 if "openings" in p: item["openings"]=[[normalize(v) for v in ring] for ring in p["openings"]]
                 normalized.append(item)
-            key=json.dumps([c["type"],c.get("description"),c.get("parameters"),normalized],sort_keys=True,ensure_ascii=False)
+            key=json.dumps([c["type"],c.get("description"),c.get("parameters"),c.get("detailing"),c.get("selection"),normalized],sort_keys=True,ensure_ascii=False)
             groups[key].append(c)
         types = {}
         for n, group in enumerate(groups.values(),1):
@@ -621,12 +622,15 @@ class Sheets:
         printed_parts=Counter(p['kind'] for p in parts)
         texts=[selected,'Connected members  /  '+', '.join(c['members'])]
         if parameters:texts.append('Selected dimensions and properties  /  '+'   ·   '.join(parameters))
+        if c.get('selection'):texts.append('Typed selection  /  '+'   ·   '.join(selection_text(c)))
         if parts:texts.append('Drawn parts  /  '+', '.join(f'{n} {kind}'+('s' if n!=1 else '') for kind,n in sorted(printed_parts.items()))+
                               f'.  See {number}-P for the part schedule. Pale outlines show this occurrence\'s receiving steel. The red cross marks its workpoint.')
         for txt in texts:
             for line in wrap(txt,W-145,14):
                 self.text(73,y,line,14); y-=20
-        if not parts:
+        if not parts and delegated(c):
+            self.text(73,y-15,"Delegated connection. The fabricator details plates, fasteners and welds to the typed selection and the listed checks.",15,bold=True)
+        elif not parts:
             self.text(73,y-15,"Located connection specification. Plate, fastener and weld geometry has not been supplied.",15,color=RED,bold=True)
         # Project the supplied part geometry onto three orthogonal planes, with
         # receiver arms at the actual workpoint for an undeveloped joint.

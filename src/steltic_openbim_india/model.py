@@ -299,6 +299,35 @@ def validate(data):
                     raise ValueError(f"{part['id']}: unsupported weld_type {part['weld_type']!r}")
             else:
                 raise ValueError(f"{part['id']}: unsupported connection part")
+        detailing = row.get("detailing")
+        if detailing not in (None, "parts", "delegated"):
+            raise ValueError(f"{row['id']}: detailing must be 'parts' or 'delegated'")
+        if detailing == "parts" and not row.get("parts"):
+            raise ValueError(f"{row['id']}: detailing 'parts' requires connection parts")
+        if detailing == "delegated" and row.get("parts"):
+            raise ValueError(f"{row['id']}: a delegated connection carries its selection, not parts")
+        if job.get("require_connection_parts") and not row.get("parts") and detailing != "delegated":
+            raise ValueError(f"{row['id']}: the producer requires connection parts; supply them or declare the "
+                             "connection delegated")
+        part_ids = {p["id"] for p in row.get("parts", [])}
+        if not isinstance(row.get("selection", []), list):
+            raise ValueError(f"{row['id']}: selection must be a list")
+        for item in row.get("selection", []):
+            if not isinstance(item, dict):
+                raise ValueError(f"{row['id']}: selection rows must be objects")
+            for key in ("role", "field", "unit"):
+                text(item.get(key), f"selection {key}")
+            source = item.get("source")
+            if not isinstance(source, str) or not source.startswith("/"):
+                raise ValueError(f"{row['id']}: selection source must be a JSON pointer into the producer's record")
+            value = item.get("value")
+            if isinstance(value, bool) or not (number(value) or (isinstance(value, str) and value.strip())):
+                raise ValueError(f"{row['id']}: selection value must be a finite number or text")
+            if "derivation" in item:
+                text(item["derivation"], "selection derivation")
+            refs = item.get("parts", [])
+            if not isinstance(refs, list) or any(ref not in part_ids for ref in refs):
+                raise ValueError(f"{row['id']}: selection refers to a part outside this connection")
     for m in members.values():
         fits=m.get("end_fits",[])
         if not isinstance(fits,list):
@@ -408,12 +437,80 @@ def at_level(data, row, elevation, levels=None):
     return (occupied[-1] if occupied else levels[0])["id"]
 
 
+def delegated(joint):
+    """A located joint whose fabrication set-out the design delegates to the fabricator."""
+    return not joint.get("parts") and joint.get("detailing") == "delegated"
+
+
+def open_joint(joint):
+    """A located joint still awaiting its physical parts (neither drawn nor delegated)."""
+    return not joint.get("parts") and joint.get("detailing") != "delegated"
+
+
+def plate_extents(part):
+    """In-plane side lengths of a plate outline, measured along its first edge and across it."""
+    points = project(part["outline"], plane(part["outline"]))
+    xs, ys = [p[0] for p in points], [p[1] for p in points]
+    return max(xs) - min(xs), max(ys) - min(ys)
+
+
+def selection_findings(data):
+    """Compare every typed selection row that names its parts with those parts. Returns (rows checked, rows
+    bound to parts, mismatches)."""
+    grades = {k: str(v.get("grade", "")) for k, v in data.get("materials", {}).items()}
+    checked = bound = 0
+    mismatches = []
+    for joint in data.get("connections", []):
+        parts = {p["id"]: p for p in joint.get("parts", [])}
+        for item in joint.get("selection", []):
+            checked += 1
+            refs = item.get("parts")
+            if not refs:
+                continue
+            bound += 1
+            field, value = item["field"], item["value"]
+            rows = [parts[r] for r in refs]
+            if field == "count":
+                found = [len(rows)]
+                ok = len(rows) == value
+            elif field == "thickness_mm":
+                found = sorted({p.get("thickness_mm") for p in rows}, key=str)
+                ok = all(p["kind"] == "plate" and abs(p["thickness_mm"] - value) <= .01 for p in rows)
+            elif field == "diameter_mm":
+                found = sorted({p.get("diameter_mm") for p in rows}, key=str)
+                ok = all(p["kind"] == "bolt" and abs(p["diameter_mm"] - value) <= .01 for p in rows)
+            elif field in ("width_mm", "length_mm", "height_mm"):
+                found = [[round(v, 1) for v in plate_extents(p)] for p in rows if p["kind"] == "plate"]
+                ok = len(found) == len(rows) and all(any(abs(v - value) <= .5 for v in ext) for ext in found)
+            elif field == "grade":
+                found = sorted({grades.get(p["material"], "") for p in rows})
+                ok = all(str(value) in grades.get(p["material"], "") for p in rows)
+            else:
+                found, ok = None, True
+            if not ok:
+                mismatches.append({"connection": joint["id"], "role": item["role"], "field": field, "selected": value,
+                                   "parts": refs, "found": found, "source": item["source"]})
+    return checked, bound, mismatches
+
+
+def selection_text(joint):
+    """One printed line per typed selection row: role, field, value and the producer record it came from."""
+    out = []
+    for item in joint.get("selection", []):
+        field = item["field"][:-3] if item["field"].endswith("_mm") else item["field"]
+        value = item["value"]
+        value = f"{value:g}" if isinstance(value, (int, float)) else str(value)
+        unit = "" if item["unit"] in ("enum", "count") else " " + item["unit"]
+        out.append(f"{item['role']} {field.replace('_', ' ')} {value}{unit}  ({item['source']})")
+    return out
+
+
 def design_status(data, gaps=()):
     states={r["status"] for r in [*data.get("checks",[]),*gaps]}
     states.add(data["project"].get("design_status","pass"))
     if "fail" in states:
         return "fail"
     if ("review" in states or not data.get("checks") or not data.get("connections")
-            or any(not c.get("parts") for c in data.get("connections",[]))):
+            or any(open_joint(c) for c in data.get("connections",[]))):
         return "review"
     return "pass"
