@@ -12,6 +12,17 @@ from shapely import box, STRtree
 
 # mm³. Face, edge and point contact have zero volume.
 VOLUME_TOLERANCE_MM3 = 1.0
+# mm. Mean thickness of the overlap, 2V/S (V its volume, S its surface area). A slab of
+# thickness t over a wide face measures t, so float noise on a large bearing face, which
+# can pass the volume tolerance, stays thinner than this. A real interpenetration of a
+# fraction of a millimetre or more is far thicker.
+THICKNESS_TOLERANCE_MM = 0.05
+CRITERION = ("A pair holds when the overlap volume exceeds volume_tolerance_mm3 and its mean "
+             "thickness 2V/S exceeds thickness_tolerance_mm.")
+
+
+def mean_thickness(volume, area):
+    return 2 * volume / area if area > 0 else 0.0
 
 
 @dataclass
@@ -108,10 +119,10 @@ def intersections(members):
                 volume = intersection.volume()
                 if intersection.status() != manifold.Error.NoError or not np.isfinite(volume):
                     raise ValueError(f"{first.product.Tag}/{second.product.Tag}: invalid solid intersection")
-                volumes[signature] = volume
-            volume = volumes[signature]
-            if volume > VOLUME_TOLERANCE_MM3:
-                yield i, j, volume
+                volumes[signature] = volume, mean_thickness(volume, intersection.surface_area())
+            volume, thickness = volumes[signature]
+            if volume > VOLUME_TOLERANCE_MM3 and thickness > THICKNESS_TOLERANCE_MM:
+                yield i, j, volume, thickness
 
 
 def measure_members(model, expected_ids, members=None):
@@ -121,10 +132,11 @@ def measure_members(model, expected_ids, members=None):
     if len(ids) != len(expected_ids) or set(ids) != set(expected_ids):
         raise ValueError("Member solid inventory differs from the handoff")
     pairs = []
-    for i, j, volume in intersections(members):
+    for i, j, volume, thickness in intersections(members):
         a, b = sorted((ids[i], ids[j]))
-        pairs.append([a, b, round(volume, 3)])
+        pairs.append([a, b, round(volume, 3), round(thickness, 4)])
     pairs.sort()
     return {"status": "hold" if pairs else "clear", "members_checked": len(members),
-            "volume_tolerance_mm3": VOLUME_TOLERANCE_MM3, "pair_count": len(pairs),
-            "columns": ["first_member", "second_member", "overlap_mm3"], "pairs": pairs}
+            "volume_tolerance_mm3": VOLUME_TOLERANCE_MM3, "thickness_tolerance_mm": THICKNESS_TOLERANCE_MM,
+            "criterion": CRITERION, "pair_count": len(pairs),
+            "columns": ["first_member", "second_member", "overlap_mm3", "overlap_thickness_mm"], "pairs": pairs}

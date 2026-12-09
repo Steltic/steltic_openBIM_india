@@ -94,8 +94,9 @@ def audit(handoff, delivery):
         expected=ifc["member_intersections"]["pairs"]
         with clash_index.open(encoding="utf8",newline="") as stream:
             rows=list(csv.DictReader(stream))
-        actual=[(r.get("first_member"),r.get("first_role"),r.get("second_member"),r.get("second_role"),r.get("intersection_mm3")) for r in rows]
-        expect(actual==[(a,roles[a],b,roles[b],str(v)) for a,b,v in expected],"saved member intersections",clash_index.name)
+        actual=[(r.get("first_member"),r.get("first_role"),r.get("second_member"),r.get("second_role"),
+                 r.get("intersection_mm3"),r.get("overlap_thickness_mm")) for r in rows]
+        expect(actual==[(a,roles[a],b,roles[b],str(v),str(t)) for a,b,v,t in expected],"saved member intersections",clash_index.name)
         hashes[clash_index.name]=digest(clash_index)
     return {"certificate_version":"1.1", "project":source["project"]["id"], "artifact_status":"fail" if counts else "pass",
             "member_coordination":member_fit, "member_issue_hold":bool(counts) or member_fit!="clear",

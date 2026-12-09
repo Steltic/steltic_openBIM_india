@@ -8,7 +8,7 @@ from pathlib import Path
 
 import ifcopenshell
 from ifcopenshell.util.element import get_psets
-from steltic_openbim_india.member_clashes import measure_members
+from steltic_openbim_india.member_clashes import THICKNESS_TOLERANCE_MM, measure_members
 from steltic_openbim_india.model import load
 
 
@@ -23,9 +23,12 @@ def file_sha(path):
 
 def member_pairs(cert):
     fit = cert["readback"]["ifc"]["member_intersections"]
-    pairs = {(a, b): v for a, b, v in fit["pairs"]}
-    if (fit["volume_tolerance_mm3"] != 1.0 or len(pairs) != len(fit["pairs"]) or len(pairs) != fit["pair_count"]
+    pairs = {(a, b): v for a, b, v, *_ in fit["pairs"]}
+    thick = fit.get("thickness_tolerance_mm")
+    if (fit["volume_tolerance_mm3"] != 1.0 or thick not in (None, THICKNESS_TOLERANCE_MM)
+            or len(pairs) != len(fit["pairs"]) or len(pairs) != fit["pair_count"]
             or any(a >= b or not math.isfinite(v) or v < 1.0 for (a, b), v in pairs.items())
+            or (thick is not None and any(len(row) != 4 or not row[3] > thick for row in fit["pairs"]))
             or fit["members_checked"] != cert["readback"]["ifc"]["members"]
             or fit["status"] != ("hold" if pairs else "clear")
             or cert["member_coordination"] != ("hold" if pairs or cert["readback"]["ifc"].get("end_fits_held_for_bearings")
@@ -51,12 +54,16 @@ def inspect(handoff, model_path, certificate):
         raise ValueError(f"{case}: IFC project source differs from the handoff")
     fit = measure_members(model, ids)
     prior = member_pairs(cert)
-    after = {(a,b):volume for a,b,volume in fit["pairs"]}
+    after = {(a,b):volume for a,b,volume,_ in fit["pairs"]}
     if after.keys() != prior.keys():
         raise ValueError(f"{case}: {len(after.keys()-prior.keys())} added and {len(prior.keys()-after.keys())} missing pairs")
     for key, volume in after.items():
         if not math.isclose(volume,prior[key],rel_tol=.001,abs_tol=.5):
             raise ValueError(f"{case}: {key} overlap {volume} mm³ differs from {prior[key]} mm³")
+    saved = {(r[0],r[1]):r[3] for r in cert["readback"]["ifc"]["member_intersections"]["pairs"] if len(r) == 4}
+    for a,b,_,thickness in fit["pairs"]:
+        if (a,b) in saved and not math.isclose(thickness,saved[a,b],rel_tol=.01,abs_tol=.001):
+            raise ValueError(f"{case}: {(a,b)} overlap thickness {thickness} mm differs from {saved[a,b]} mm")
     return {"project":case, "ifc_sha256":model_sha, "handoff_sha256":handoff_sha,
             "members":len(ids), "member_pairs":len(after), "member_status":fit["status"],
             "maximum_volume_difference_mm3":max((abs(v-prior[k]) for k,v in after.items()),default=0),
