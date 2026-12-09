@@ -55,9 +55,9 @@ Under **Request register and drawing revisions**, choose a drawing set, name the
 
 ### Member intersections
 
-The IFC exporter fits physical ends to the faces declared in `end_fits` and trims secondary members by `end_cutbacks_mm`. The independent reader intersects the placed material of every beam, column and structural member, including machined openings. Face contact has zero volume. Each pair above 1 mm³ is listed by occurrence ID and volume in `certificate.json` under `readback.ifc.member_intersections`. A coordination hold produces a nonzero exit code from `deliver`, `deliver-job` and the detached audit. Use `--for-review` on a delivery command to obtain a checked review copy.
+The IFC exporter fits physical ends to the faces declared in `end_fits` and trims secondary members by `end_cutbacks_mm`. The independent reader intersects the placed material of every beam, column and structural member, including machined openings. Face contact has zero volume. A pair holds when its overlap exceeds 1 mm³ and its mean thickness 2V/S (volume over surface area) exceeds 0.05 mm. The thickness test passes floating-point slivers on wide bearing faces, where a few hundredths of a micron can exceed 1 mm³. Each held pair is listed by occurrence ID, volume and thickness in `certificate.json` under `readback.ifc.member_intersections`, with both tolerances. A coordination hold produces a nonzero exit code from `deliver`, `deliver-job` and the detached audit. Use `--for-review` on a delivery command to obtain a checked review copy.
 
-To recheck a downloaded model independently, run `python tools/inspect_issued_model.py HANDOFF MODEL_IFC CERTIFICATE_JSON`. It reopens the STEP geometry and compares every member-pair identity and overlap volume with the detached certificate.
+To recheck a downloaded model independently, run `python tools/inspect_issued_model.py HANDOFF MODEL_IFC CERTIFICATE_JSON`. It reopens the STEP geometry and compares every member-pair identity, overlap volume and thickness with the detached certificate.
 
 ## Tests
 

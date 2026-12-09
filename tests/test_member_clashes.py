@@ -70,11 +70,47 @@ def test_contacts_hollow_sections_containment_and_coincident_steel(tmp_path):
     write_ifc(data,"0"*64,path)
     model = ifcopenshell.open(str(path))
     report = measure_members(model,{m["id"] for m in data["members"]})
-    pairs = {(a,b): v for a,b,v in report["pairs"]}
+    pairs = {(a,b): v for a,b,v,_ in report["pairs"]}
     assert pairs.keys() == {("A","C"), ("A","F"), ("C","F")}
     assert pairs["A","C"] == pytest.approx(10_000_000)
     assert pairs["A","F"] == pairs["C","F"] > 0
     assert report["status"] == "hold" and report["members_checked"] == 6
+
+
+def stacked_posts(tmp_path, overlap_mm):
+    """A 100 x 100 post bearing on another; the upper one starts overlap_mm inside the lower."""
+    data = frame()
+    data["members"] = [member("A","column",[0,0,0],[0,0,1000]),
+                       member("B","column",[0,0,1000-overlap_mm],[0,0,2000])]
+    path = tmp_path/"stacked.ifc"
+    write_ifc(data,"0"*64,path)
+    return ifcopenshell.open(str(path)), {"A","B"}
+
+
+def test_planar_contact_sliver_on_a_wide_face_is_not_a_clash(tmp_path, monkeypatch):
+    import steltic_openbim_india.member_clashes as clashes
+
+    # 0.0004 mm over a 100 x 100 face: 4 mm3, over the volume tolerance, as on the R5 Ex2
+    # CHS columns cut by a half-space under a sloped rafter.
+    model, ids = stacked_posts(tmp_path, 0.0004)
+    report = measure_members(model, ids)
+    assert report["status"] == "clear" and report["pairs"] == []
+    assert report["thickness_tolerance_mm"] == clashes.THICKNESS_TOLERANCE_MM
+    monkeypatch.setattr(clashes, "THICKNESS_TOLERANCE_MM", 0.0)
+    (a, b, volume, thickness), = measure_members(model, ids)["pairs"]
+    assert volume > clashes.VOLUME_TOLERANCE_MM3 and volume == pytest.approx(4, rel=.05)
+    assert thickness == pytest.approx(0.0004, rel=.05)
+
+
+@pytest.mark.parametrize("overlap", [1.0, 2.0])
+def test_real_millimetre_interpenetration_still_holds(tmp_path, overlap):
+    model, ids = stacked_posts(tmp_path, overlap)
+    report = measure_members(model, ids)
+    (a, b, volume, thickness), = report["pairs"]
+    assert (a, b) == ("A", "B") and report["status"] == "hold"
+    assert volume == pytest.approx(10_000*overlap, rel=1e-6)
+    assert thickness == pytest.approx(2*10_000*overlap/(20_000+400*overlap), abs=1e-4)
+    assert report["columns"][-1] == "overlap_thickness_mm"
 
 
 def test_wide_saw_cut_through_hollow_stock_with_no_sampled_wall(tmp_path):
@@ -145,7 +181,7 @@ def test_saved_body_fits_twin_fins_and_audit_catches_replaced_body(tmp_path):
     model.write(str(path))
     result = audit(source,folder)
     assert result["member_issue_hold"] and result["artifact_status"] == "fail"
-    assert result["readback"]["ifc"]["member_intersections"]["pairs"] == [["B","C",500000]]
+    assert result["readback"]["ifc"]["member_intersections"]["pairs"] == [["B","C",500000,25.0]]
 
 
 def test_incomplete_fins_and_conflicting_bearing_stay_open():
@@ -199,7 +235,13 @@ def test_delivery_exit_signals_unresolved_pairs_and_preserves_review_evidence(tm
     model = tmp_path/"review/model.ifc"
     cert = tmp_path/"review/certificate.json"
     assert inspect(source,model,cert)["member_pairs"] == 1
-    report["readback"]["ifc"]["member_intersections"]["pairs"][0][-1] *= .5
+    row = report["readback"]["ifc"]["member_intersections"]["pairs"][0]
+    row[3] *= .5
     cert.write_text(json.dumps(report))
-    with pytest.raises(ValueError,match="overlap .* differs"):
+    with pytest.raises(ValueError,match="overlap thickness .* differs"):
+        inspect(source,model,cert)
+    row[3] *= 2
+    row[2] *= .5
+    cert.write_text(json.dumps(report))
+    with pytest.raises(ValueError,match="overlap .* mm³ differs"):
         inspect(source,model,cert)

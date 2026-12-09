@@ -71,9 +71,10 @@ def deliver(handoff, output, *, candidate_only=False, source_root=None, compact=
                 index=stage/"member_intersections.csv"
                 with index.open("w",encoding="utf-8",newline="") as stream:
                     out=csv.writer(stream)
-                    out.writerow(("first_member","first_role","second_member","second_role","intersection_mm3"))
-                    for a,b,volume in pairs:
-                        out.writerow((a,roles[a],b,roles[b],volume))
+                    out.writerow(("first_member","first_role","second_member","second_role","intersection_mm3",
+                                  "overlap_thickness_mm"))
+                    for a,b,volume,thickness in pairs:
+                        out.writerow((a,roles[a],b,roles[b],volume,thickness))
                 result["sha256"][index.name]=file_digest(index)
             write_json(stage / "certificate.json", result)
         # Fail on input replacement even if the caller only asked for rendering.
